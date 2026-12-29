@@ -578,6 +578,33 @@ export class WebhookMessageBuilder {
 	}
 
 	/**
+	 * Build the message to test if a webhook works
+	 *
+	 * @param webhookName the name of the webhook
+	 * @param referee the referee
+	 * @param customization the customizations setup by the user
+	 */
+	public static buildTestMessage(webhookName: string, referee: string, customization: IWebhookCustomization): IWebhookMessage {
+		const body: IWebhookMessage = {
+			embeds: [
+				{
+					title: 'Webhook test',
+					description: `The webhook **${this.escape(webhookName || 'Unnamed webhook')}** is set up correctly. Match updates will be sent to this channel.`,
+					color: 15258703,
+					footer: {
+						text: `Test sent by ${referee}`
+					},
+					fields: []
+				}
+			]
+		};
+
+		this.setCustomizedFields(body, customization, false);
+
+		return body;
+	}
+
+	/**
 	 * Escape a string so it is safe to use inside of the webhook
 	 *
 	 * @param content the content to escape

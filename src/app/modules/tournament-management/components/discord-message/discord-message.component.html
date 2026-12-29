@@ -1,0 +1,32 @@
+<div class="discord-message">
+	<div class="author" *ngIf="message.username || message.avatar_url">
+		<img class="avatar" [src]="message.avatar_url" *ngIf="message.avatar_url" />
+		<span class="username">{{ message.username || 'Name set in Discord' }}</span>
+		<span class="badge">App</span>
+	</div>
+
+	<div class="embed" *ngFor="let embed of message.embeds" [style.border-left-color]="getColor(embed)">
+		<div class="top">
+			<div class="text">
+				<div class="title" [class.link]="embed.url" [innerHTML]="embed.title | discordMarkdown"></div>
+				<div class="description" *ngIf="embed.description" [innerHTML]="embed.description | discordMarkdown"></div>
+			</div>
+
+			<img class="thumbnail" [src]="embed.thumbnail.url" *ngIf="embed.thumbnail" />
+		</div>
+
+		<div class="fields" *ngIf="embed.fields.length > 0">
+			<div class="field" *ngFor="let field of embed.fields" [class.inline]="field.inline">
+				<div class="name" [innerHTML]="field.name | discordMarkdown"></div>
+				<div class="value" [innerHTML]="field.value | discordMarkdown"></div>
+			</div>
+		</div>
+
+		<img class="image" [src]="embed.image.url" *ngIf="embed.image" />
+
+		<div class="footer">
+			<img class="icon" [src]="embed.footer.icon_url" *ngIf="embed.footer.icon_url" />
+			<span>{{ embed.footer.text }}</span>
+		</div>
+	</div>
+</div>

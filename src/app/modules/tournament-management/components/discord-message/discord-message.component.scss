@@ -1,0 +1,164 @@
+$discord-embed-background-color: #2b2d31;
+$discord-code-background-color: #1e1f22;
+$discord-text-color: #dbdee1;
+$discord-link-color: #00a8fc;
+$discord-badge-color: #5865f2;
+
+.discord-message {
+	font-size: 12px;
+	line-height: 1.4;
+
+	color: $discord-text-color;
+
+	.author {
+		display: flex;
+		align-items: center;
+
+		margin-bottom: 4px;
+		gap: 8px;
+
+		.avatar {
+			width: 24px;
+			height: 24px;
+
+			border-radius: 999px;
+
+			object-fit: cover;
+		}
+
+		.username {
+			font-weight: 600;
+
+			color: white;
+		}
+
+		.badge {
+			padding: 0 4px;
+
+			font-size: 10px;
+			font-weight: 600;
+			text-transform: uppercase;
+
+			border-radius: 4px;
+
+			background-color: $discord-badge-color;
+			color: white;
+		}
+	}
+
+	.embed {
+		display: flex;
+		flex-direction: column;
+
+		padding: 8px 12px;
+		gap: 8px;
+
+		border-left: 4px solid transparent;
+		border-radius: 4px;
+
+		background-color: $discord-embed-background-color;
+
+		overflow-wrap: anywhere;
+
+		.top {
+			display: flex;
+			justify-content: space-between;
+
+			gap: 12px;
+
+			.text {
+				min-width: 0;
+
+				.title {
+					font-weight: 600;
+
+					color: white;
+
+					&.link {
+						color: $discord-link-color;
+					}
+				}
+
+				.description {
+					margin-top: 4px;
+				}
+			}
+
+			.thumbnail {
+				flex-shrink: 0;
+
+				width: 56px;
+				height: 56px;
+
+				border-radius: 4px;
+
+				object-fit: cover;
+			}
+		}
+
+		.fields {
+			display: flex;
+			flex-wrap: wrap;
+
+			gap: 8px;
+
+			.field {
+				flex: 1 1 100%;
+				min-width: 0;
+
+				&.inline {
+					flex: 1 1 30%;
+				}
+
+				.name {
+					font-weight: 600;
+
+					color: white;
+				}
+			}
+		}
+
+		.image {
+			max-width: 100%;
+			max-height: 200px;
+
+			border-radius: 4px;
+
+			object-fit: contain;
+			object-position: left;
+		}
+
+		.footer {
+			display: flex;
+			align-items: center;
+
+			gap: 8px;
+
+			font-size: 11px;
+
+			.icon {
+				width: 16px;
+				height: 16px;
+
+				border-radius: 999px;
+
+				object-fit: cover;
+			}
+		}
+	}
+
+	.link {
+		color: $discord-link-color;
+	}
+
+	code {
+		padding: 0 4px;
+
+		font-size: 11px;
+
+		border-radius: 4px;
+
+		background-color: $discord-code-background-color;
+		color: $discord-text-color;
+	}
+}

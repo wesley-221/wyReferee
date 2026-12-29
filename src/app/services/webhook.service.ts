@@ -3,6 +3,7 @@ import { CacheService } from './cache.service';
 import { Lobby } from 'app/models/lobby';
 import { WyModBracketMap } from 'app/models/wytournament/mappool/wy-mod-bracket-map';
 import { ToastService } from './toast.service';
+import { ToastType } from 'app/models/toast';
 import { WebhookStoreService } from './storage/webhook-store.service';
 import { filter, take } from 'rxjs';
 import { IWebhookCustomization } from 'app/interfaces/i-webhook-customization';
@@ -265,6 +266,26 @@ export class WebhookService {
 			if (webhook.picks == true) {
 				window.electronApi.webhook.sendWebhook(webhook.url, body);
 			}
+		}
+	}
+
+	/**
+	 * Send a test message to a discord webhook
+	 *
+	 * @param webhookUrl the url of the webhook
+	 * @param webhookName the name of the webhook
+	 * @param referee the referee
+	 */
+	async sendTestMessage(webhookUrl: string, webhookName: string, referee: string): Promise<void> {
+		const body = WebhookMessageBuilder.buildTestMessage(webhookName, referee, this.getCustomization());
+
+		try {
+			await window.electronApi.webhook.sendWebhook(webhookUrl, body);
+
+			this.toastService.addToast('Successfully sent the test message to Discord.');
+		}
+		catch {
+			this.toastService.addToast('Unable to send the test message. Make sure the webhook URL is correct.', ToastType.Error);
 		}
 	}
 
