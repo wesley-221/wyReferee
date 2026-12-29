@@ -97,11 +97,11 @@
 
 		.role-filter,
 		.role-toggle {
-			--mat-standard-button-toggle-height: 32px;
-			--mat-standard-button-toggle-background-color: transparent;
-			--mat-standard-button-toggle-divider-color: transparent;
-			--mat-standard-button-toggle-text-color: #{$faded-text-color};
-			--mat-standard-button-toggle-selected-state-background-color: rgba(255, 255, 255, 0.15);
+			--mat-button-toggle-height: 32px;
+			--mat-button-toggle-background-color: transparent;
+			--mat-button-toggle-divider-color: transparent;
+			--mat-button-toggle-text-color: #{$faded-text-color};
+			--mat-button-toggle-selected-state-background-color: rgba(255, 255, 255, 0.15);
 		}
 
 		.person {
@@ -140,8 +140,8 @@
 				background: $background-color;
 
 				&.admin {
-					--mat-standard-button-toggle-selected-state-background-color: #{$primary};
-					--mat-standard-button-toggle-selected-state-text-color: #{$background-color};
+					--mat-button-toggle-selected-state-background-color: #{$primary};
+					--mat-button-toggle-selected-state-text-color: #{$background-color};
 				}
 			}
 		}

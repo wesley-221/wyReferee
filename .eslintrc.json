@@ -28,6 +28,7 @@
 			"rules": {
 				"@angular-eslint/directive-selector": 0,
 				"@angular-eslint/prefer-standalone": 0,
+				"@angular-eslint/prefer-inject": 0,
 				"@angular-eslint/component-selector": [
 					"error",
 					{
