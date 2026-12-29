@@ -53,6 +53,15 @@ export class AuthenticateService {
 	}
 
 	/**
+	 * Get a user by their osu! username
+	 *
+	 * @param osuUsername the osu! username of the user
+	 */
+	public getUserByOsuUsername(osuUsername: string): Observable<User> {
+		return this.httpClient.get<User>(`${this.apiUrl}v1/user-from-osu-user/${encodeURIComponent(osuUsername)}/0`);
+	}
+
+	/**
 	 * Get the data from the authenticated user
 	 */
 	public getMeData(): Observable<User> {
