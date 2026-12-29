@@ -1,24 +1,16 @@
 import { app, ipcMain, safeStorage } from "electron";
 
-import * as fs from 'fs';
-import * as fsPromises from 'fs/promises';
+import * as fs from 'fs/promises';
 import * as path from 'path';
 import { IPC_CHANNELS } from "../ipc-channels";
 
 const ircAuthFilePath = path.join(app.getPath('userData'), 'data', 'osu-credentials.bin');
 
-app.on('ready', () => {
-	// Create the file with default empty values if it doesn't exist
-	if (!fs.existsSync(ircAuthFilePath)) {
-		const defaultData = {
-			username: '',
-			password: '',
-			apiKey: ''
-		}
-
-		fs.writeFileSync(ircAuthFilePath, encrypt(defaultData), 'utf-8');
-	}
-});
+interface IrcAuthData {
+	username: string;
+	password: string;
+	apiKey: string;
+}
 
 export function registerIrcAuthenticationHandlers() {
 	/**
@@ -32,7 +24,7 @@ export function registerIrcAuthenticationHandlers() {
 	 * Get the stored irc username
 	 */
 	ipcMain.handle(IPC_CHANNELS.GET_IRC_USERNAME, async (event) => {
-		const currentData = getDecryptedIrcAuthData();
+		const currentData = await getDecryptedIrcAuthData();
 		return currentData.username;
 	});
 
@@ -40,7 +32,7 @@ export function registerIrcAuthenticationHandlers() {
 	 * Get the stored api key
 	 */
 	ipcMain.handle(IPC_CHANNELS.GET_API_KEY, async (event) => {
-		const currentData = getDecryptedIrcAuthData();
+		const currentData = await getDecryptedIrcAuthData();
 		return currentData.apiKey;
 	});
 
@@ -48,67 +40,80 @@ export function registerIrcAuthenticationHandlers() {
 	 * Update the api key in storage
 	 */
 	ipcMain.handle(IPC_CHANNELS.SET_API_KEY, async (event, apiKey: string) => {
-		const currentData = getDecryptedIrcAuthData();
+		const currentData = await getDecryptedIrcAuthData();
 
 		currentData.apiKey = apiKey;
 
-		await fsPromises.writeFile(ircAuthFilePath, encrypt(currentData), 'utf-8');
+		await saveIrcAuthData(currentData);
 	});
 
 	/**
 	 * Update the irc login credentials in storage
 	 */
 	ipcMain.handle(IPC_CHANNELS.SET_IRC_LOGIN, async (event, username: string, password: string) => {
-		const currentData = getDecryptedIrcAuthData();
+		const currentData = await getDecryptedIrcAuthData();
 
 		currentData.username = username;
 		currentData.password = password;
 
-		await fsPromises.writeFile(ircAuthFilePath, encrypt(currentData), 'utf-8');
+		await saveIrcAuthData(currentData);
 	});
 
 	/**
 	 * Clear the stored irc login credentials
 	 */
 	ipcMain.handle(IPC_CHANNELS.CLEAR_IRC_LOGIN, async (event) => {
-		const currentData = getDecryptedIrcAuthData();
+		const currentData = await getDecryptedIrcAuthData();
 
 		currentData.username = '';
 		currentData.password = '';
 
-		await fsPromises.writeFile(ircAuthFilePath, encrypt(currentData), 'utf-8');
+		await saveIrcAuthData(currentData);
 	});
 
 	/**
 	 * Clear the stored api key
 	 */
 	ipcMain.handle(IPC_CHANNELS.CLEAR_API_KEY, async (event) => {
-		const currentData = getDecryptedIrcAuthData();
+		const currentData = await getDecryptedIrcAuthData();
 
 		currentData.apiKey = '';
 
-		await fsPromises.writeFile(ircAuthFilePath, encrypt(currentData), 'utf-8');
+		await saveIrcAuthData(currentData);
 	});
 }
 
 /**
  * Read and decrypt the irc authentication data from storage
  */
-function getDecryptedIrcAuthData() {
-	const fileContent = fs.readFileSync(ircAuthFilePath);
-	const stringValue = safeStorage.decryptString(fileContent);
+async function getDecryptedIrcAuthData(): Promise<IrcAuthData> {
+	let fileContent: Buffer;
 
-	return JSON.parse(stringValue);
+	try {
+		fileContent = await fs.readFile(ircAuthFilePath);
+	}
+	catch (error: any) {
+		if (error?.code === 'ENOENT') {
+			return { username: '', password: '', apiKey: '' };
+		}
+
+		throw error;
+	}
+
+	const { result } = await safeStorage.decryptStringAsync(fileContent);
+
+	return JSON.parse(result);
 }
 
 /**
- * Encrypt a value for storage
+ * Encrypt and write the irc authentication data to storage
  *
- * @param value the value to encrypt
+ * @param data the data to store
  */
-function encrypt(value: any) {
-	const stringValue = JSON.stringify(value);
+async function saveIrcAuthData(data: IrcAuthData) {
+	const encryptedData = await safeStorage.encryptStringAsync(JSON.stringify(data));
 
-	return safeStorage.encryptString(stringValue);
+	await fs.mkdir(path.dirname(ircAuthFilePath), { recursive: true });
+	await fs.writeFile(ircAuthFilePath, new Uint8Array(encryptedData));
 }
 

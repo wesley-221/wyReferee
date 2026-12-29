@@ -12,7 +12,9 @@ export function registerAuthenticationHandlers() {
 	ipcMain.handle(IPC_CHANNELS.GET_SESSION, async (event) => {
 		try {
 			const sessionData = fs.readFileSync(sessionFilePath);
-			return safeStorage.decryptString(sessionData);
+			const { result } = await safeStorage.decryptStringAsync(sessionData);
+
+			return result;
 		}
 		catch (error) {
 			return null;
@@ -20,7 +22,7 @@ export function registerAuthenticationHandlers() {
 	});
 
 	ipcMain.handle(IPC_CHANNELS.SET_SESSION, async (event, session: string) => {
-		const encryptedSession = safeStorage.encryptString(session);
+		const encryptedSession = await safeStorage.encryptStringAsync(session);
 		fs.writeFileSync(sessionFilePath, new Uint8Array(encryptedSession));
 	});
 
