@@ -12,7 +12,6 @@ import { JoinIrcChannelComponent } from './components/dialogs/join-irc-channel/j
 import { BanBeatmapComponent } from './components/dialogs/ban-beatmap/ban-beatmap.component';
 import { MultiplayerLobbyMovePlayerComponent } from './components/dialogs/multiplayer-lobby-move-player/multiplayer-lobby-move-player.component';
 import { SendBeatmapResultComponent } from './components/dialogs/send-beatmap-result/send-beatmap-result.component';
-import { TournamentAddUserDialogComponent } from './components/dialogs/tournament-add-user-dialog/tournament-add-user-dialog.component';
 import { DeleteModBracketDialogComponent } from './components/dialogs/delete-mod-bracket-dialog/delete-mod-bracket-dialog.component';
 import { DeleteTournamentDialogComponent } from './components/dialogs/delete-tournament-dialog/delete-tournament-dialog.component';
 import { PublishTournamentDialogComponent } from './components/dialogs/publish-tournament-dialog/publish-tournament-dialog.component';
@@ -55,7 +54,6 @@ export function initStorage(storageDriver: StorageDriverService) {
 		BanBeatmapComponent,
 		MultiplayerLobbyMovePlayerComponent,
 		SendBeatmapResultComponent,
-		TournamentAddUserDialogComponent,
 		DeleteModBracketDialogComponent,
 		DeleteTournamentDialogComponent,
 		PublishTournamentDialogComponent,

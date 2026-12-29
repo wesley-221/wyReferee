@@ -1,41 +1,78 @@
-<div class="container-fluid" *ngIf="tournament | async as tournament">
-	<ng-container *ngIf="tournament.hasWyBinConnected()">
-		<h3>Import staff from wyBin</h3>
-		<p>Importing staff from wyBin will put Tournament hosts into the Administrator category and Referees into Tournament access.</p>
+<div class="tournament-access" *ngIf="tournament">
+	<div class="access-header">
+		<div class="heading">
+			<h2>Access</h2>
+			<p>Choose who can use this tournament and who can change it.</p>
+		</div>
 
-		<button mat-raised-button color="accent" (click)="importWyBinStaff()" *ngIf="tournament.hasWyBinConnected()">
-			<mat-icon class="sync" [ngClass]="{'rotate': importingFromWyBin == true}">sync</mat-icon> import staff from wyBin
+		<button mat-raised-button color="primary" *ngIf="tournament.hasWyBinConnected()" [disabled]="importingFromWyBin" (click)="importWyBinStaff()">
+			<mat-icon [class.rotate]="importingFromWyBin">sync</mat-icon> import staff from wyBin
 		</button>
+	</div>
 
-		<app-alert alertType="info">
-			In order for matches to be updated on wyBin when the final result has been sent, make sure that all the referee's have access to the tournament on wyReferee as well as have the Referee role on wyBin.
-		</app-alert>
-		<hr />
-	</ng-container>
+	<app-alert alertType="info">
+		Importing makes wyBin hosts <b>Admins</b> and gives referees <b>Access</b>. For final results to update wyBin, each referee needs access here and the Referee role on wyBin.
+	</app-alert>
 
-	<h3>Administrator</h3>
-	<p>Manage the users that you want to give full permission to. They will be able to change data, which will then trigger an update for all the users that have imported the tournament.</p>
-	<button mat-raised-button color="accent" (click)="addUserAsAdministrator()"><mat-icon>add</mat-icon> add new administrator</button>
+	<div class="roles">
+		<div class="role">
+			<b>Admin</b>
+			<p>Full permission. Changes update everyone who imported the tournament.</p>
+		</div>
 
-	<div class="all-users">
-		<div class="user" *ngFor="let administrator of tournament.administrators">
-			<a class="link" (click)="electronService.openLink(administrator.getOsuProfileUrl())">{{ administrator.username }}</a>
-
-			<button mat-mini-fab color="warn" (click)="removeAdministrator(administrator)"><mat-icon>delete</mat-icon></button>
+		<div class="role">
+			<b>Access</b>
+			<p>Has access to the tournament, allowing them to import the tournament.</p>
 		</div>
 	</div>
 
-	<hr />
+	<form class="add-person" (ngSubmit)="addPerson()">
+		<mat-form-field>
+			<input matInput name="osuUsername" placeholder="Add by osu! username" [(ngModel)]="osuUsername" />
+		</mat-form-field>
 
-	<h3>Tournament access</h3>
-	<p>Manage the users that you want to have access to the tournament. They will be able to import the tournament and mappools so they have access to all the data.</p>
-	<button mat-raised-button color="accent" (click)="addNewUser()"><mat-icon>add</mat-icon> add new user</button>
+		<button mat-flat-button color="primary" type="submit" [disabled]="addingPerson || !osuUsername.trim()">
+			<mat-icon>add</mat-icon> add
+		</button>
+	</form>
 
-	<div class="all-users">
-		<div class="user" *ngFor="let user of tournament.availableTo">
-			<a class="link" (click)="electronService.openLink(user.getOsuProfileUrl())">{{ user.username }}</a>
+	<div class="people">
+		<div class="people-toolbar">
+			<mat-form-field class="search-field">
+				<input matInput placeholder="Search by username" [(ngModel)]="searchFilter" />
+			</mat-form-field>
 
-			<button mat-mini-fab color="warn" (click)="removeUser(user)"><mat-icon>delete</mat-icon></button>
+			<mat-button-toggle-group class="role-filter" hideSingleSelectionIndicator [(value)]="roleFilter">
+				<mat-button-toggle value="all">
+					All &bull; {{ members.length }}
+				</mat-button-toggle>
+
+				<mat-button-toggle value="admin">
+					Admins &bull; {{ adminCount }}
+				</mat-button-toggle>
+
+				<mat-button-toggle value="access">
+					Access only &bull; {{ members.length - adminCount }}
+				</mat-button-toggle>
+			</mat-button-toggle-group>
 		</div>
+
+		<div class="person" *ngFor="let member of filteredMembers; trackBy: trackByUserId">
+			<a class="username" (click)="electronService.openLink(member.user.getOsuProfileUrl())">
+				{{ member.user.username }}
+			</a>
+
+			<mat-button-toggle-group class="role-toggle" [class.admin]="member.role === 'admin'" hideSingleSelectionIndicator [value]="member.role" (change)="changeRole(member.user, $event.value)">
+				<mat-button-toggle value="admin">Admin</mat-button-toggle>
+				<mat-button-toggle value="access">Access</mat-button-toggle>
+			</mat-button-toggle-group>
+
+			<button mat-button color="warn" (click)="removePerson(member.user)">
+				<mat-icon>delete</mat-icon>
+			</button>
+		</div>
+
+		<p class="empty-list" *ngIf="!members.length">Nobody has access yet. Add a person to get started.</p>
+		<p class="empty-list" *ngIf="members.length && !filteredMembers.length">No people match this filter.</p>
 	</div>
 </div>

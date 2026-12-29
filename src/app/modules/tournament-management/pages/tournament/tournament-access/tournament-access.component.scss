@@ -1,33 +1,164 @@
 @import "variables";
 
-.all-users {
+.tournament-access {
 	display: flex;
 	flex-direction: column;
 
-	margin-top: 8px;
+	padding: 8px;
+	gap: 12px;
 
-	max-height: 250px;
+	p {
+		margin: 0;
+		color: $faded-text-color;
+	}
 
-	overflow-y: auto;
-
-	.user {
+	.access-header {
 		display: flex;
-		flex: 1;
-		justify-content: space-between;
 		align-items: center;
+		justify-content: space-between;
 
-		padding: 4px;
+		gap: 16px;
 
-		background-color: $background-color;
+		.heading {
+			h2 {
+				margin: 0;
 
-		.link {
-			&:hover {
-				cursor: pointer;
+				font-weight: 600;
+
+				color: inherit;
 			}
 		}
 
-		&:nth-child(odd) {
-			background-color: lighten($background-color, 5%);
+		button {
+			flex-shrink: 0;
+
+			.rotate {
+				animation: rotate 0.5s ease-in-out infinite;
+			}
 		}
+	}
+
+	.roles {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		gap: 8px;
+
+		.role {
+			padding: 8px 12px;
+
+			border-radius: 4px;
+
+			background: $card-background-color;
+
+			b {
+				color: $primary;
+			}
+		}
+	}
+
+	mat-form-field {
+		margin: 0;
+	}
+
+	.add-person {
+		display: flex;
+		align-items: center;
+
+		padding: 12px;
+		gap: 8px;
+
+		border-radius: 4px;
+
+		background: $card-background-color;
+
+		mat-form-field {
+			flex: 1;
+		}
+	}
+
+	.people {
+		border-radius: 4px;
+
+		background: $card-background-color;
+
+		.people-toolbar {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+
+			padding: 12px;
+			gap: 8px;
+
+			.search-field {
+				width: 100%;
+			}
+		}
+
+		.role-filter,
+		.role-toggle {
+			--mat-standard-button-toggle-height: 32px;
+			--mat-standard-button-toggle-background-color: transparent;
+			--mat-standard-button-toggle-divider-color: transparent;
+			--mat-standard-button-toggle-text-color: #{$faded-text-color};
+			--mat-standard-button-toggle-selected-state-background-color: rgba(255, 255, 255, 0.15);
+		}
+
+		.person {
+			display: flex;
+			align-items: center;
+
+			padding: 4px 12px;
+			gap: 8px;
+
+			border-top: 1px solid $card-border-color;
+
+			&:hover {
+				background: rgba(255, 255, 255, 0.04);
+			}
+
+			.username {
+				flex: 0 1 200px;
+
+				min-width: 0;
+				overflow: hidden;
+
+				font-weight: 600;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+
+				color: inherit;
+
+				cursor: pointer;
+			}
+
+			.role-toggle {
+				flex-shrink: 0;
+
+				margin-right: auto;
+
+				background: $background-color;
+
+				&.admin {
+					--mat-standard-button-toggle-selected-state-background-color: #{$primary};
+					--mat-standard-button-toggle-selected-state-text-color: #{$background-color};
+				}
+			}
+		}
+
+		.empty-list {
+			padding: 12px;
+
+			border-top: 1px solid $card-border-color;
+		}
+	}
+}
+
+@keyframes rotate {
+	from {
+		transform: rotate(360deg);
+	}
+	to {
+		transform: rotate(0deg);
 	}
 }
