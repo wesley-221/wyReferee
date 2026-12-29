@@ -48,7 +48,8 @@ import { IMatchActionData } from '../../../../interfaces/i-match-action-data';
 @Component({
 	selector: 'app-irc',
 	templateUrl: './irc.component.html',
-	styleUrls: ['./irc.component.scss']
+	styleUrls: ['./irc.component.scss'],
+	standalone: false
 })
 export class IrcComponent implements OnInit, OnDestroy {
 	@ViewChild('ircChannelsTemplate', { static: true }) private ircChannelsTemplate!: TemplateRef<unknown>;

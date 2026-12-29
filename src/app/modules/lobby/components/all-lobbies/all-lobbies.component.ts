@@ -11,7 +11,8 @@ import { DeleteLobbiesDialogComponent } from 'app/components/dialogs/delete-lobb
 @Component({
 	selector: 'app-all-lobbies',
 	templateUrl: './all-lobbies.component.html',
-	styleUrls: ['./all-lobbies.component.scss']
+	styleUrls: ['./all-lobbies.component.scss'],
+	standalone: false
 })
 
 export class AllLobbiesComponent implements OnInit {

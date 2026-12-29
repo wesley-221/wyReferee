@@ -6,7 +6,8 @@ import { IMultiplayerLobbySettingsDialogData } from 'app/interfaces/i-multiplaye
 @Component({
 	selector: 'app-multiplayer-lobby-settings',
 	templateUrl: './multiplayer-lobby-settings.component.html',
-	styleUrls: ['./multiplayer-lobby-settings.component.scss']
+	styleUrls: ['./multiplayer-lobby-settings.component.scss'],
+	standalone: false
 })
 export class MultiplayerLobbySettingsComponent implements OnInit {
 	firstPick: string;

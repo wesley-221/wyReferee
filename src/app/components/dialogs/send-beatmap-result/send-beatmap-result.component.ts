@@ -9,7 +9,8 @@ import { IrcService } from 'app/services/irc.service';
 @Component({
 	selector: 'app-send-beatmap-result',
 	templateUrl: './send-beatmap-result.component.html',
-	styleUrls: ['./send-beatmap-result.component.scss']
+	styleUrls: ['./send-beatmap-result.component.scss'],
+	standalone: false
 })
 export class SendBeatmapResultComponent implements OnInit {
 	constructor(@Inject(MAT_DIALOG_DATA) public data: ISendBeatmapResultDialogData, public cacheService: CacheService, private ircService: IrcService, private dialogRef: MatDialogRef<SendBeatmapResultComponent>) { }

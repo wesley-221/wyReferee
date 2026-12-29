@@ -9,7 +9,8 @@ import { MatchDialogDataContextService } from '../../../../services/match-dialog
 @Component({
 	selector: 'app-irc-match-result',
 	templateUrl: './irc-match-result.component.html',
-	styleUrl: './irc-match-result.component.scss'
+	styleUrl: './irc-match-result.component.scss',
+	standalone: false
 })
 export class IrcMatchResultComponent implements OnChanges {
 	@Input() selectedLobby: Lobby;

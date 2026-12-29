@@ -8,7 +8,8 @@ import { debounceTime, filter } from 'rxjs';
 @Component({
 	selector: 'app-tournament-trigger-message',
 	templateUrl: './tournament-trigger-message.component.html',
-	styleUrls: ['./tournament-trigger-message.component.scss']
+	styleUrls: ['./tournament-trigger-message.component.scss'],
+	standalone: false
 })
 export class TournamentTriggerMessageComponent implements OnInit {
 	form: FormGroup;

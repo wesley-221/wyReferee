@@ -15,7 +15,8 @@ import { ImportWybinParticipantsDialogComponent } from '../../../../../../compon
 @Component({
 	selector: 'app-tournament-participants',
 	templateUrl: './tournament-participants.component.html',
-	styleUrls: ['./tournament-participants.component.scss']
+	styleUrls: ['./tournament-participants.component.scss'],
+	standalone: false
 })
 export class TournamentParticipantsComponent implements OnInit {
 	tournament: WyTournament;

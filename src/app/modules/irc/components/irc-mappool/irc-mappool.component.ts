@@ -8,7 +8,8 @@ import { WyModBracketMap } from '../../../../models/wytournament/mappool/wy-mod-
 @Component({
 	selector: 'app-irc-mappool',
 	templateUrl: './irc-mappool.component.html',
-	styleUrl: './irc-mappool.component.scss'
+	styleUrl: './irc-mappool.component.scss',
+	standalone: false
 })
 export class IrcMappoolComponent {
 	@Output() banBeatmapEmitter = new EventEmitter<{ beatmap: WyModBracketMap, modBracket: WyModBracket, multiplayerLobby: Lobby }>();

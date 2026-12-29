@@ -5,7 +5,8 @@ import { IMultiplayerLobbyDeleteDialogData } from 'app/interfaces/i-multiplayer-
 @Component({
 	selector: 'app-delete-lobby',
 	templateUrl: './delete-lobby.component.html',
-	styleUrls: ['./delete-lobby.component.scss']
+	styleUrls: ['./delete-lobby.component.scss'],
+	standalone: false
 })
 export class DeleteLobbyComponent implements OnInit {
 	constructor(@Inject(MAT_DIALOG_DATA) public data: IMultiplayerLobbyDeleteDialogData) { }

@@ -9,7 +9,8 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 @Component({
 	selector: 'app-import-tournament',
 	templateUrl: './import-tournament.component.html',
-	styleUrls: ['./import-tournament.component.scss']
+	styleUrls: ['./import-tournament.component.scss'],
+	standalone: false
 })
 export class ImportTournamentComponent implements OnInit {
 	allTournaments: WyTournament[];

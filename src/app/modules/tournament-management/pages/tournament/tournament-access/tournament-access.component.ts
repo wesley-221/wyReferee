@@ -14,7 +14,8 @@ import { TournamentEditStateService } from '../../../services/tournament-edit-st
 @Component({
 	selector: 'app-tournament-access',
 	templateUrl: './tournament-access.component.html',
-	styleUrls: ['./tournament-access.component.scss']
+	styleUrls: ['./tournament-access.component.scss'],
+	standalone: false
 })
 export class TournamentAccessComponent implements OnInit, OnDestroy {
 	tournament: WyTournament;

@@ -6,7 +6,8 @@ interface MarkdownRule {
 }
 
 @Pipe({
-	name: 'discordMarkdown'
+	name: 'discordMarkdown',
+	standalone: false
 })
 export class DiscordMarkdownPipe implements PipeTransform {
 	private readonly rules: MarkdownRule[] = [

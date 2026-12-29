@@ -18,7 +18,8 @@ import { FormGroupHelper } from '../../../../models/form-group-helper';
 @Component({
 	selector: 'app-mod-bracket',
 	templateUrl: './mod-bracket.component.html',
-	styleUrls: ['./mod-bracket.component.scss']
+	styleUrls: ['./mod-bracket.component.scss'],
+	standalone: false
 })
 export class ModBracketComponent implements OnInit, OnChanges {
 	@Input() tournament: WyTournament;

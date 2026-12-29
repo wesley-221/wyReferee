@@ -7,7 +7,8 @@ import { TutorialService } from 'app/services/tutorial.service';
 @Component({
 	selector: 'app-tutorial-overview',
 	templateUrl: './tutorial-overview.component.html',
-	styleUrls: ['./tutorial-overview.component.scss']
+	styleUrls: ['./tutorial-overview.component.scss'],
+	standalone: false
 })
 export class TutorialOverviewComponent implements OnInit {
 	constructor(public tutorialService: TutorialService, public electronService: ElectronService, private router: Router) { }

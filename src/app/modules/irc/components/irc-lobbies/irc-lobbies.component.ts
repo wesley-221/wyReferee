@@ -10,7 +10,8 @@ import { GenericService } from '../../../../services/generic.service';
 @Component({
 	selector: 'app-irc-lobbies',
 	templateUrl: './irc-lobbies.component.html',
-	styleUrl: './irc-lobbies.component.scss'
+	styleUrl: './irc-lobbies.component.scss',
+	standalone: false
 })
 export class IrcLobbiesComponent {
 	@Input() selectedChannel: IrcChannel;

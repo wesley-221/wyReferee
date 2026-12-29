@@ -11,7 +11,8 @@ import { ToastType } from '../../../../models/toast';
 @Component({
 	selector: 'app-tournament-create',
 	templateUrl: './tournament-create.component.html',
-	styleUrls: ['./tournament-create.component.scss']
+	styleUrls: ['./tournament-create.component.scss'],
+	standalone: false
 })
 export class TournamentCreateComponent implements OnInit, OnDestroy {
 	tournament: WyTournament;

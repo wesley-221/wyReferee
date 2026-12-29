@@ -19,7 +19,8 @@ import { map, Observable, startWith, Subscription } from 'rxjs';
 @Component({
 	selector: 'app-lobby-form',
 	templateUrl: './lobby-form.component.html',
-	styleUrls: ['./lobby-form.component.scss']
+	styleUrls: ['./lobby-form.component.scss'],
+	standalone: false
 })
 export class LobbyFormComponent implements OnInit {
 	@Input() isJoinLobbyForm: boolean;

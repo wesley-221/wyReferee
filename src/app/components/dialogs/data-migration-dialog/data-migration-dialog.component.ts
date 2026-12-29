@@ -4,7 +4,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 @Component({
 	selector: 'app-data-migration-dialog',
 	templateUrl: './data-migration-dialog.component.html',
-	styleUrls: ['./data-migration-dialog.component.scss']
+	styleUrls: ['./data-migration-dialog.component.scss'],
+	standalone: false
 })
 export class DataMigrationDialogComponent implements OnInit {
 	migrationOptionsFormGroup: FormGroup;

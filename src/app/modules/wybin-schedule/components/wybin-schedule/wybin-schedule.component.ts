@@ -7,7 +7,8 @@ import { take } from 'rxjs';
 @Component({
 	selector: 'app-wybin-schedule',
 	templateUrl: './wybin-schedule.component.html',
-	styleUrl: './wybin-schedule.component.scss'
+	styleUrl: './wybin-schedule.component.scss',
+	standalone: false
 })
 export class WybinScheduleComponent implements OnInit {
 	loading: boolean;

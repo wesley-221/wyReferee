@@ -12,7 +12,8 @@ import { GenericService } from '../../../../services/generic.service';
 @Component({
 	selector: 'app-irc-shortcut-commands',
 	templateUrl: './irc-shortcut-commands.component.html',
-	styleUrls: ['./irc-shortcut-commands.component.scss']
+	styleUrls: ['./irc-shortcut-commands.component.scss'],
+	standalone: false
 })
 export class IrcShortcutCommandsComponent implements OnInit {
 	@Input() lobby: Lobby;

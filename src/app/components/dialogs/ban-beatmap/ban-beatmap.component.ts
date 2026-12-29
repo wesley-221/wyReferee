@@ -7,7 +7,8 @@ import { IBanBeatmapDialogData } from 'app/interfaces/i-ban-beatmap-dialog-data'
 @Component({
 	selector: 'app-ban-beatmap',
 	templateUrl: './ban-beatmap.component.html',
-	styleUrls: ['./ban-beatmap.component.scss']
+	styleUrls: ['./ban-beatmap.component.scss'],
+	standalone: false
 })
 export class BanBeatmapComponent implements OnInit {
 	constructor(@Inject(MAT_DIALOG_DATA) public data: IBanBeatmapDialogData, public electronService: ElectronService) { }

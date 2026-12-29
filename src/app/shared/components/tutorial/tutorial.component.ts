@@ -6,7 +6,8 @@ import { MarkdownService } from 'ngx-markdown';
 @Component({
 	selector: 'app-tutorial',
 	templateUrl: './tutorial.component.html',
-	styleUrls: ['./tutorial.component.scss']
+	styleUrls: ['./tutorial.component.scss'],
+	standalone: false
 })
 export class TutorialComponent implements OnInit {
 	currentStepContent: string;

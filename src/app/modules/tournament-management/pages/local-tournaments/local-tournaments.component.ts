@@ -9,7 +9,8 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 @Component({
 	selector: 'app-local-tournaments',
 	templateUrl: './local-tournaments.component.html',
-	styleUrl: './local-tournaments.component.scss'
+	styleUrl: './local-tournaments.component.scss',
+	standalone: false
 })
 export class LocalTournamentsComponent implements OnInit {
 	allTournaments: WyTournament[];

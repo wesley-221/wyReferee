@@ -7,7 +7,8 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 @Component({
 	selector: 'app-tournament-filters',
 	templateUrl: './tournament-filters.component.html',
-	styleUrl: './tournament-filters.component.scss'
+	styleUrl: './tournament-filters.component.scss',
+	standalone: false
 })
 export class TournamentFiltersComponent implements OnInit {
 	@Input() users$: Observable<User[]>;

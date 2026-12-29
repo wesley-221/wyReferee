@@ -5,7 +5,8 @@ import { MultiplayerDataUser } from 'app/models/store-multiplayer/multiplayer-da
 @Component({
 	selector: 'app-axs-calculator',
 	templateUrl: './axs-calculator.component.html',
-	styleUrls: ['./axs-calculator.component.scss']
+	styleUrls: ['./axs-calculator.component.scss'],
+	standalone: false
 })
 export class AxsCalculatorComponent implements OnInit {
 	playerOneAccuracy = 100;

@@ -14,7 +14,8 @@ import { GenericService } from '../../../../services/generic.service';
 @Component({
 	selector: 'app-irc-player-management',
 	templateUrl: './irc-player-management.component.html',
-	styleUrls: ['./irc-player-management.component.scss']
+	styleUrls: ['./irc-player-management.component.scss'],
+	standalone: false
 })
 export class IrcPlayerManagementComponent implements OnInit, OnChanges {
 	@Input() lobby: Lobby;

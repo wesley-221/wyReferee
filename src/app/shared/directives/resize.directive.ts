@@ -5,7 +5,8 @@ import { DOCUMENT } from '@angular/common';
 type ResizeAxis = 'x' | 'y';
 
 @Directive({
-	selector: '[appResize]'
+	selector: '[appResize]',
+	standalone: false
 })
 export class ResizeDirective implements OnDestroy {
 	@Input() resizeAxis: ResizeAxis = 'x';

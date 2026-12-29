@@ -12,7 +12,8 @@ import { MatDialog } from '@angular/material/dialog';
 @Component({
 	selector: 'app-irc-referee-tools',
 	templateUrl: './irc-referee-tools.component.html',
-	styleUrls: ['./irc-referee-tools.component.scss']
+	styleUrls: ['./irc-referee-tools.component.scss'],
+	standalone: false
 })
 export class IrcRefereeToolsComponent {
 	@Input() selectedLobby: Lobby;

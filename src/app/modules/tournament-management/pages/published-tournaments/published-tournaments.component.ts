@@ -9,7 +9,8 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 @Component({
 	selector: 'app-published-tournaments',
 	templateUrl: './published-tournaments.component.html',
-	styleUrl: './published-tournaments.component.scss'
+	styleUrl: './published-tournaments.component.scss',
+	standalone: false
 })
 export class PublishedTournamentsComponent implements OnInit {
 	allTournaments: WyTournament[];

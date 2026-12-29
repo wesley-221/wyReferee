@@ -5,7 +5,8 @@ import { AppConfig } from '../../../../../environments/environment';
 @Component({
 	selector: 'app-changelog',
 	templateUrl: './changelog.component.html',
-	styleUrls: ['./changelog.component.scss']
+	styleUrls: ['./changelog.component.scss'],
+	standalone: false
 })
 export class ChangelogComponent implements OnInit {
 	changelogReleases: { version: string; body: string }[];

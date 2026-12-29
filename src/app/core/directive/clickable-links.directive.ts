@@ -2,7 +2,8 @@ import { Directive, HostListener } from '@angular/core';
 import { ElectronService } from 'app/services/electron.service';
 
 @Directive({
-	selector: '[clickableLinks]'
+	selector: '[clickableLinks]',
+	standalone: false
 })
 export class ClickableLinksDirective {
 	constructor(private electronService: ElectronService) { }

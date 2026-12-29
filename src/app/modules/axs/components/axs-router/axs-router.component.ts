@@ -5,7 +5,8 @@ import { AuthenticateService } from 'app/services/authenticate.service';
 @Component({
 	selector: 'app-axs-router',
 	templateUrl: './axs-router.component.html',
-	styleUrls: ['./axs-router.component.scss']
+	styleUrls: ['./axs-router.component.scss'],
+	standalone: false
 })
 export class AxsRouterComponent implements OnInit {
 	sidebarMenu: SidebarItem[] = [

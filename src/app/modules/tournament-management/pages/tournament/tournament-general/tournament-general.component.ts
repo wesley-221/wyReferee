@@ -10,7 +10,8 @@ import { debounceTime, filter } from 'rxjs';
 @Component({
 	selector: 'app-tournament-general',
 	templateUrl: './tournament-general.component.html',
-	styleUrls: ['./tournament-general.component.scss']
+	styleUrls: ['./tournament-general.component.scss'],
+	standalone: false
 })
 export class TournamentGeneralComponent implements OnInit {
 	tournament: WyTournament;

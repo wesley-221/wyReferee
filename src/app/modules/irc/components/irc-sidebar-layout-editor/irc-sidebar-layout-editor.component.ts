@@ -7,7 +7,8 @@ import { CdkDragDrop } from '@angular/cdk/drag-drop';
 @Component({
 	selector: 'app-irc-sidebar-layout-editor',
 	templateUrl: './irc-sidebar-layout-editor.component.html',
-	styleUrl: './irc-sidebar-layout-editor.component.scss'
+	styleUrl: './irc-sidebar-layout-editor.component.scss',
+	standalone: false
 })
 export class IrcSidebarLayoutEditorComponent {
 	@Input() sidebar: 'left' | 'right';

@@ -5,7 +5,8 @@ import { IWebhookEmbed, IWebhookMessage } from 'app/interfaces/i-webhook-message
 	selector: 'app-discord-message',
 	templateUrl: './discord-message.component.html',
 	styleUrl: './discord-message.component.scss',
-	encapsulation: ViewEncapsulation.None
+	encapsulation: ViewEncapsulation.None,
+	standalone: false
 })
 export class DiscordMessageComponent {
 	@Input() message: IWebhookMessage;

@@ -9,7 +9,8 @@ import { ToastService } from 'app/services/toast.service';
 	styleUrls: ['./toast.component.scss'],
 	animations: [
 		trigger('simpleFadeAnimation', [])
-	]
+	],
+	standalone: false
 })
 
 export class ToastComponent implements OnInit {

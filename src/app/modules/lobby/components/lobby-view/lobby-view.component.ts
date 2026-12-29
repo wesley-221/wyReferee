@@ -24,7 +24,8 @@ import { WyModBracketMap } from 'app/models/wytournament/mappool/wy-mod-bracket-
 @Component({
 	selector: 'app-lobby-view',
 	templateUrl: './lobby-view.component.html',
-	styleUrls: ['./lobby-view.component.scss']
+	styleUrls: ['./lobby-view.component.scss'],
+	standalone: false
 })
 
 export class LobbyViewComponent implements OnInit {

@@ -5,7 +5,8 @@ import { IrcService } from '../../../../services/irc.service';
 @Component({
 	selector: 'app-irc-match-settings-multiplayer-lobby-settings',
 	templateUrl: './irc-match-settings-multiplayer-lobby-settings.component.html',
-	styleUrl: './irc-match-settings-multiplayer-lobby-settings.component.scss'
+	styleUrl: './irc-match-settings-multiplayer-lobby-settings.component.scss',
+	standalone: false
 })
 export class IrcMatchSettingsMultiplayerLobbySettingsComponent {
 	@ViewChild('teamMode') teamMode: ElementRef;

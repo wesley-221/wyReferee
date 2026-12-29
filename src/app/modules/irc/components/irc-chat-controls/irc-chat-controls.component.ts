@@ -4,7 +4,8 @@ import { SlashCommand } from '../../../../models/slash-command';
 @Component({
 	selector: 'app-irc-chat-controls',
 	templateUrl: './irc-chat-controls.component.html',
-	styleUrl: './irc-chat-controls.component.scss'
+	styleUrl: './irc-chat-controls.component.scss',
+	standalone: false
 })
 export class IrcChatControlsComponent {
 	@Output() sendMessageEmitter = new EventEmitter<KeyboardEvent>();

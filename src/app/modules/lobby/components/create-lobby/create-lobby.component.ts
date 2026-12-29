@@ -18,7 +18,8 @@ import { LobbyCreationContextService } from 'app/services/lobby-creation-context
 @Component({
 	selector: 'app-create-lobby',
 	templateUrl: './create-lobby.component.html',
-	styleUrls: ['./create-lobby.component.scss']
+	styleUrls: ['./create-lobby.component.scss'],
+	standalone: false
 })
 
 export class CreateLobbyComponent implements OnInit {

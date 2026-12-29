@@ -5,7 +5,8 @@ import { IrcChannel } from '../../../models/irc/irc-channel';
 @Component({
 	selector: 'app-archive-irc-channel-dialog',
 	templateUrl: './archive-irc-channel-dialog.component.html',
-	styleUrl: './archive-irc-channel-dialog.component.scss'
+	styleUrl: './archive-irc-channel-dialog.component.scss',
+	standalone: false
 })
 export class ArchiveIrcChannelDialogComponent {
 	rememberChoice = false;

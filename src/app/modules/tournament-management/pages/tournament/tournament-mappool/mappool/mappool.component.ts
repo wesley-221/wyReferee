@@ -15,7 +15,8 @@ interface DefaultBracketDefinition {
 @Component({
 	selector: 'app-mappool',
 	templateUrl: './mappool.component.html',
-	styleUrls: ['./mappool.component.scss']
+	styleUrls: ['./mappool.component.scss'],
+	standalone: false
 })
 export class MappoolComponent implements OnChanges, OnInit {
 	@Input() tournament: WyTournament;

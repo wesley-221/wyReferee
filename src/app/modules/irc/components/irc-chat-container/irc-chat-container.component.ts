@@ -14,7 +14,8 @@ import { IMatchActionData } from '../../../../interfaces/i-match-action-data';
 @Component({
 	selector: 'app-irc-chat-container',
 	templateUrl: './irc-chat-container.component.html',
-	styleUrl: './irc-chat-container.component.scss'
+	styleUrl: './irc-chat-container.component.scss',
+	standalone: false
 })
 export class IrcChatContainerComponent implements OnInit {
 	@ViewChild('normalChatVirtualScroller') normalChatVirtualScroller: CdkVirtualScrollViewport;

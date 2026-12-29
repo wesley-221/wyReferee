@@ -14,7 +14,8 @@ import { TournamentService } from 'app/services/tournament.service';
 @Component({
 	selector: 'app-tournament-card',
 	templateUrl: './tournament-card.component.html',
-	styleUrls: ['./tournament-card.component.scss']
+	styleUrls: ['./tournament-card.component.scss'],
+	standalone: false
 })
 export class TournamentCardComponent implements OnInit {
 	@Input() tournament: WyTournament;

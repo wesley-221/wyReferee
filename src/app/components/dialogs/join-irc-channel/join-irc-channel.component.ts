@@ -5,7 +5,8 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 @Component({
 	selector: 'app-join-irc-channel',
 	templateUrl: './join-irc-channel.component.html',
-	styleUrls: ['./join-irc-channel.component.scss']
+	styleUrls: ['./join-irc-channel.component.scss'],
+	standalone: false
 })
 export class JoinIrcChannelComponent {
 	validationForm: FormGroup;

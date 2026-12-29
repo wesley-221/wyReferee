@@ -4,7 +4,8 @@ import { IrcService } from '../../../../services/irc.service';
 @Component({
 	selector: 'app-webhook-preview',
 	templateUrl: './webhook-preview.component.html',
-	styleUrl: './webhook-preview.component.scss'
+	styleUrl: './webhook-preview.component.scss',
+	standalone: false
 })
 export class WebhookPreviewComponent {
 	webhookTitle = 'Grand finals: **Team 1** vs. **Team 2**';

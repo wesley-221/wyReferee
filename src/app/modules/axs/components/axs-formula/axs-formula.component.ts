@@ -11,7 +11,8 @@ import { Misc } from 'app/shared/misc';
 @Component({
 	selector: 'app-axs-formula',
 	templateUrl: './axs-formula.component.html',
-	styleUrls: ['./axs-formula.component.scss']
+	styleUrls: ['./axs-formula.component.scss'],
+	standalone: false
 })
 export class AxsFormulaComponent implements OnInit {
 	multiplayerLink = 'https://osu.ppy.sh/community/matches/76323975';

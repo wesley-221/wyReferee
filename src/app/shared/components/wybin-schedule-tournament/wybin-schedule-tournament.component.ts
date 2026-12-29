@@ -8,7 +8,8 @@ import { LobbyCreationContextService } from '../../../services/lobby-creation-co
 @Component({
 	selector: 'app-wybin-schedule-tournament',
 	templateUrl: './wybin-schedule-tournament.component.html',
-	styleUrl: './wybin-schedule-tournament.component.scss'
+	styleUrl: './wybin-schedule-tournament.component.scss',
+	standalone: false
 })
 export class WybinScheduleTournamentComponent {
 	@Input() personalSchedule: PersonalSchedule;

@@ -10,7 +10,8 @@ import { TournamentEditStateService } from '../../../services/tournament-edit-st
 @Component({
 	selector: 'app-tournament-wybin',
 	templateUrl: './tournament-wybin.component.html',
-	styleUrls: ['./tournament-wybin.component.scss']
+	styleUrls: ['./tournament-wybin.component.scss'],
+	standalone: false
 })
 export class TournamentWybinComponent implements OnInit {
 	@Input() tournament: WyTournament;

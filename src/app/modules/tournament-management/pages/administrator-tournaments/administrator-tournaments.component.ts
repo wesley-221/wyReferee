@@ -8,7 +8,8 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 @Component({
 	selector: 'app-administrator-tournaments',
 	templateUrl: './administrator-tournaments.component.html',
-	styleUrls: ['./administrator-tournaments.component.scss']
+	styleUrls: ['./administrator-tournaments.component.scss'],
+	standalone: false
 })
 export class AdministratorTournamentsComponent implements OnInit {
 	allTournaments: WyTournament[];

@@ -5,7 +5,8 @@ import { WyTournament } from 'app/models/wytournament/wy-tournament';
 @Component({
 	selector: 'app-tournament-team-participants',
 	templateUrl: './tournament-team-participants.component.html',
-	styleUrls: ['./tournament-team-participants.component.scss']
+	styleUrls: ['./tournament-team-participants.component.scss'],
+	standalone: false
 })
 export class TournamentTeamParticipantsComponent {
 	@Input() form: FormGroup;

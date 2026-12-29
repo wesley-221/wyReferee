@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { WyModBracket } from 'app/models/wytournament/mappool/wy-mod-bracket';
 
 @Pipe({
-	name: 'searchmodbracket'
+	name: 'searchmodbracket',
+	standalone: false
 })
 export class SearchModBracketPipe implements PipeTransform {
 	transform(allModbrackets: WyModBracket[], beatmapName: string): any {

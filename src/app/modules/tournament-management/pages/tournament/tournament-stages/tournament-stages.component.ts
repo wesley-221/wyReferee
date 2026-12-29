@@ -13,7 +13,8 @@ import { debounceTime, filter } from 'rxjs';
 @Component({
 	selector: 'app-tournament-stages',
 	templateUrl: './tournament-stages.component.html',
-	styleUrls: ['./tournament-stages.component.scss']
+	styleUrls: ['./tournament-stages.component.scss'],
+	standalone: false
 })
 export class TournamentStagesComponent implements OnInit {
 	form: FormGroup;

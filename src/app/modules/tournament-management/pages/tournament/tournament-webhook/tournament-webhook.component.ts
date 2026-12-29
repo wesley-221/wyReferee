@@ -24,7 +24,8 @@ interface WebhookMessageGroup {
 @Component({
 	selector: 'app-tournament-webhook',
 	templateUrl: './tournament-webhook.component.html',
-	styleUrls: ['./tournament-webhook.component.scss']
+	styleUrls: ['./tournament-webhook.component.scss'],
+	standalone: false
 })
 export class TournamentWebhookComponent implements OnInit, OnDestroy {
 	form: FormGroup;

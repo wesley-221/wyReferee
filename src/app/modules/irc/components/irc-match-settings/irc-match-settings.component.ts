@@ -6,7 +6,8 @@ import { WyTeam } from '../../../../models/wytournament/wy-team';
 @Component({
 	selector: 'app-irc-match-settings',
 	templateUrl: './irc-match-settings.component.html',
-	styleUrl: './irc-match-settings.component.scss'
+	styleUrl: './irc-match-settings.component.scss',
+	standalone: false
 })
 export class IrcMatchSettingsComponent {
 	@Output() openLobbyDialogEmitter = new EventEmitter<void>();

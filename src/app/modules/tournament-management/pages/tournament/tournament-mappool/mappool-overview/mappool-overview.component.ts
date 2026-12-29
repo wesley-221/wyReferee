@@ -13,7 +13,8 @@ import { FormGroupHelper } from '../../../../models/form-group-helper';
 @Component({
 	selector: 'app-mappool-overview',
 	templateUrl: './mappool-overview.component.html',
-	styleUrls: ['./mappool-overview.component.scss']
+	styleUrls: ['./mappool-overview.component.scss'],
+	standalone: false
 })
 export class MappoolOverviewComponent implements OnInit {
 	@Input() tournament: WyTournament;

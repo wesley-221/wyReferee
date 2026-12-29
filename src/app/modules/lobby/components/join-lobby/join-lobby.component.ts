@@ -17,7 +17,8 @@ import { WybinService } from 'app/services/wybin.service';
 @Component({
 	selector: 'app-join-lobby',
 	templateUrl: './join-lobby.component.html',
-	styleUrls: ['./join-lobby.component.scss']
+	styleUrls: ['./join-lobby.component.scss'],
+	standalone: false
 })
 export class JoinLobbyComponent implements OnInit {
 	@ViewChild(LobbyFormComponent) lobbyFormComponent: LobbyFormComponent;

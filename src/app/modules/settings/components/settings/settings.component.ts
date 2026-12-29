@@ -15,7 +15,8 @@ import { SettingsStoreService } from '../../../../services/storage/settings-stor
 @Component({
 	selector: 'app-settings',
 	templateUrl: './settings.component.html',
-	styleUrls: ['./settings.component.scss']
+	styleUrls: ['./settings.component.scss'],
+	standalone: false
 })
 
 export class SettingsComponent implements OnInit {

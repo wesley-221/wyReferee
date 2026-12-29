@@ -8,7 +8,8 @@ import { ToastType } from '../../../../models/toast';
 @Component({
 	selector: 'app-irc-layout-library',
 	templateUrl: './irc-layout-library.component.html',
-	styleUrl: './irc-layout-library.component.scss'
+	styleUrl: './irc-layout-library.component.scss',
+	standalone: false
 })
 export class IrcLayoutLibraryComponent {
 	@Output() closeLayoutEditorEmitter = new EventEmitter<void>();
