@@ -1,12 +1,10 @@
 <div class="toast-area">
 	<div *ngFor="let toast of allToasts" (click)="removeToast(toast)" class="toast"
-	[@simpleFadeAnimation]="'in'"
-	(@simpleFadeAnimation.start)="onAnimationEvent($event)"
 		[ngClass]="{'toast-information': toast.toastType == toastType.Information,
 						'toast-warning': toast.toastType == toastType.Warning,
 						'toast-error': toast.toastType == toastType.Error }">
 		<div class="border">
-			<div class="inner-border" [ngStyle]="{ 'transition': 'width ' + (toast.duration * 1000) + 'ms linear'}"></div>
+			<div class="inner-border" [style.animation-duration.s]="toast.duration"></div>
 		</div>
 
 		<div class="toast-container">

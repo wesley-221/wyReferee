@@ -1,6 +1,6 @@
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -36,10 +36,6 @@ import { ResetIrcLayoutDialogComponent } from './components/dialogs/reset-irc-la
 import { ImportWybinParticipantsDialogComponent } from './components/dialogs/import-wybin-participants-dialog/import-wybin-participants-dialog.component';
 import { ArchiveIrcChannelDialogComponent } from './components/dialogs/archive-irc-channel-dialog/archive-irc-channel-dialog.component';
 
-export function initStorage(storageDriver: StorageDriverService) {
-	return () => storageDriver.init();
-}
-
 @NgModule({
 	declarations: [
 		AppComponent,
@@ -73,7 +69,6 @@ export function initStorage(storageDriver: StorageDriverService) {
 	],
 	imports: [
 		BrowserModule,
-		BrowserAnimationsModule,
 		AppRoutingModule,
 		MarkdownModule.forRoot(),
 		SharedModule
@@ -84,7 +79,8 @@ export function initStorage(storageDriver: StorageDriverService) {
 				credentialsInterceptor
 			])
 		),
-		{ provide: APP_INITIALIZER, useFactory: initStorage, deps: [StorageDriverService], multi: true }
+		provideAppInitializer(() => inject(StorageDriverService).init()),
+		{ provide: OVERLAY_DEFAULT_CONFIG, useValue: { usePopover: false } }
 	],
 	bootstrap: [AppComponent]
 })
