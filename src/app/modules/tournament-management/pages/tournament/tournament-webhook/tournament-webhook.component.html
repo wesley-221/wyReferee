@@ -1,175 +1,123 @@
-<form [formGroup]="form">
-	<h3>What is a webhook?</h3>
-	<p>To put it simple, a webhook is a link to a channel where this client sends a message to. The messages being send currently to that channel are:</p>
+<div class="webhook-page">
+	<div class="page-header">
+		<div class="text">
+			<h2>Webhooks</h2>
+			<p>Choose which match updates wyReferee posts to your Discord channels.</p>
+		</div>
 
-	<ul>
-		<li>When a referee bans a map for either team</li>
-		<li>When a map finishes</li>
-		<li>When the referee sends the final result</li>
-	</ul>
+		<button mat-raised-button color="primary" type="button" (click)="openInstructions(instructions)">
+			How to create a webhook
+		</button>
+	</div>
 
-	<h3>How to create a Discord webhook</h3>
-	<i>NOTE: this step is only required when there is no webhook available.</i>
-	<ul>
-		<li>Go to the server you want the messages to be send to</li>
-		<li>Right click on the channel you want the messages to be send to</li>
-		<li>Click on "Edit Channel"</li>
-		<li>Click on "Integrations"</li>
-		<li>Click on "Create Webhook"</li>
-		<li>Fill in the fields and finally copy the "Webhook url"</li>
-	</ul>
+	<div class="columns">
+		<div class="webhook-list">
+			<mat-nav-list>
+				<button mat-list-item type="button" class="webhook-item" *ngFor="let webhookGroup of webhooks.controls; let i = index" [activated]="i === selectedIndex" [class.active]="i === selectedIndex" (click)="selectWebhook(i)">
+					<span matListItemTitle>
+						{{ webhookGroup.get('name').value || 'Unnamed webhook' }}
+					</span>
 
-	<hr />
+					<span matListItemLine [title]="getEnabledMessages(webhookGroup)">
+						{{ getEnabledMessages(webhookGroup) }}
+					</span>
+				</button>
+			</mat-nav-list>
 
-	<h3>Webhook options explanation</h3>
-	<ul>
-		<li>
-			Match creation
-			<ul>
-				<li>Whenever a match gets created, an embed message will be sent to the channel with information of the match</li>
-			</ul>
-		</li>
+			<button mat-raised-button type="button" color="primary" (click)="createWebhook()">
+				<mat-icon>add</mat-icon> add webhook
+			</button>
+		</div>
 
-		<li>
-			Picks
-			<ul>
-				<li>Whenever a beatmap gets picked, an embed message will be sent to the channel with which player/team has picked which beatmap</li>
-			</ul>
-		</li>
+		<form class="editor" *ngIf="selectedWebhook as webhook; else noWebhooks" [formGroup]="webhook">
+			<mat-form-field class="full-width">
+				<mat-label>Name</mat-label>
+				<input matInput formControlName="name" placeholder="Used to identify the webhook" />
 
-		<li>
-			Bans
-			<ul>
-				<li>Whenever a beatmap gets banned, an embed message will be sent to the channel with which player/team has banned which beatmap</li>
-			</ul>
-		</li>
+				<mat-error *ngIf="webhook.get('name').invalid">This field is required</mat-error>
+			</mat-form-field>
 
-		<li>
-			Match summary
-			<ul>
-				<li>Whenever a referee presses the button for the match summary, an embed message will be sent to the channel with the full match summary such as picks and bans</li>
-			</ul>
-		</li>
+			<div class="url">
+				<mat-form-field>
+					<mat-label>Webhook URL</mat-label>
+					<input matInput formControlName="url" placeholder="Paste the URL from Discord" />
 
-		<li>
-			Match result
-			<ul>
-				<li>Whenever the players/teams have finished the beatmap, an embed message will be sent to the channel showing which team has won the pick as well as showing the current match score</li>
-			</ul>
-		</li>
+					<mat-error *ngIf="webhook.get('url').invalid">This field is required</mat-error>
+				</mat-form-field>
 
-		<li>
-			Final creation
-			<ul>
-				<li>Whenever a referee clicks on the dialog to send the final result, an embed message will be sent to the channel showing the final score, multiplayer link, first pick and bans of the match</li>
-			</ul>
-		</li>
-	</ul>
-
-	<hr />
-
-	<h3>Qualifier lobby</h3>
-	<p>When creating a lobby you can mark that lobby as a Qualifier lobby. When a lobby is marked as such, the only webhook that will be sent is <code>Match creation</code>. All other webhooks will <b>not</b> be sent.</p>
-
-	<hr />
-
-	<button mat-raised-button color="primary" (click)="createWebhook()">
-		<mat-icon>add</mat-icon> add new webhook
-	</button>
-
-	<app-alert alertType="info" *ngIf="webhooks.length <= 0">
-		You have no webhooks setup.
-	</app-alert>
-
-	<div class="all-webhooks" formArrayName="webhooks">
-		<div class="webhook" *ngFor="let webhookGroup of webhooks.controls; let i = index" [formGroupName]="i">
-			<div class="title">
-				<h3 *ngIf="webhookGroup.get('name').value == null">Unnamed webhook</h3>
-				<h3 *ngIf="webhookGroup.get('name').value != null">{{ webhookGroup.get('name').value }}</h3>
-
-				<button mat-mini-fab color="warn" (click)="removeWebhook(i)">
-					<mat-icon>delete</mat-icon>
+				<button mat-raised-button type="button" color="primary" [disabled]="!webhook.get('url').value || isSendingTest" (click)="sendTest()">
+					Send test
 				</button>
 			</div>
 
-			<div class="row">
-				<div class="col">
-					<mat-form-field class="full-width">
-						<mat-label>Webhook name</mat-label>
-						<input matInput formControlName="name" />
+			<app-alert alertType="info">
+				For qualifier lobbies only Match creation gets sent (if toggled on). All other webhooks are <b>skipped</b>, even if they are toggled on.
+			</app-alert>
 
-						<mat-error *ngIf="webhookGroup.get('name').errors && (webhookGroup.get('name').touched || webhookGroup.get('name').dirty)">
-							This field is required
-						</mat-error>
-					</mat-form-field>
+			<div class="message-group" *ngFor="let group of messageGroups">
+				<div class="group-title">{{ group.title }}</div>
 
-					<p>Used to identify the webhook</p>
-				</div>
+				<div class="message-option" *ngFor="let option of group.options">
+					<label class="text" [attr.for]="toggle.buttonId">
+						<span class="name" [id]="'webhook-' + option.type">{{ option.name }}</span>
+						<span class="description">{{ option.description }}</span>
+					</label>
 
-				<div class="col">
-					<mat-form-field class="full-width">
-						<mat-label>Webhook url</mat-label>
-						<input matInput formControlName="url" />
-
-						<mat-error *ngIf="webhookGroup.get('url').errors && (webhookGroup.get('url').touched || webhookGroup.get('url').dirty)">
-							This field is required
-						</mat-error>
-					</mat-form-field>
-
-					<p>The url of the webhook</p>
+					<mat-slide-toggle #toggle color="primary" [formControlName]="option.type"></mat-slide-toggle>
 				</div>
 			</div>
 
-			<h3>Options</h3>
+			<button mat-raised-button type="button" color="warn" (click)="removeWebhook(selectedIndex)">
+				Delete webhook
+			</button>
+		</form>
 
-			<div class="all-options">
-				<div class="option">
-					<div class="description">
-						Match creation
+		<ng-template #noWebhooks>
+			<app-alert alertType="info">
+				There are no webhooks yet. Add one to get started.
+			</app-alert>
+		</ng-template>
+
+		<div class="preview" *ngIf="selectedWebhook as webhook">
+			<h3>Preview in Discord</h3>
+
+			<ng-container *ngFor="let group of messageGroups">
+				<ng-container *ngFor="let option of group.options">
+					<div class="preview-message" *ngIf="sampleMessages && webhook.get(option.type).value">
+						<div class="label">
+							<span class="name">{{ option.name }}</span>
+						</div>
+
+						<app-discord-message [message]="sampleMessages[option.type]"></app-discord-message>
 					</div>
+				</ng-container>
+			</ng-container>
 
-					<mat-slide-toggle formControlName="matchCreation"></mat-slide-toggle>
-				</div>
-
-				<div class="option">
-					<div class="description">
-						Picks
-					</div>
-					<mat-slide-toggle formControlName="picks"></mat-slide-toggle>
-				</div>
-
-				<div class="option">
-					<div class="description">
-						Bans
-					</div>
-
-					<mat-slide-toggle formControlName="bans"></mat-slide-toggle>
-				</div>
-
-				<div class="option">
-					<div class="description">
-						Match summary
-					</div>
-
-					<mat-slide-toggle formControlName="matchSummary"></mat-slide-toggle>
-				</div>
-
-				<div class="option">
-					<div class="description">
-						Match result
-					</div>
-
-					<mat-slide-toggle formControlName="matchResult"></mat-slide-toggle>
-				</div>
-
-				<div class="option">
-					<div class="description">
-						Final result
-					</div>
-
-					<mat-slide-toggle formControlName="finalResult"></mat-slide-toggle>
-				</div>
-			</div>
+			<p *ngIf="!hasEnabledMessages(webhook)">
+				This webhook does not send any messages. Turn one on to see a preview.
+			</p>
 		</div>
 	</div>
-</form>
+</div>
+
+<ng-template #instructions>
+	<h2 mat-dialog-title>How to create a Discord webhook</h2>
+
+	<mat-dialog-content class="mat-typography">
+		<p>A webhook is a link to a Discord channel that wyReferee sends messages to. You need permission to manage webhooks in the server.</p>
+
+		<ol>
+			<li>Go to the server you want the messages to be sent to</li>
+			<li>Right click on the channel you want the messages to be sent to</li>
+			<li>Click on "Edit Channel"</li>
+			<li>Click on "Integrations"</li>
+			<li>Click on "Create Webhook"</li>
+			<li>Fill in the fields and copy the webhook URL</li>
+			<li>Paste the URL in the "Webhook URL" field</li>
+		</ol>
+	</mat-dialog-content>
+
+	<mat-dialog-actions align="end">
+		<button mat-button mat-dialog-close>Close</button>
+	</mat-dialog-actions>
+</ng-template>

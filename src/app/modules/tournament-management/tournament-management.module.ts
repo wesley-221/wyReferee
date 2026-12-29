@@ -28,6 +28,7 @@ import { TournamentFiltersComponent } from './components/tournament-filters/tour
 import { ManagementSidebarComponent } from './components/management-sidebar/management-sidebar.component';
 import { TournamentErrorFooterComponent } from './components/tournament-error-footer/tournament-error-footer.component';
 import { TournamentMatchFlowComponent } from './pages/tournament/tournament-match-flow/tournament-match-flow.component';
+import { DiscordMessageComponent } from './components/discord-message/discord-message.component';
 
 @NgModule({
 	declarations: [
@@ -54,7 +55,8 @@ import { TournamentMatchFlowComponent } from './pages/tournament/tournament-matc
 		TournamentFiltersComponent,
 		ManagementSidebarComponent,
 		TournamentErrorFooterComponent,
-		TournamentMatchFlowComponent
+		TournamentMatchFlowComponent,
+		DiscordMessageComponent
 	],
 	imports: [
 		CommonModule,

@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { CacheService } from './cache.service';
-import { MultiplayerDataUser } from '../models/store-multiplayer/multiplayer-data-user';
 import { Lobby } from 'app/models/lobby';
 import { WyModBracketMap } from 'app/models/wytournament/mappool/wy-mod-bracket-map';
 import { ToastService } from './toast.service';
+import { ToastType } from 'app/models/toast';
 import { WebhookStoreService } from './storage/webhook-store.service';
 import { filter, take } from 'rxjs';
+import { IWebhookCustomization } from 'app/interfaces/i-webhook-customization';
+import { WebhookMessageBuilder } from 'app/models/webhook-message-builder';
 
 @Injectable({
 	providedIn: 'root'
@@ -64,74 +66,7 @@ export class WebhookService {
 			return;
 		}
 
-		const scoreString = (selectedLobby.getTeamOneScore() > selectedLobby.getTeamTwoScore()) ?
-			`**Score:** __${this.escape(selectedLobby.teamOneName)}__ | **${selectedLobby.getTeamOneScore()}** - ${selectedLobby.getTeamTwoScore()} | ${this.escape(selectedLobby.teamTwoName)}` :
-			`**Score:** ${this.escape(selectedLobby.teamOneName)} | ${selectedLobby.getTeamOneScore()} - **${selectedLobby.getTeamTwoScore()}** | __${this.escape(selectedLobby.teamTwoName)}__`;
-
-		const body = {
-			embeds: [
-				{
-					title: `${selectedLobby.selectedStage.name}: **${this.escape(selectedLobby.teamOneName)}** vs. **${this.escape(selectedLobby.teamTwoName)}**`,
-					url: selectedLobby.multiplayerLink,
-					description: `${scoreString} \n\n**First pick**: ${selectedLobby.firstPick} \n\n${selectedLobby.multiplayerLink}`,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		const teamOneBans: any[] = [];
-		const teamTwoBans: any[] = [];
-
-		if (selectedLobby.teamOneBans.length > 0) {
-			for (const ban of selectedLobby.teamOneBans) {
-				for (const modBracket of selectedLobby.mappool.modBrackets) {
-					for (const beatmap of modBracket.beatmaps) {
-						if (beatmap.beatmapId == ban) {
-							teamOneBans.push(`[${beatmap.beatmapName}](${beatmap.beatmapUrl})`);
-						}
-					}
-				}
-			}
-
-			body.embeds[0].fields.push({
-				name: `**${this.escape(selectedLobby.teamOneName)}** bans:`,
-				value: teamOneBans.join('\n'),
-				inline: true
-			});
-
-		}
-
-		if (selectedLobby.teamTwoBans.length > 0) {
-			for (const ban of selectedLobby.teamTwoBans) {
-				for (const modBracket of selectedLobby.mappool.modBrackets) {
-					for (const beatmap of modBracket.beatmaps) {
-						if (beatmap.beatmapId == ban) {
-							teamTwoBans.push(`[${beatmap.beatmapName}](${beatmap.beatmapUrl})`);
-						}
-					}
-				}
-			}
-
-			body.embeds[0].fields.push({
-				name: `**${this.escape(selectedLobby.teamTwoName)}** bans:`,
-				value: teamTwoBans.join('\n'),
-				inline: true
-			});
-		}
-
-		if (extraMessage != null) {
-			body.embeds[0].fields.push({
-				name: `**Additional message by ${this.escape(referee)}**`,
-				value: extraMessage,
-			});
-		}
-
-		this.setCustomizedFields(body, true);
+		const body = WebhookMessageBuilder.buildFinalResult(selectedLobby, extraMessage, referee, this.getCustomization());
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.finalResult == true) {
@@ -157,35 +92,7 @@ export class WebhookService {
 			return;
 		}
 
-		let resultDescription = `**Score:** __${this.escape(wbdWinningTeam)}__ | 1 - 0 | ${this.escape(wbdLosingTeam)} \n\n__${this.escape(wbdLosingTeam)}__ failed to show up.`;
-
-		if (wbdWinningTeam == 'no-one') {
-			resultDescription = `**Score:** ${this.escape(selectedLobby.teamOneName)} | 0 - 0 | ${this.escape(selectedLobby.teamTwoName)} \n\nBoth __${this.escape(selectedLobby.teamOneName)}__ and __${this.escape(selectedLobby.teamTwoName)}__ failed to show up.`;
-		}
-
-		const body = {
-			embeds: [
-				{
-					title: `${selectedLobby.selectedStage.name}: **${this.escape(selectedLobby.teamOneName)}** vs. **${this.escape(selectedLobby.teamTwoName)}**`,
-					description: resultDescription,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		if (extraMessage != null) {
-			body.embeds[0].fields.push({
-				name: `**Additional message by ${this.escape(referee)}**`,
-				value: extraMessage,
-			});
-		}
-
-		this.setCustomizedFields(body, false);
+		const body = WebhookMessageBuilder.buildWinByDefaultResult(selectedLobby, extraMessage, wbdWinningTeam, wbdLosingTeam, referee, this.getCustomization());
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.finalResult == true) {
@@ -209,30 +116,7 @@ export class WebhookService {
 			return;
 		}
 
-		const body = {
-			embeds: [
-				{
-					title: selectedLobby.getQualifierName(),
-					description: '',
-					url: selectedLobby.multiplayerLink,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		if (extraMessage != null) {
-			body.embeds[0].fields.push({
-				name: `**Additional message by ${this.escape(referee)}**`,
-				value: extraMessage,
-			});
-		}
-
-		this.setCustomizedFields(body, true);
+		const body = WebhookMessageBuilder.buildQualifierResult(selectedLobby, extraMessage, referee, this.getCustomization());
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.finalResult == true) {
@@ -257,26 +141,7 @@ export class WebhookService {
 			return;
 		}
 
-		const body = {
-			embeds: [
-				{
-					title: `🔨 Ban update - ${this.escape(selectedLobby.teamOneName)} vs. ${this.escape(selectedLobby.teamTwoName)}`,
-					url: selectedLobby.multiplayerLink,
-					description: `**${this.escape(teamName)}** has banned [**${ban.beatmapName}**](${ban.beatmapUrl})`,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					thumbnail: {
-						url: `https://b.ppy.sh/thumb/${ban.beatmapsetId}.jpg`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		this.setCustomizedFields(body, false);
+		const body = WebhookMessageBuilder.buildBanResult(selectedLobby, teamName, ban, referee, this.getCustomization());
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.bans == true) {
@@ -299,26 +164,7 @@ export class WebhookService {
 			return;
 		}
 
-		const body = {
-			embeds: [
-				{
-					title: `🛡 Protect update - ${this.escape(selectedLobby.teamOneName)} vs. ${this.escape(selectedLobby.teamTwoName)}`,
-					url: selectedLobby.multiplayerLink,
-					description: `**${this.escape(teamName)}** has protected [**${protect.beatmapName}**](${protect.beatmapUrl})`,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					thumbnail: {
-						url: `https://b.ppy.sh/thumb/${protect.beatmapsetId}.jpg`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		this.setCustomizedFields(body, false);
+		const body = WebhookMessageBuilder.buildProtectResult(selectedLobby, teamName, protect, referee, this.getCustomization());
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.bans == true) {
@@ -338,78 +184,7 @@ export class WebhookService {
 			return;
 		}
 
-		const teamOneBans = [];
-		const teamTwoBans = [];
-
-		for (const ban of selectedLobby.teamOneBans) {
-			teamOneBans.push(selectedLobby.tournament.getBeatmapForMatchSummary(ban));
-		}
-
-		for (const ban of selectedLobby.teamTwoBans) {
-			teamTwoBans.push(selectedLobby.tournament.getBeatmapForMatchSummary(ban));
-		}
-
-		const firstPickTeam = selectedLobby.firstPick == selectedLobby.teamOneName ? 1 : 2;
-		const teamOneLength = selectedLobby.teamOnePicks.length;
-		const teamTwoLength = selectedLobby.teamTwoPicks.length;
-		const maxLength = Math.max(teamOneLength, teamTwoLength);
-
-		const picks: string[] = [];
-
-		for (let i = 0; i < maxLength; i++) {
-			if (firstPickTeam === 1) {
-				if (i < teamOneLength) {
-					const teamOnePick = selectedLobby.teamOnePicks[i];
-					picks.push(`${selectedLobby.tournament.getBeatmapForMatchSummary(teamOnePick)} was picked by **${this.escape(selectedLobby.teamOneName)}**`);
-				}
-				if (i < teamTwoLength) {
-					const teamTwoPick = selectedLobby.teamTwoPicks[i];
-					picks.push(`${selectedLobby.tournament.getBeatmapForMatchSummary(teamTwoPick)} was picked by **${this.escape(selectedLobby.teamTwoName)}**`);
-				}
-			} else if (firstPickTeam === 2) {
-				if (i < teamTwoLength) {
-					const teamTwoPick = selectedLobby.teamTwoPicks[i];
-					picks.push(`${selectedLobby.tournament.getBeatmapForMatchSummary(teamTwoPick)} was picked by **${this.escape(selectedLobby.teamTwoName)}**`);
-				}
-				if (i < teamOneLength) {
-					const teamOnePick = selectedLobby.teamOnePicks[i];
-					picks.push(`${selectedLobby.tournament.getBeatmapForMatchSummary(teamOnePick)} was picked by **${this.escape(selectedLobby.teamOneName)}**`);
-				}
-			}
-		}
-
-		const body = {
-			embeds: [
-				{
-					title: `Match summary - ${this.escape(selectedLobby.teamOneName)} vs. ${this.escape(selectedLobby.teamTwoName)}`,
-					url: selectedLobby.multiplayerLink,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		body.embeds[0].fields.push(
-			{
-				name: `${this.escape(selectedLobby.teamOneName)} bans`,
-				value: teamOneBans.join('\n'),
-				inline: true
-			},
-			{
-				name: `${this.escape(selectedLobby.teamTwoName)} bans`,
-				value: teamTwoBans.join('\n'),
-				inline: true
-			});
-
-		body.embeds[0].fields.push(
-			{
-				name: 'Match picks',
-				value: picks.join('\n')
-			});
+		const body = WebhookMessageBuilder.buildMatchSummary(selectedLobby, referee);
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.matchSummary == true) {
@@ -430,135 +205,13 @@ export class WebhookService {
 			return;
 		}
 
-		const lastMultiplayerData = multiplayerLobby.multiplayerData[multiplayerLobby.multiplayerData.length - 1];
-
-		let foundBeatmap: WyModBracketMap = null;
-
-		for (const mappool of multiplayerLobby.tournament.mappools) {
-			for (const modBracket of mappool.modBrackets) {
-				for (const beatmap of modBracket.beatmaps) {
-					if (beatmap.beatmapId == lastMultiplayerData.beatmap_id) {
-						foundBeatmap = WyModBracketMap.makeTrueCopy(beatmap);
-
-						break;
-					}
-				}
-			}
-		}
+		const getUsername = (userId: number) => this.cacheService.getCachedUser(userId).username;
+		const body = WebhookMessageBuilder.buildMatchFinishedResult(multiplayerLobby, referee, getUsername, this.getCustomization());
 
 		// Map is a warmup map most likely, skip
-		if (foundBeatmap == null) {
+		if (body == null) {
 			return;
 		}
-
-		let resultString = '';
-		let embedHeader = '';
-		let lostTheirPick = false;
-
-		const winningTeam = WyModBracketMap.getWinningTeam(foundBeatmap, lastMultiplayerData);
-		const compare = foundBeatmap.winningConditionCompare ?? 'score';
-		let diffText = '';
-
-		if (compare === 'accuracy') {
-			diffText = `${Math.abs(lastMultiplayerData.getTeamOneAccuracy() - lastMultiplayerData.getTeamTwoAccuracy()).toFixed(2)}% accuracy`;
-		}
-		else if (compare === 'misses') {
-			diffText = `${Math.abs(lastMultiplayerData.getTeamOneMisses() - lastMultiplayerData.getTeamTwoMisses())} misses`;
-		}
-		else {
-			diffText = `${Math.abs(lastMultiplayerData.team_one_score - lastMultiplayerData.team_two_score)} points`;
-		}
-
-		// The pick was from team two
-		if (multiplayerLobby.getNextPick() == multiplayerLobby.teamOneName) {
-			embedHeader += `${this.escape(multiplayerLobby.teamTwoName)} `;
-
-			if (winningTeam === 'teamTwo') {
-				embedHeader += `won their pick by ${diffText}`;
-				lostTheirPick = false;
-			}
-			else if (winningTeam === 'teamOne') {
-				embedHeader += `lost their pick by ${diffText}`;
-				lostTheirPick = true;
-			}
-			else {
-				embedHeader += `tied their pick`;
-				lostTheirPick = false;
-			}
-		}
-		// The pick was from team one
-		else {
-			embedHeader += `${this.escape(multiplayerLobby.teamOneName)} `;
-
-			if (winningTeam === 'teamOne') {
-				embedHeader += `won their pick by ${diffText}`;
-				lostTheirPick = false;
-			}
-			else if (winningTeam === 'teamTwo') {
-				embedHeader += `lost their pick by ${diffText}`;
-				lostTheirPick = true;
-			}
-			else {
-				embedHeader += `tied their pick`;
-				lostTheirPick = false;
-			}
-		}
-
-		resultString += `[**${foundBeatmap.beatmapName}**](${foundBeatmap.beatmapUrl})\n\n`;
-
-		const matchLeadingTeam = multiplayerLobby.getTeamOneScore() >= multiplayerLobby.getTeamTwoScore() ? 1 : 2;
-
-		resultString += (matchLeadingTeam == 1) ?
-			`**Score:** __${this.escape(multiplayerLobby.teamOneName)}__ | **${multiplayerLobby.getTeamOneScore()}** - ${multiplayerLobby.getTeamTwoScore()} | ${this.escape(multiplayerLobby.teamTwoName)}\n\n` :
-			`**Score:** ${this.escape(multiplayerLobby.teamOneName)} | ${multiplayerLobby.getTeamOneScore()} - **${multiplayerLobby.getTeamTwoScore()}** | __${this.escape(multiplayerLobby.teamTwoName)}__\n\n`;
-
-		let highestScorePlayer: MultiplayerDataUser = new MultiplayerDataUser();
-		let highestAccuracyPlayer: MultiplayerDataUser = new MultiplayerDataUser();
-
-		for (const user of lastMultiplayerData.getPlayers()) {
-			if (user != null && user != undefined) {
-				// Cast score and accuracy to actual int and float to prevent string comparison
-				user.score = parseInt(user.score as any);
-				user.accuracy = parseFloat(user.accuracy as any);
-
-				if (user.score > highestScorePlayer.score) {
-					highestScorePlayer = user;
-				}
-
-				if (user.accuracy > highestAccuracyPlayer.accuracy) {
-					highestAccuracyPlayer = user;
-				}
-			}
-		}
-
-		const highestScorePlayerName = this.cacheService.getCachedUser(highestScorePlayer.user).username;
-		const highestAccuracyPlayerName = this.cacheService.getCachedUser(highestAccuracyPlayer.user).username;
-
-		resultString += `**MVP score**: __${this.escape(highestScorePlayerName)}__ with ${highestScorePlayer.score} points and ${highestScorePlayer.accuracy}% accuracy\n`;
-		resultString += `**MVP accuracy**: __${this.escape(highestAccuracyPlayerName)}__ with ${highestAccuracyPlayer.score} points and ${highestAccuracyPlayer.accuracy}% accuracy\n\n`;
-
-		resultString += `Next pick is for __${this.escape(multiplayerLobby.getNextPick())}__`;
-
-		const body = {
-			embeds: [
-				{
-					title: `🏁 ${embedHeader}`,
-					url: multiplayerLobby.multiplayerLink,
-					description: resultString,
-					color: lostTheirPick ? 0xad324f : 0x32a852,
-					thumbnail: {
-						url: `https://b.ppy.sh/thumb/${foundBeatmap.beatmapsetId}.jpg`
-					},
-					footer: {
-						text: `Match referee was ${referee}`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		this.setCustomizedFields(body, false);
 
 		for (const webhook of multiplayerLobby.tournament.webhooks) {
 			if (webhook.matchResult == true) {
@@ -579,82 +232,7 @@ export class WebhookService {
 			return;
 		}
 
-		const body = {
-			embeds: [
-				{
-					title: '',
-					url: selectedLobby.multiplayerLink,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					fields: []
-				}
-			]
-		};
-
-		if (selectedLobby.isQualifierLobby == true) {
-			body.embeds[0].title = `Multiplayer lobby - ${selectedLobby.description}`;
-
-			body.embeds[0].fields.push(
-				{
-					name: 'Twitch multiplayer link command',
-					value: `\`!editcom !mp ${selectedLobby.tournament.name}: ${selectedLobby.description}\``
-				},
-				{
-					name: 'Twitch stream title command',
-					value: `\`!title ${selectedLobby.tournament.name}: ${selectedLobby.description}\``
-				});
-		}
-		else {
-			body.embeds[0].title = `Multiplayer lobby - ${this.escape(selectedLobby.teamOneName)} vs. ${this.escape(selectedLobby.teamTwoName)}`;
-
-			body.embeds[0].fields.push(
-				{
-					name: 'Twitch multiplayer link command',
-					value: `\`!editcom !mp ${selectedLobby.teamOneName} vs. ${selectedLobby.teamTwoName}: ${selectedLobby.multiplayerLink}\``
-				},
-				{
-					name: 'Twitch stream title command',
-					value: `\`!title ${selectedLobby.tournament.name} - ${selectedLobby.selectedStage.name}: ${selectedLobby.teamOneName} vs. ${selectedLobby.teamTwoName}\``
-				});
-
-			if (streamerList != null && streamerList.length > 0) {
-				const streamers = streamerList.length == 1 ? streamerList[0] : streamerList.join(' and ');
-
-				body.embeds[0].fields.push(
-					{
-						name: 'Twitch streamer command',
-						value: `\`!editcom !streamer Streaming this match is ${streamers}\``
-					});
-			}
-			else {
-				body.embeds[0].fields.push(
-					{
-						name: 'Twitch streamer command',
-						value: `\`!editcom !streamer No streamers available for this match\``
-					});
-			}
-
-			if (commentatorList != null && commentatorList.length > 0) {
-				const casters = commentatorList.length == 1 ? commentatorList[0] : commentatorList.join(' and ');
-
-				body.embeds[0].fields.push(
-					{
-						name: 'Twitch casters command',
-						value: `\`!editcom !casters Casting this match is ${casters}\``
-					});
-			}
-			else {
-				body.embeds[0].fields.push(
-					{
-						name: 'Twitch casters command',
-						value: `\`!editcom !casters No casters available for this\``
-					});
-			}
-		}
-
-		this.setCustomizedFields(body, false);
+		const body = WebhookMessageBuilder.buildMatchCreation(selectedLobby, referee, this.getCustomization(), streamerList, commentatorList);
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.matchCreation == true) {
@@ -682,26 +260,7 @@ export class WebhookService {
 			return;
 		}
 
-		const body = {
-			embeds: [
-				{
-					title: `📌 Pick update - ${this.escape(selectedLobby.teamOneName)} vs. ${this.escape(selectedLobby.teamTwoName)}`,
-					url: selectedLobby.multiplayerLink,
-					description: `**${teamName}** has picked [**${pick.beatmapName}**](${pick.beatmapUrl})`,
-					color: 15258703,
-					footer: {
-						text: `Match referee was ${this.escape(referee)}`
-					},
-					thumbnail: {
-						url: `https://b.ppy.sh/thumb/${pick.beatmapsetId}.jpg`
-					},
-					fields: [
-					]
-				}
-			]
-		};
-
-		this.setCustomizedFields(body, false);
+		const body = WebhookMessageBuilder.buildBeatmapPicked(selectedLobby, referee, teamName, pick, this.getCustomization());
 
 		for (const webhook of selectedLobby.tournament.webhooks) {
 			if (webhook.picks == true) {
@@ -710,20 +269,37 @@ export class WebhookService {
 		}
 	}
 
+	/**
+	 * Send a test message to a discord webhook
+	 *
+	 * @param webhookUrl the url of the webhook
+	 * @param webhookName the name of the webhook
+	 * @param referee the referee
+	 */
+	async sendTestMessage(webhookUrl: string, webhookName: string, referee: string): Promise<void> {
+		const body = WebhookMessageBuilder.buildTestMessage(webhookName, referee, this.getCustomization());
+
+		try {
+			await window.electronApi.webhook.sendWebhook(webhookUrl, body);
+
+			this.toastService.addToast('Successfully sent the test message to Discord.');
+		}
+		catch {
+			this.toastService.addToast('Unable to send the test message. Make sure the webhook URL is correct.', ToastType.Error);
+		}
+	}
 
 	/**
-	 * Escape a string so it is safe to use inside of the webhook
-	 *
-	 * @param content the content to escape
+	 * Get the webhook customizations setup by the user
 	 */
-	private escape(content: string): string {
-		return content
-			.replace(/\*/g, '\\*')
-			.replace(/_/g, '\\_')
-			.replace(/~/g, '\\~')
-			.replace(/`/g, '\\`')
-			.replace(/\|/g, '\\|')
-			.replace(/>/g, '\\>');
+	private getCustomization(): IWebhookCustomization {
+		return {
+			authorImage: this.authorImage,
+			authorName: this.authorName,
+			bottomImage: this.bottomImage,
+			footerIconUrl: this.footerIconUrl,
+			footerText: this.footerText
+		};
 	}
 
 	/**
@@ -746,46 +322,5 @@ export class WebhookService {
 		}
 
 		return true;
-	}
-
-	/**
-	 * Set the various customized fields if setup by the user
-	 *
-	 * @param embed the embed to add the customized fields to
-	 */
-	private setCustomizedFields(embed: any, useBottomImage: boolean) {
-		const isUndefined = ['', null, undefined];
-
-		if (!isUndefined.includes(this.authorImage)) {
-			embed.avatar_url = this.authorImage;
-		}
-
-		if (!isUndefined.includes(this.authorName)) {
-			embed.username = this.authorName;
-		}
-
-		if (!isUndefined.includes(this.bottomImage) && useBottomImage == true) {
-			if (!embed.embeds[0].hasOwnProperty('image')) {
-				embed.embeds[0].image = {};
-			}
-
-			embed.embeds[0].image.url = this.bottomImage;
-		}
-
-		if (!isUndefined.includes(this.footerIconUrl)) {
-			if (!embed.embeds[0].hasOwnProperty('footer')) {
-				embed.embeds[0].footer = {};
-			}
-
-			embed.embeds[0].footer.icon_url = this.footerIconUrl;
-		}
-
-		if (!isUndefined.includes(this.footerText)) {
-			if (!embed.embeds[0].hasOwnProperty('footer')) {
-				embed.embeds[0].footer = {};
-			}
-
-			embed.embeds[0].footer.text = this.footerText;
-		}
 	}
 }

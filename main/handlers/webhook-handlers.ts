@@ -4,6 +4,8 @@ import { WindowManager } from "../services/window-manager";
 import { URL } from "url";
 import * as https from "https";
 
+const WEBHOOK_TIMEOUT = 10000;
+
 export function registerWebhookHandlers(allWindows: WindowManager[]) {
 	ipcMain.handle(IPC_CHANNELS.SEND_WEBHOOK, async (event, webhookUrl: string, payload: any) => {
 		return sendWebhookRequest(webhookUrl, payload);
@@ -34,10 +36,21 @@ function sendWebhookRequest(webhookUrl: string, payload: any): Promise<void> {
 
 	return new Promise<void>((resolve, reject) => {
 		const request = https.request(options, (res) => {
-			res.on('end', () => resolve());
+			// The response has to be consumed, otherwise the end event never fires
+			res.resume();
+			res.on('error', (error) => reject(error));
+			res.on('end', () => {
+				if (res.statusCode && res.statusCode >= 200 && res.statusCode < 300) {
+					resolve();
+				}
+				else {
+					reject(new Error(`Discord responded with status code ${res.statusCode}`));
+				}
+			});
 		});
 
 		request.on('error', (error) => reject(error));
+		request.setTimeout(WEBHOOK_TIMEOUT, () => request.destroy(new Error('Discord did not respond in time')));
 
 		request.write(data);
 		request.end();
