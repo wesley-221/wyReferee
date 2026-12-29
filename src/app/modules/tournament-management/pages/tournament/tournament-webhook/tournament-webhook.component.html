@@ -73,7 +73,9 @@
 		</form>
 
 		<ng-template #noWebhooks>
-			<div class="editor empty">There are no webhooks yet. Add one to get started.</div>
+			<app-alert alertType="info">
+				There are no webhooks yet. Add one to get started.
+			</app-alert>
 		</ng-template>
 
 		<div class="preview" *ngIf="selectedWebhook as webhook">

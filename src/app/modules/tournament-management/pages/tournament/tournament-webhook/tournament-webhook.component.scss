@@ -79,10 +79,6 @@ $preview-background-color: #313338;
 
 			background-color: $card-background-color;
 
-			&.empty {
-				color: $faded-text-color;
-			}
-
 			.url {
 				display: flex;
 				flex-wrap: wrap;
