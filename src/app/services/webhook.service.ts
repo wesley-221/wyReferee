@@ -6,7 +6,7 @@ import { ToastService } from './toast.service';
 import { WebhookStoreService } from './storage/webhook-store.service';
 import { filter, take } from 'rxjs';
 import { IWebhookCustomization } from 'app/interfaces/i-webhook-customization';
-import { WebhookMessageBuilder } from 'app/shared/webhook-message-builder';
+import { WebhookMessageBuilder } from 'app/models/webhook-message-builder';
 
 @Injectable({
 	providedIn: 'root'
