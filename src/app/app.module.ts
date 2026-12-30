@@ -1,7 +1,7 @@
 import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ErrorComponent } from './layout/error/error.component';
@@ -23,7 +23,7 @@ import { IrcShortcutWarningDialogComponent } from './components/dialogs/irc-shor
 import { SharedModule } from './shared/shared.module';
 import { MainComponent } from './layout/main/main.component';
 import { SidebarComponent } from './layout/sidebar/sidebar.component';
-import { MarkdownModule } from 'ngx-markdown';
+import { provideMarkdown } from 'ngx-markdown';
 import { credentialsInterceptor } from './core/interceptors/credentials.interceptor';
 import { ProtectBeatmapDialogComponent } from './components/dialogs/protect-beatmap-dialog/protect-beatmap-dialog.component';
 import { AddBulkTeamsDialogComponent } from './components/dialogs/add-bulk-teams-dialog/add-bulk-teams-dialog.component';
@@ -70,15 +70,16 @@ import { ArchiveIrcChannelDialogComponent } from './components/dialogs/archive-i
 	imports: [
 		BrowserModule,
 		AppRoutingModule,
-		MarkdownModule.forRoot(),
 		SharedModule
 	],
 	providers: [
 		provideHttpClient(
+			withXhr(),
 			withInterceptors([
 				credentialsInterceptor
 			])
 		),
+		provideMarkdown(),
 		provideAppInitializer(() => inject(StorageDriverService).init()),
 		{ provide: OVERLAY_DEFAULT_CONFIG, useValue: { usePopover: false } }
 	],

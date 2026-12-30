@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Toast, ToastType } from 'app/models/toast';
 import { ToastService } from 'app/services/toast.service';
 
@@ -6,6 +6,7 @@ import { ToastService } from 'app/services/toast.service';
 	selector: 'app-toast',
 	templateUrl: './toast.component.html',
 	styleUrls: ['./toast.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 

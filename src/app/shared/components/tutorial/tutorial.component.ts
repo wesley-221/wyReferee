@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TutorialService } from 'app/services/tutorial.service';
 import { MarkdownService } from 'ngx-markdown';
@@ -7,6 +7,7 @@ import { MarkdownService } from 'ngx-markdown';
 	selector: 'app-tutorial',
 	templateUrl: './tutorial.component.html',
 	styleUrls: ['./tutorial.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TutorialComponent implements OnInit {

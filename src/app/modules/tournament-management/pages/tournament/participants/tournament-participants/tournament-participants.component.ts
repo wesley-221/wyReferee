@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteTeamDialogComponent } from 'app/components/dialogs/delete-team-dialog/delete-team-dialog.component';
@@ -16,6 +16,7 @@ import { ImportWybinParticipantsDialogComponent } from '../../../../../../compon
 	selector: 'app-tournament-participants',
 	templateUrl: './tournament-participants.component.html',
 	styleUrls: ['./tournament-participants.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentParticipantsComponent implements OnInit {

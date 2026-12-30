@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TournamentService } from '../../../../services/tournament.service';
 import { WyTournament } from '../../../../models/wytournament/wy-tournament';
 import { BehaviorSubject, map } from 'rxjs';
@@ -10,6 +10,7 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 	selector: 'app-published-tournaments',
 	templateUrl: './published-tournaments.component.html',
 	styleUrl: './published-tournaments.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class PublishedTournamentsComponent implements OnInit {

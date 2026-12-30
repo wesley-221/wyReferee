@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Lobby } from '../../../../models/lobby';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 	selector: 'app-irc-referee-tools',
 	templateUrl: './irc-referee-tools.component.html',
 	styleUrls: ['./irc-referee-tools.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class IrcRefereeToolsComponent {

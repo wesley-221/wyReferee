@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { ChangelogRoutingModule } from './changelog-routing.module';
 import { ChangelogComponent } from './components/changelog/changelog.component';
 import { SharedModule } from 'app/shared/shared.module';
-import { MarkdownModule } from 'ngx-markdown';
 
 
 @NgModule({
@@ -14,7 +13,6 @@ import { MarkdownModule } from 'ngx-markdown';
 	imports: [
 		CommonModule,
 		ChangelogRoutingModule,
-		MarkdownModule.forChild(),
 		SharedModule
 	]
 })

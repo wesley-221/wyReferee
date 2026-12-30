@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastType } from 'app/models/toast';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
@@ -13,6 +13,7 @@ import { take } from 'rxjs';
 	selector: 'app-tournament-edit',
 	templateUrl: './tournament-edit.component.html',
 	styleUrls: ['./tournament-edit.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentEditComponent implements OnInit, OnDestroy {

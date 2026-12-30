@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SidebarItem } from 'app/models/sidebar-item';
 import { AuthenticateService } from 'app/services/authenticate.service';
 
@@ -6,6 +6,7 @@ import { AuthenticateService } from 'app/services/authenticate.service';
 	selector: 'app-axs-router',
 	templateUrl: './axs-router.component.html',
 	styleUrls: ['./axs-router.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AxsRouterComponent implements OnInit {

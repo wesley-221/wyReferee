@@ -1,5 +1,9 @@
 {
 	"compilerOptions": {
+		"ignoreDeprecations": "6.0",
+		"strict": false,
+		"alwaysStrict": false,
+		"esModuleInterop": false,
 		"outDir": "dist/electron",
 		"rootDir": "main",
 		"sourceMap": false,

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
 
@@ -6,6 +6,7 @@ import { WyTournament } from 'app/models/wytournament/wy-tournament';
 	selector: 'app-tournament-team-participants',
 	templateUrl: './tournament-team-participants.component.html',
 	styleUrls: ['./tournament-team-participants.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentTeamParticipantsComponent {

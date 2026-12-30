@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastType } from 'app/models/toast';
 import { AuthenticateService } from 'app/services/authenticate.service';
@@ -12,6 +12,7 @@ import { AppConfig } from '../../../../../environments/environment';
 	selector: 'app-account',
 	templateUrl: './account.component.html',
 	styleUrls: ['./account.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AccountComponent implements OnInit {

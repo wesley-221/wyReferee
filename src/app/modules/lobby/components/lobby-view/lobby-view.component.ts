@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MultiplayerLobbySettingsComponent } from 'app/components/dialogs/multiplayer-lobby-settings/multiplayer-lobby-settings.component';
@@ -25,6 +25,7 @@ import { WyModBracketMap } from 'app/models/wytournament/mappool/wy-mod-bracket-
 	selector: 'app-lobby-view',
 	templateUrl: './lobby-view.component.html',
 	styleUrls: ['./lobby-view.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 

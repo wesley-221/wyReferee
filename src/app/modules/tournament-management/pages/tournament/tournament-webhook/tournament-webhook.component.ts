@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { IWebhookMessage } from 'app/interfaces/i-webhook-message';
@@ -25,6 +25,7 @@ interface WebhookMessageGroup {
 	selector: 'app-tournament-webhook',
 	templateUrl: './tournament-webhook.component.html',
 	styleUrls: ['./tournament-webhook.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentWebhookComponent implements OnInit, OnDestroy {

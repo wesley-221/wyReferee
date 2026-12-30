@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
 import { AppConfig } from 'environments/environment';
@@ -11,6 +11,7 @@ import { TournamentEditStateService } from '../../../services/tournament-edit-st
 	selector: 'app-tournament-wybin',
 	templateUrl: './tournament-wybin.component.html',
 	styleUrls: ['./tournament-wybin.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentWybinComponent implements OnInit {

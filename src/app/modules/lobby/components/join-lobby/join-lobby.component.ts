@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Lobby } from 'app/models/lobby';
 import { OsuHelper } from 'app/models/osu-models/osu';
@@ -18,6 +18,7 @@ import { WybinService } from 'app/services/wybin.service';
 	selector: 'app-join-lobby',
 	templateUrl: './join-lobby.component.html',
 	styleUrls: ['./join-lobby.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class JoinLobbyComponent implements OnInit {

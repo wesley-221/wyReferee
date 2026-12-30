@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { WyTournament } from '../../../../models/wytournament/wy-tournament';
 import { TournamentService } from '../../../../services/tournament.service';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 	selector: 'app-local-tournaments',
 	templateUrl: './local-tournaments.component.html',
 	styleUrl: './local-tournaments.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class LocalTournamentsComponent implements OnInit {

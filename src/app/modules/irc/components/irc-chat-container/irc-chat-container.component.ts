@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Lobby } from '../../../../models/lobby';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { IrcService } from '../../../../services/irc.service';
@@ -15,6 +15,7 @@ import { IMatchActionData } from '../../../../interfaces/i-match-action-data';
 	selector: 'app-irc-chat-container',
 	templateUrl: './irc-chat-container.component.html',
 	styleUrl: './irc-chat-container.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class IrcChatContainerComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IrcShortcutDialogComponent } from 'app/components/dialogs/irc-shortcut-dialog/irc-shortcut-dialog.component';
 import { IrcShortcutWarningDialogComponent } from 'app/components/dialogs/irc-shortcut-warning-dialog/irc-shortcut-warning-dialog.component';
@@ -13,6 +13,7 @@ import { GenericService } from '../../../../services/generic.service';
 	selector: 'app-irc-shortcut-commands',
 	templateUrl: './irc-shortcut-commands.component.html',
 	styleUrls: ['./irc-shortcut-commands.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class IrcShortcutCommandsComponent implements OnInit {

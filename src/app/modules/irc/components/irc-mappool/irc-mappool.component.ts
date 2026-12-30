@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Lobby } from '../../../../models/lobby';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { ElectronService } from '../../../../services/electron.service';
@@ -9,6 +9,7 @@ import { WyModBracketMap } from '../../../../models/wytournament/mappool/wy-mod-
 	selector: 'app-irc-mappool',
 	templateUrl: './irc-mappool.component.html',
 	styleUrl: './irc-mappool.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class IrcMappoolComponent {

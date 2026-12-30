@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Lobby } from 'app/models/lobby';
@@ -19,6 +19,7 @@ import { LobbyCreationContextService } from 'app/services/lobby-creation-context
 	selector: 'app-create-lobby',
 	templateUrl: './create-lobby.component.html',
 	styleUrls: ['./create-lobby.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 

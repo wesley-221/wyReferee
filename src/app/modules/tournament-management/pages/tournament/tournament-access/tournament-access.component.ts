@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { User } from 'app/models/authentication/user';
 import { ToastType } from 'app/models/toast';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
@@ -15,6 +15,7 @@ import { TournamentEditStateService } from '../../../services/tournament-edit-st
 	selector: 'app-tournament-access',
 	templateUrl: './tournament-access.component.html',
 	styleUrls: ['./tournament-access.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentAccessComponent implements OnInit, OnDestroy {

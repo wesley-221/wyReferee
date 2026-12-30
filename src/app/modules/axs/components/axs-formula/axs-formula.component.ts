@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Calculations } from 'app/models/calculations';
 import { MultiplayerGameScore } from 'app/models/osu-models/multiplayer-game-score';
 import { MultiplayerMatch } from 'app/models/osu-models/multiplayer-match';
@@ -12,6 +12,7 @@ import { Misc } from 'app/shared/misc';
 	selector: 'app-axs-formula',
 	templateUrl: './axs-formula.component.html',
 	styleUrls: ['./axs-formula.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class AxsFormulaComponent implements OnInit {

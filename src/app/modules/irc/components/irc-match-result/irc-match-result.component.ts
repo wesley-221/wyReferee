@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { Lobby } from '../../../../models/lobby';
 import { MultiplayerData } from '../../../../models/store-multiplayer/multiplayer-data';
 import { CacheService } from '../../../../services/cache.service';
@@ -10,6 +10,7 @@ import { MatchDialogDataContextService } from '../../../../services/match-dialog
 	selector: 'app-irc-match-result',
 	templateUrl: './irc-match-result.component.html',
 	styleUrl: './irc-match-result.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class IrcMatchResultComponent implements OnChanges {

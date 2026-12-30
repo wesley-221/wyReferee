@@ -15,7 +15,7 @@ import { FilterTeamPipe } from './pipes/filter-team.pipe';
 import { ClickableLinksDirective } from 'app/core/directive/clickable-links.directive';
 import { ToastComponent } from './components/toast/toast.component';
 import { TutorialComponent } from './components/tutorial/tutorial.component';
-import { MarkdownModule } from 'ngx-markdown';
+import { MarkdownComponent } from 'ngx-markdown';
 import { WybinScheduleTournamentComponent } from './components/wybin-schedule-tournament/wybin-schedule-tournament.component';
 import { ResizeDirective } from './directives/resize.directive';
 import { DiscordMarkdownPipe } from './pipes/discord-markdown.pipe';
@@ -45,7 +45,7 @@ const modules = [
 	AngularMaterialModule,
 	RouterModule,
 	DragDropModule,
-	MarkdownModule
+	MarkdownComponent
 ];
 
 @NgModule({

@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IrcService } from '../../../../services/irc.service';
 
 @Component({
 	selector: 'app-webhook-preview',
 	templateUrl: './webhook-preview.component.html',
 	styleUrl: './webhook-preview.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class WebhookPreviewComponent {

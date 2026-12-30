@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IrcService } from '../../../../services/irc.service';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { ToastService } from '../../../../services/toast.service';
@@ -11,6 +11,7 @@ import { GenericService } from '../../../../services/generic.service';
 	selector: 'app-irc-lobbies',
 	templateUrl: './irc-lobbies.component.html',
 	styleUrl: './irc-lobbies.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class IrcLobbiesComponent {

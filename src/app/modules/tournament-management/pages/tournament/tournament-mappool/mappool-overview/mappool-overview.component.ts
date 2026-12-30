@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteMappoolDialogComponent } from 'app/components/dialogs/delete-mappool-dialog/delete-mappool-dialog.component';
@@ -14,6 +14,7 @@ import { FormGroupHelper } from '../../../../models/form-group-helper';
 	selector: 'app-mappool-overview',
 	templateUrl: './mappool-overview.component.html',
 	styleUrls: ['./mappool-overview.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class MappoolOverviewComponent implements OnInit {

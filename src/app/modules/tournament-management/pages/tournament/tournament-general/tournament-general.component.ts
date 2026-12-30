@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatSelectChange } from '@angular/material/select';
 import { Calculate } from 'app/models/score-calculation/calculate';
@@ -11,6 +11,7 @@ import { debounceTime, filter } from 'rxjs';
 	selector: 'app-tournament-general',
 	templateUrl: './tournament-general.component.html',
 	styleUrls: ['./tournament-general.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentGeneralComponent implements OnInit {

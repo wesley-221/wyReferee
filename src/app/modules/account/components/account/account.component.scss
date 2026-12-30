@@ -42,13 +42,13 @@ $container-height: 400px;
 				border-radius: 50%;
 
 				&.osu {
-					background-image: url("~assets/images/osulogo.png");
+					background-image: url("../../../../../assets/images/osulogo.png");
 					background-size: cover;
 					background-repeat: no-repeat;
 				}
 
 				&.web {
-					background-image: url("~assets/images/icon.png");
+					background-image: url("../../../../../assets/images/icon.png");
 					background-size: cover;
 					background-repeat: no-repeat;
 				}

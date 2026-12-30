@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Calculate } from 'app/models/score-calculation/calculate';
 import { CTMCalculation } from 'app/models/score-calculation/calculation-types/ctm-calculation';
@@ -14,6 +14,7 @@ import { debounceTime, filter } from 'rxjs';
 	selector: 'app-tournament-stages',
 	templateUrl: './tournament-stages.component.html',
 	styleUrls: ['./tournament-stages.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class TournamentStagesComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { User } from 'app/models/authentication/user';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
 import { ToastService } from 'app/services/toast.service';
@@ -10,6 +10,7 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 	selector: 'app-import-tournament',
 	templateUrl: './import-tournament.component.html',
 	styleUrls: ['./import-tournament.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class ImportTournamentComponent implements OnInit {
