@@ -1,5 +1,5 @@
 <div class="sidebar">
-	@for (sidebarItem of sidebarMenu$ | async; track sidebarItem) {
+	@for (sidebarItem of sidebarMenu$ | async; track sidebarItem.header) {
 		@if (sidebarItem.type == 'header') {
 			<div class="sidebar-header">
 				{{ sidebarItem.header }}
