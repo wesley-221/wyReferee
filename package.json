@@ -45,7 +45,6 @@
 		"local-update-server": "node setup-local-update-server.js"
 	},
 	"devDependencies": {
-		"@angular-builders/custom-webpack": "22.0.1",
 		"@angular-eslint/builder": "^22.9.0",
 		"@angular-eslint/eslint-plugin": "^22.9.0",
 		"@angular-eslint/eslint-plugin-template": "^22.9.0",

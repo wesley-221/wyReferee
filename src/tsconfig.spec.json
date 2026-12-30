@@ -3,18 +3,17 @@
 	"compilerOptions": {
 		"outDir": "../out-tsc/spec",
 		"module": "esnext",
+		"paths": {
+			"app/*": ["./app/*"],
+			"assets/*": ["./assets/*"],
+			"environments/*": ["./environments/*"]
+		},
 		"types": [
 			"jasmine",
 			"node"
-		],
-		"typeRoots": [
-			"typings.d.ts"
 		]
 	},
-	"files": [
-		"test.ts",
-		"polyfills-test.ts"
-	],
+	"files": [],
 	"include": [
 		"**/*.spec.ts",
 		"**/*.d.ts"
