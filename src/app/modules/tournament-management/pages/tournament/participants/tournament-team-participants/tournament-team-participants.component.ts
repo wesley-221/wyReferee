@@ -66,14 +66,6 @@ export class TournamentTeamParticipantsComponent {
 		return this.teams.controls.filter(team => this.matchesTeam(team));
 	}
 
-	trackByIndex(index: number): number {
-		return index;
-	}
-
-	trackByControl(_index: number, team: AbstractControl): AbstractControl {
-		return team;
-	}
-
 	onTeamFilterInput(event: Event): void {
 		this.teamFilter = (event.target as HTMLInputElement).value;
 		this.teamFilterChange.emit(this.teamFilter);

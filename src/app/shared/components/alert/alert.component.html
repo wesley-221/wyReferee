@@ -7,10 +7,21 @@
 	'no-margin-bottom': noMarginBottom == true,
 	'no-margin': noMargin == true}">
 	<div class="header">
-		<mat-icon *ngIf="alertType == 'info'" class="info">error_outline</mat-icon>
-		<mat-icon *ngIf="alertType == 'success'">done</mat-icon>
-		<mat-icon *ngIf="alertType == 'warn'">warning_amber</mat-icon>
-		<mat-icon *ngIf="alertType == 'danger'">error_outline</mat-icon>
+		@if (alertType == 'info') {
+			<mat-icon class="info">error_outline</mat-icon>
+		}
+
+		@if (alertType == 'success') {
+			<mat-icon>done</mat-icon>
+		}
+
+		@if (alertType == 'warn') {
+			<mat-icon>warning_amber</mat-icon>
+		}
+
+		@if (alertType == 'danger') {
+			<mat-icon>error_outline</mat-icon>
+		}
 	</div>
 
 	<div class="content">

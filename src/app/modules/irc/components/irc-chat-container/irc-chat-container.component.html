@@ -1,63 +1,84 @@
 @let selectedLobby = selectedLobby$ | async;
 
 <div class="message-container">
-	<ng-container *ngIf="matchStatus$ | async as matchStatus">
-		<div class="irc-match-header" *ngIf="selectedChannel?.name.startsWith('#mp_') && selectedLobby?.isQualifierLobby != true">
-			<app-irc-match-header
-				[selectedLobby]="selectedLobby"
-				[selectedChannel]="selectedChannel"
-				[matchStatus$]="matchStatus$"
-				(adjustScoreEmitter)="adjustScore($event.team, $event.mouseClick)"
-			/>
-		</div>
+	@if (matchStatus$ | async; as matchStatus) {
+		@if (selectedChannel?.name.startsWith('#mp_') && selectedLobby?.isQualifierLobby != true) {
+			<div class="irc-match-header">
+				<app-irc-match-header
+					[selectedLobby]="selectedLobby"
+					[selectedChannel]="selectedChannel"
+					[matchStatus$]="matchStatus$"
+					(adjustScoreEmitter)="adjustScore($event.team, $event.mouseClick)"
+				/>
+			</div>
+		}
 
 		<div class="chat-container" [style.--top-height]="topHeight + '%'" [class.switch-containers]="switchChatContainers$ | async">
-			<ng-container *ngIf="selectedChannel?.name.startsWith('#mp_') && (splitBanchoBotMessages$ | async) as splitBanchoBotMessages">
-				<cdk-virtual-scroll-viewport #banchoBotVirtualScroller class="messages banchobot" itemSize="50" *ngIf="splitBanchoBotMessages == true">
-					<div class="chat" *ngFor="let chat of banchoBotChats">
-						<div class="chat-content divider" *ngIf="!chat.isADivider">
-							<div class="time" [title]="chat.date">
-								{{ chat.time }}
-							</div>
+			@if (selectedChannel?.name.startsWith('#mp_') && (splitBanchoBotMessages$ | async); as splitBanchoBotMessages) {
+				@if (splitBanchoBotMessages == true) {
+					<cdk-virtual-scroll-viewport #banchoBotVirtualScroller class="messages banchobot" itemSize="50">
+						@for (chat of banchoBotChats; track chat) {
+							<div class="chat">
+								@if (!chat.isADivider) {
+									<div class="chat-content divider">
+										<div class="time" [title]="chat.date">
+											{{ chat.time }}
+										</div>
 
-							<div class="author bancho"
-								[matTooltip]="chat.author"
-								matTooltipPosition="right"
-								(click)="openUserpage(chat.author)"
-								>
-								{{ chat.author }}
-							</div>
+										<div class="author bancho"
+											[matTooltip]="chat.author"
+											matTooltipPosition="right"
+											(click)="openUserpage(chat.author)"
+											>
+											{{ chat.author }}
+										</div>
 
-							<div class="message">
-								<div class="message-piece" *ngFor="let chatPiece of chat.messageBuilder">
-									<span *ngIf="chatPiece.messageType == 'Message'">{{ chatPiece.message }}</span>
+										<div class="message">
+											@for (chatPiece of chat.messageBuilder; track chatPiece) {
+												<div class="message-piece">
+													@if (chatPiece.messageType == 'Message') {
+														<span>{{ chatPiece.message }}</span>
+													}
 
-									<div class="link" *ngIf="chatPiece.messageType == 'Link'" (click)="electronService.openLink(chatPiece.message)">
-										<mat-icon class="icon">link</mat-icon>
+													@if (chatPiece.messageType == 'Link') {
+														<div class="link" (click)="electronService.openLink(chatPiece.message)">
+															<mat-icon class="icon">link</mat-icon>
 
-										<ng-container *ngIf="chatPiece.linkLabel != null; else noLinkLabel">
-											<span class="url">{{ chatPiece.linkLabel }}</span>
-										</ng-container>
+															@if (chatPiece.linkLabel != null) {
+																<span class="url">{{ chatPiece.linkLabel }}</span>
+															} @else {
+																@if (chatPiece.linkName == null) {
+																	<span class="url">{{ chatPiece.message }}</span>
+																}
 
-										<ng-template #noLinkLabel>
-											<span class="url" *ngIf="chatPiece.linkName == null">{{ chatPiece.message }}</span>
-											<span class="url" *ngIf="chatPiece.linkName != null">{{ chatPiece.linkName }}</span>
-										</ng-template>
+																@if (chatPiece.linkName != null) {
+																	<span class="url">{{ chatPiece.linkName }}</span>
+																}
+															}
+														</div>
+													}
+
+													@if (chatPiece.messageType == 'IncorrectSlot') {
+														<div class="incorrect-slot">
+															<mat-icon class="icon">priority_high</mat-icon>
+															<span class="url">{{ chatPiece.message }}</span>
+														</div>
+													}
+												</div>
+											}
+										</div>
 									</div>
+								}
 
-									<div class="incorrect-slot" *ngIf="chatPiece.messageType == 'IncorrectSlot'">
-										<mat-icon class="icon">priority_high</mat-icon>
-										<span class="url">{{ chatPiece.message }}</span>
+								@if (chat.isADivider) {
+									<div class="chat-content">
+										<div class="divider"><span>{{ chat.author }}</span></div>
 									</div>
-								</div>
+								}
 							</div>
-						</div>
-
-						<div class="chat-content" *ngIf="chat.isADivider">
-							<div class="divider"><span>{{ chat.author }}</span></div>
-						</div>
-					</div>
-				</cdk-virtual-scroll-viewport>
+						}
+					</cdk-virtual-scroll-viewport>
+				}
 
 				<div class="chat-divider" (pointerdown)="startResize($event)">
 					<span></span>
@@ -67,67 +88,91 @@
 					<span></span>
 					<span></span>
 				</div>
-			</ng-container>
+			}
 
 			<cdk-virtual-scroll-viewport #normalChatVirtualScroller class="messages" [class.normal]="splitBanchoBotMessages$ | async" itemSize="50">
-				<app-alert alertType="warn" *ngIf="normalChats.length == 0 && selectedChannel != undefined">There are no messages yet.</app-alert>
-				<app-alert alertType="warn" *ngIf="normalChats.length == 0 && selectedChannel == undefined">There is no selected channel.</app-alert>
+				@if (normalChats.length == 0 && selectedChannel != undefined) {
+					<app-alert alertType="warn">There are no messages yet.</app-alert>
+				}
 
-				<div class="chat" *ngFor="let chat of normalChats">
-					<div class="chat-content divider" *ngIf="!chat.isADivider">
-						<div class="time" [title]="chat.date">
-							{{ chat.time }}
-						</div>
+				@if (normalChats.length == 0 && selectedChannel == undefined) {
+					<app-alert alertType="warn">There is no selected channel.</app-alert>
+				}
 
-						<div class="author"
-							[matTooltip]="chat.author"
-							matTooltipPosition="right"
-							*ngVar="(selectedLobby?.getPlayerByUsername(chat.author, multiplayerLobbyPlayersService) | async) as ircManagementPlayer"
-							(click)="openUserpage(chat.author)"
-							[ngClass]="{
-								'me': chat.author == ircService.authenticatedUser,
-								'bancho': chat.author == 'BanchoBot',
-								'blue': ircManagementPlayer != null ? ircManagementPlayer.team == 'Blue' : false,
-								'red': ircManagementPlayer != null ? ircManagementPlayer.team == 'Red' : false
-							}">
-							{{ chat.author }}
-						</div>
-
-						<div class="message">
-							<div class="message-piece" *ngFor="let chatPiece of chat.messageBuilder">
-								<span *ngIf="chatPiece.messageType == 'Message'">{{ chatPiece.message }}</span>
-
-								<div class="link" *ngIf="chatPiece.messageType == 'Link'" (click)="electronService.openLink(chatPiece.message)">
-									<mat-icon class="icon">link</mat-icon>
-
-									<ng-container *ngIf="chatPiece.linkLabel != null; else noLinkLabel">
-										<span class="url">{{ chatPiece.linkLabel }}</span>
-									</ng-container>
-
-									<ng-template #noLinkLabel>
-										<span class="url" *ngIf="chatPiece.linkName == null">{{ chatPiece.message }}</span>
-										<span class="url" *ngIf="chatPiece.linkName != null">{{ chatPiece.linkName }}</span>
-									</ng-template>
+				@for (chat of normalChats; track chat) {
+					<div class="chat">
+						@if (!chat.isADivider) {
+							<div class="chat-content divider">
+								<div class="time" [title]="chat.date">
+									{{ chat.time }}
 								</div>
 
-								<div class="pick-beatmap" *ngIf="chatPiece.messageType == 'ModAcronymPick'" (click)="selectFromAcronym(chatPiece, matchStatus.currentAction)" [matTooltip]="'Click to ' + matchStatus.currentAction.action + ' beatmap for ' + matchStatus.currentAction.team" matTooltipPosition="above">
-									<mat-icon class="icon">push_pin</mat-icon>
-									<span class="url">{{ chatPiece.message }}</span>
+								<div class="author"
+									[matTooltip]="chat.author"
+									matTooltipPosition="right"
+									*ngVar="(selectedLobby?.getPlayerByUsername(chat.author, multiplayerLobbyPlayersService) | async) as ircManagementPlayer"
+									(click)="openUserpage(chat.author)"
+									[ngClass]="{
+										'me': chat.author == ircService.authenticatedUser,
+										'bancho': chat.author == 'BanchoBot',
+										'blue': ircManagementPlayer != null ? ircManagementPlayer.team == 'Blue' : false,
+										'red': ircManagementPlayer != null ? ircManagementPlayer.team == 'Red' : false
+									}">
+									{{ chat.author }}
 								</div>
 
-								<div class="incorrect-slot" *ngIf="chatPiece.messageType == 'IncorrectSlot'">
-									<mat-icon class="icon">priority_high</mat-icon>
-									<span class="url">{{ chatPiece.message }}</span>
+								<div class="message">
+									@for (chatPiece of chat.messageBuilder; track chatPiece) {
+										<div class="message-piece">
+											@if (chatPiece.messageType == 'Message') {
+												<span>{{ chatPiece.message }}</span>
+											}
+
+											@if (chatPiece.messageType == 'Link') {
+												<div class="link" (click)="electronService.openLink(chatPiece.message)">
+													<mat-icon class="icon">link</mat-icon>
+
+													@if (chatPiece.linkLabel != null) {
+														<span class="url">{{ chatPiece.linkLabel }}</span>
+													} @else {
+														@if (chatPiece.linkName == null) {
+															<span class="url">{{ chatPiece.message }}</span>
+														}
+
+														@if (chatPiece.linkName != null) {
+															<span class="url">{{ chatPiece.linkName }}</span>
+														}
+													}
+												</div>
+											}
+
+											@if (chatPiece.messageType == 'ModAcronymPick') {
+												<div class="pick-beatmap" (click)="selectFromAcronym(chatPiece, matchStatus.currentAction)" [matTooltip]="'Click to ' + matchStatus.currentAction.action + ' beatmap for ' + matchStatus.currentAction.team" matTooltipPosition="above">
+													<mat-icon class="icon">push_pin</mat-icon>
+													<span class="url">{{ chatPiece.message }}</span>
+												</div>
+											}
+
+											@if (chatPiece.messageType == 'IncorrectSlot') {
+												<div class="incorrect-slot">
+													<mat-icon class="icon">priority_high</mat-icon>
+													<span class="url">{{ chatPiece.message }}</span>
+												</div>
+											}
+										</div>
+									}
 								</div>
 							</div>
-						</div>
-					</div>
+						}
 
-					<div class="chat-content" *ngIf="chat.isADivider">
-						<div class="divider"><span>{{ chat.author }}</span></div>
+						@if (chat.isADivider) {
+							<div class="chat-content">
+								<div class="divider"><span>{{ chat.author }}</span></div>
+							</div>
+						}
 					</div>
-				</div>
+				}
 			</cdk-virtual-scroll-viewport>
 		</div>
-	</ng-container>
+	}
 </div>

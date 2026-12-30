@@ -2,9 +2,11 @@
 <app-debug [data]="{ selectedChannel, selectedLobby }"></app-debug>
 
 <div class="irc">
-	<div class="first-pick-not-set" *ngIf="showFirstPickHeader" (click)="openLobbyDialog()">
-		You haven't set the <b>First pick</b> of the match yet. Click here to set who picks first.
-	</div>
+	@if (showFirstPickHeader) {
+		<div class="first-pick-not-set" (click)="openLobbyDialog()">
+			You haven't set the <b>First pick</b> of the match yet. Click here to set who picks first.
+		</div>
+	}
 
 	<div class="irc-match-body" [style.--sidebar-left-width]="sidebarLeftWidth + 'px'" [style.--sidebar-right-width]="sidebarRightWidth + 'px'">
 		<div class="irc-sidebar-container left">
@@ -26,9 +28,9 @@
 				</div>
 
 				<div class="irc-sidebar left">
-					<ng-container *ngFor="let sidebarItem of sidebarLeftSections | async">
+					@for (sidebarItem of sidebarLeftSections | async; track sidebarItem) {
 						<ng-container *ngTemplateOutlet="getTemplate(sidebarItem.view); context: { $implicit: sidebarItem }"></ng-container>
-					</ng-container>
+					}
 				</div>
 			}
 			@else {
@@ -116,20 +118,22 @@
 			<span></span>
 		</div>
 
-		<div class="irc-sidebar-container right" *ngIf="selectedChannel != null && selectedChannel.name.startsWith('#mp_')">
-			<div class="irc-sidebar right">
-				@if(!layoutEditorOpen) {
-					<ng-container *ngFor="let sidebarItem of sidebarRightSections | async">
-						<ng-container *ngTemplateOutlet="getTemplate(sidebarItem.view); context: { $implicit: sidebarItem }"></ng-container>
-					</ng-container>
-				}
-				@else {
-					<app-irc-sidebar-layout-editor
-						sidebar="right"
-					/>
-				}
+		@if (selectedChannel != null && selectedChannel.name.startsWith('#mp_')) {
+			<div class="irc-sidebar-container right">
+				<div class="irc-sidebar right">
+					@if(!layoutEditorOpen) {
+						@for (sidebarItem of sidebarRightSections | async; track sidebarItem) {
+							<ng-container *ngTemplateOutlet="getTemplate(sidebarItem.view); context: { $implicit: sidebarItem }"></ng-container>
+						}
+					}
+					@else {
+						<app-irc-sidebar-layout-editor
+							sidebar="right"
+						/>
+					}
+				</div>
 			</div>
-		</div>
+		}
 	</div>
 </div>
 
@@ -284,11 +288,12 @@
 <ng-template #playerManagementTemplate let-sidebarItem>
 	<div class="sidebar-item auto">
 		<div class="content">
-			<app-irc-player-management
-				[lobby]="selectedLobby"
-				[channel]="selectedChannel"
-				*ngIf="selectedLobby != undefined && selectedChannel != undefined && selectedChannel.name.startsWith('#mp_')"
-			/>
+			@if (selectedLobby != undefined && selectedChannel != undefined && selectedChannel.name.startsWith('#mp_')) {
+				<app-irc-player-management
+					[lobby]="selectedLobby"
+					[channel]="selectedChannel"
+				/>
+			}
 		</div>
 	</div>
 </ng-template>

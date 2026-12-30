@@ -4,9 +4,9 @@
 	</div>
 
 	<div class="options">
-		<ng-container *ngFor="let option of generalOptions">
+		@for (option of generalOptions; track option) {
 			<ng-template *ngTemplateOutlet="optionTemplate; context: { $implicit: option }"></ng-template>
-		</ng-container>
+		}
 	</div>
 </div>
 
@@ -16,9 +16,9 @@
 	</div>
 
 	<div class="options">
-		<ng-container *ngFor="let option of ircOptions">
+		@for (option of ircOptions; track option) {
 			<ng-template *ngTemplateOutlet="optionTemplate; context: { $implicit: option }"></ng-template>
-		</ng-container>
+		}
 	</div>
 </div>
 
@@ -101,9 +101,9 @@
 	</div>
 
 	<div class="options">
-		<ng-container *ngFor="let option of configurationOptions">
+		@for (option of configurationOptions; track option) {
 			<ng-template *ngTemplateOutlet="optionTemplate; context: { $implicit: option }"></ng-template>
-		</ng-container>
+		}
 	</div>
 </div>
 
@@ -116,12 +116,16 @@
 			</div>
 		</div>
 
-		<div class="button" *ngIf="!option.slideToggle">
-			<button mat-stroked-button color="primary" (click)="option.action()">{{ option.buttonText }}</button>
-		</div>
+		@if (!option.slideToggle) {
+			<div class="button">
+				<button mat-stroked-button color="primary" (click)="option.action()">{{ option.buttonText }}</button>
+			</div>
+		}
 
-		<div class="slide-toggle" *ngIf="option.slideToggle">
-			<mat-slide-toggle [checked]="option.slideToggleValue | async" (change)="option.action()"></mat-slide-toggle>
-		</div>
+		@if (option.slideToggle) {
+			<div class="slide-toggle">
+				<mat-slide-toggle [checked]="option.slideToggleValue | async" (change)="option.action()"></mat-slide-toggle>
+			</div>
+		}
 	</div>
 </ng-template>

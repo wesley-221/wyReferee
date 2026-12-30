@@ -8,15 +8,19 @@
 					<mat-label>Mappool name</mat-label>
 
 					<mat-select formControlName="name">
-						<mat-option *ngFor="let stage of tournament.stages" [value]="stage.name">
-							{{ stage.name }}
-						</mat-option>
+						@for (stage of tournament.stages; track stage) {
+							<mat-option [value]="stage.name">
+								{{ stage.name }}
+							</mat-option>
+						}
 					</mat-select>
 				</mat-form-field>
 
 				<p>Select the name of the mappool</p>
 
-				<app-alert alertType="warn" *ngIf="tournament.stages.length <= 0">To make a mappool you have to create a stage first.</app-alert>
+				@if (tournament.stages.length <= 0) {
+					<app-alert alertType="warn">To make a mappool you have to create a stage first.</app-alert>
+				}
 			</div>
 
 			<div class="mappool-settings-type">
@@ -32,9 +36,11 @@
 						<mat-option [value]="4">CTM tournament</mat-option>
 					</mat-select>
 
-					<mat-error *ngIf="form.get('type').errors && (form.get('type').touched || form.get('type').dirty)">
-						This field is required
-					</mat-error>
+					@if (form.get('type').errors && (form.get('type').touched || form.get('type').dirty)) {
+						<mat-error>
+							This field is required
+						</mat-error>
+					}
 				</mat-form-field>
 
 				<p>Various mappool types depending on what tournament it is being used for. Pick normal if you are unsure what to pick</p>
@@ -56,116 +62,135 @@
 		</div>
 	</div>
 
-	<div *ngIf="form.get('type').value == 2">
-		<h3>Mod categories</h3>
-		<p>
-			In order for maps to be picked at random, you have to assign a category to the map. A category can only be picked once per multiplayer match so picks can't be repeated.
-			Once you have created all the categories, you will be able to assign them once the mappool is published.
-		</p>
+	@if (form.get('type').value == 2) {
+		<div>
+			<h3>Mod categories</h3>
+			<p>
+				In order for maps to be picked at random, you have to assign a category to the map. A category can only be picked once per multiplayer match so picks can't be repeated.
+				Once you have created all the categories, you will be able to assign them once the mappool is published.
+			</p>
 
-		<button mat-raised-button (click)="addNewCategory()" color="primary">
-			<mat-icon>add</mat-icon> add new category
-		</button>
+			<button mat-raised-button (click)="addNewCategory()" color="primary">
+				<mat-icon>add</mat-icon> add new category
+			</button>
 
-		<div class="categories" formArrayName="modCategories">
-			<app-alert alertType="danger" *ngIf="modCategories.length == 0">
-				You haven't added a category yet.
-			</app-alert>
+			<div class="categories" formArrayName="modCategories">
+				@if (modCategories.length == 0) {
+					<app-alert alertType="danger">
+						You haven't added a category yet.
+					</app-alert>
+				}
 
-			<div class="category" *ngFor="let category of modCategories.controls; let i = index" [formGroupName]="i">
-				<div class="category-name">
-					<mat-form-field class="full-width">
-						<mat-label>Category name</mat-label>
-						<input matInput class="full-width" formControlName="name" />
+				@for (category of modCategories.controls; track category; let i = $index) {
+					<div class="category" [formGroupName]="i">
+						<div class="category-name">
+							<mat-form-field class="full-width">
+								<mat-label>Category name</mat-label>
+								<input matInput class="full-width" formControlName="name" />
 
-						<mat-error *ngIf="category.get('name').errors && (category.get('name').touched || category.get('name').dirty)">
-							This field is required
-						</mat-error>
-					</mat-form-field>
-				</div>
+								@if (category.get('name').errors && (category.get('name').touched || category.get('name').dirty)) {
+									<mat-error>
+										This field is required
+									</mat-error>
+								}
+							</mat-form-field>
+						</div>
 
-				<div class="category-button">
-					<button mat-mini-fab (click)="deleteCategory(i)" color="warn">
-						<mat-icon>delete</mat-icon>
-					</button>
-				</div>
+						<div class="category-button">
+							<button mat-mini-fab (click)="deleteCategory(i)" color="warn">
+								<mat-icon>delete</mat-icon>
+							</button>
+						</div>
+					</div>
+				}
 			</div>
-		</div>
 
-		<hr />
-	</div>
+			<hr />
+		</div>
+	}
 
 	<div class="mod-bracket-tabs">
-		<button *ngFor="let modBracketGroup of modBrackets.controls; let i = index" class="pill-button" [class.active]="activeModBracketIndex === i" (click)="selectModBracket(i)">
-			{{ modBracketGroup.get('name')?.value || 'Unnamed bracket' }}
-			&bull;&nbsp;
-			<span class="beatmap-count">{{ modBracketGroup.get('beatmaps')?.value.length }}</span>
-		</button>
+		@for (modBracketGroup of modBrackets.controls; track modBracketGroup; let i = $index) {
+			<button class="pill-button" [class.active]="activeModBracketIndex === i" (click)="selectModBracket(i)">
+				{{ modBracketGroup.get('name')?.value || 'Unnamed bracket' }}
+				&bull;&nbsp;
+				<span class="beatmap-count">{{ modBracketGroup.get('beatmaps')?.value.length }}</span>
+			</button>
+		}
 
 		<button class="pill-button" [class.active]="showBracketCreator" (click)="toggleBracketCreator()">
 			<mat-icon>add</mat-icon> add bracket
 		</button>
 	</div>
 
-	<div class="bracket-creator" *ngIf="showBracketCreator">
-		<h4>Add brackets</h4>
+	@if (showBracketCreator) {
+		<div class="bracket-creator">
+			<h4>Add brackets</h4>
 
-		<div class="creator-mode">
-			<button class="pill-button" [class.active]="bracketCreationMode === 'default'" (click)="selectBracketCreationMode('default')">
-				Default set
-			</button>
+			<div class="creator-mode">
+				<button class="pill-button" [class.active]="bracketCreationMode === 'default'" (click)="selectBracketCreationMode('default')">
+					Default set
+				</button>
 
-			<button class="pill-button" [class.active]="bracketCreationMode === 'empty'" (click)="selectBracketCreationMode('empty')">
-				Empty bracket
-			</button>
-		</div>
-
-		<ng-container *ngIf="bracketCreationMode === 'default'">
-			<div class="default-mod-brackets-list">
-				<button
-					*ngFor="let bracket of defaultBracketOptions"
-					class="pill-button"
-					[class.active]="selectedDefaultBracketNames.has(bracket.name) && !defaultBracketExists(bracket)"
-					[disabled]="defaultBracketExists(bracket)"
-					(click)="toggleDefaultBracket(bracket.name)"
-				>
-					{{ bracket.name }}<span *ngIf="defaultBracketExists(bracket)">&nbsp;(exists)</span>
+				<button class="pill-button" [class.active]="bracketCreationMode === 'empty'" (click)="selectBracketCreationMode('empty')">
+					Empty bracket
 				</button>
 			</div>
 
-			<mat-slide-toggle [(ngModel)]="addNoFailToBrackets" [ngModelOptions]="{ standalone: true }">
-				Add NoFail to every bracket
-			</mat-slide-toggle>
+			@if (bracketCreationMode === 'default') {
+				<div class="default-mod-brackets-list">
+					@for (bracket of defaultBracketOptions; track bracket.name) {
+						<button
+							class="pill-button"
+							[class.active]="selectedDefaultBracketNames.has(bracket.name) && !defaultBracketExists(bracket)"
+							[disabled]="defaultBracketExists(bracket)"
+							(click)="toggleDefaultBracket(bracket.name)"
+						>
+							{{ bracket.name }}@if (defaultBracketExists(bracket)) {<span>&nbsp;(exists)</span>}
+						</button>
+					}
+				</div>
 
-			<p class="existing-bracket-count" *ngIf="existingDefaultBracketCount > 0">
-				{{ existingDefaultBracketCount }} already in this mappool, those are skipped
-			</p>
-		</ng-container>
+				<mat-slide-toggle [(ngModel)]="addNoFailToBrackets" [ngModelOptions]="{ standalone: true }">
+					Add NoFail to every bracket
+				</mat-slide-toggle>
 
-		<div class="creator-actions">
-			<button class="form-button success" (click)="addConfiguredBrackets()" [disabled]="bracketCreationCount === 0">
-				<mat-icon>add</mat-icon> create {{ bracketCreationCount }} {{ bracketCreationCount === 1 ? 'bracket' : 'brackets' }}
-			</button>
+				@if (existingDefaultBracketCount > 0) {
+					<p class="existing-bracket-count">
+						{{ existingDefaultBracketCount }} already in this mappool, those are skipped
+					</p>
+				}
+			}
 
-			<button class="form-button danger" (click)="closeBracketCreator()">Cancel</button>
+			<div class="creator-actions">
+				<button class="form-button success" (click)="addConfiguredBrackets()" [disabled]="bracketCreationCount === 0">
+					<mat-icon>add</mat-icon> create {{ bracketCreationCount }} {{ bracketCreationCount === 1 ? 'bracket' : 'brackets' }}
+				</button>
+
+				<button class="form-button danger" (click)="closeBracketCreator()">Cancel</button>
+			</div>
 		</div>
-	</div>
+	}
 
-	<app-alert alertType="warn" *ngIf="modBrackets.length == 0">
-		There are no mod brackets yet.
-	</app-alert>
+	@if (modBrackets.length == 0) {
+		<app-alert alertType="warn">
+			There are no mod brackets yet.
+		</app-alert>
+	}
 
-	<ng-container *ngIf="modBrackets.length > 0" formArrayName="modBrackets">
-		<app-mod-bracket
-			[form]="modBrackets.at(activeModBracketIndex)"
-			[modBracketForm]="modBrackets"
-			[modBracketFormIndex]="activeModBracketIndex"
-			[mappoolForm]="form"
-			[tournament]="tournament"
-			[mappoolType]="form.get('type').value"
-			(modBracketDeleted)="onModBracketDeleted($event)"
-			(modBracketMoved)="selectModBracket($event)"
-		>
-		</app-mod-bracket>
-	</ng-container>
+	@if (modBrackets.length > 0) {
+		<ng-container formArrayName="modBrackets">
+			<app-mod-bracket
+				[form]="modBrackets.at(activeModBracketIndex)"
+				[modBracketForm]="modBrackets"
+				[modBracketFormIndex]="activeModBracketIndex"
+				[mappoolForm]="form"
+				[tournament]="tournament"
+				[mappoolType]="form.get('type').value"
+				(modBracketDeleted)="onModBracketDeleted($event)"
+				(modBracketMoved)="selectModBracket($event)"
+			>
+			</app-mod-bracket>
+		</ng-container>
+	}
 </form>

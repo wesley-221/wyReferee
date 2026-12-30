@@ -1,78 +1,86 @@
-<ng-container *ngIf="matchDialogData$ | async as matchDialogData">
-	<div class="match-result" *ngIf="matchDialogData.headerName && (matchDialogData.multiplayerData || matchDialogData.sendFinalResult)">
-		<div class="header">
-			<div class="text">
-				{{ matchDialogData.headerName }}
+@if (matchDialogData$ | async; as matchDialogData) {
+	@if (matchDialogData.headerName && (matchDialogData.multiplayerData || matchDialogData.sendFinalResult)) {
+		<div class="match-result">
+			<div class="header">
+				<div class="text">
+					{{ matchDialogData.headerName }}
+				</div>
+
+				<div class="close" (click)="closeMatchDialog()">
+					<mat-icon>close</mat-icon>
+				</div>
 			</div>
 
-			<div class="close" (click)="closeMatchDialog()">
-				<mat-icon>close</mat-icon>
+			<div class="match-result-beatmap">
+				@if(matchDialogData.multiplayerData) {
+					<div class="beatmap-cover" [ngStyle]="{ 'background-image': 'linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(' + getBeatmapCoverUrl(matchDialogData.multiplayerData.beatmap_id) + ')' }"></div>
+
+					<div class="beatmap-information">
+						<div class="name">
+							{{ getBeatmapName(matchDialogData.multiplayerData.beatmap_id) }}
+						</div>
+					</div>
+
+					<div class="teams">
+						<div class="red-team">
+							<span class="team-name">{{ selectedLobby.teamOneName }}</span>: {{ getTeamOneScoreDisplay(matchDialogData.multiplayerData) }}
+						</div>
+
+						<div class="blue-team">
+							<span class="team-name">{{ selectedLobby.teamTwoName }}</span>: {{ getTeamTwoScoreDisplay(matchDialogData.multiplayerData) }}
+						</div>
+					</div>
+				}
+				@else {
+					@if (matchDialogData.sendFinalResult) {
+						<div class="match-information">
+							<div class="match-score">
+								<span class="team-one">
+									{{ selectedLobby.teamOneName }}
+								</span>
+
+								score :
+
+								<span [ngClass]="selectedLobby.getTeamOneScore() > selectedLobby.getTeamTwoScore() ? 'win' : 'lose'">
+									{{ selectedLobby.getTeamOneScore() }}
+								</span>
+							</div>
+
+							<div class="match-score">
+								<span class="team-two">
+									{{ selectedLobby.teamTwoName }}
+								</span>
+
+								score :
+
+								<span [ngClass]="selectedLobby.getTeamOneScore() < selectedLobby.getTeamTwoScore() ? 'win' : 'lose'">
+									{{ selectedLobby.getTeamTwoScore() }}
+								</span>
+							</div>
+
+							<div class="team-name" [ngClass]="{'red': (hasWon$ | async) == selectedLobby.teamOneName, 'blue': (hasWon$ | async) == selectedLobby.teamTwoName }">
+								{{ hasWon$ | async }}
+							</div>
+
+							has won the match!
+						</div>
+					}
+				}
+
+				<div class="actions">
+					@if (matchDialogData.multiplayerData) {
+						<button class="form-button primary" (click)="sendBeatmapResult(matchDialogData.multiplayerData)">
+							<mat-icon>send</mat-icon> send beatmap result
+						</button>
+					}
+
+					@if (matchDialogData.sendFinalResult) {
+						<button class="form-button primary" (click)="updateMatchResults()">
+							<mat-icon>send</mat-icon> update match results
+						</button>
+					}
+				</div>
 			</div>
 		</div>
-
-		<div class="match-result-beatmap">
-			@if(matchDialogData.multiplayerData) {
-				<div class="beatmap-cover" [ngStyle]="{ 'background-image': 'linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(' + getBeatmapCoverUrl(matchDialogData.multiplayerData.beatmap_id) + ')' }"></div>
-
-				<div class="beatmap-information">
-					<div class="name">
-						{{ getBeatmapName(matchDialogData.multiplayerData.beatmap_id) }}
-					</div>
-				</div>
-
-				<div class="teams">
-					<div class="red-team">
-						<span class="team-name">{{ selectedLobby.teamOneName }}</span>: {{ getTeamOneScoreDisplay(matchDialogData.multiplayerData) }}
-					</div>
-
-					<div class="blue-team">
-						<span class="team-name">{{ selectedLobby.teamTwoName }}</span>: {{ getTeamTwoScoreDisplay(matchDialogData.multiplayerData) }}
-					</div>
-				</div>
-			}
-			@else {
-				<div class="match-information" *ngIf="matchDialogData.sendFinalResult">
-					<div class="match-score">
-						<span class="team-one">
-							{{ selectedLobby.teamOneName }}
-						</span>
-
-						score :
-
-						<span [ngClass]="selectedLobby.getTeamOneScore() > selectedLobby.getTeamTwoScore() ? 'win' : 'lose'">
-							{{ selectedLobby.getTeamOneScore() }}
-						</span>
-					</div>
-
-					<div class="match-score">
-						<span class="team-two">
-							{{ selectedLobby.teamTwoName }}
-						</span>
-
-						score :
-
-						<span [ngClass]="selectedLobby.getTeamOneScore() < selectedLobby.getTeamTwoScore() ? 'win' : 'lose'">
-							{{ selectedLobby.getTeamTwoScore() }}
-						</span>
-					</div>
-
-					<div class="team-name" [ngClass]="{'red': (hasWon$ | async) == selectedLobby.teamOneName, 'blue': (hasWon$ | async) == selectedLobby.teamTwoName }">
-						{{ hasWon$ | async }}
-					</div>
-
-					has won the match!
-				</div>
-			}
-
-			<div class="actions">
-				<button *ngIf="matchDialogData.multiplayerData" class="form-button primary" (click)="sendBeatmapResult(matchDialogData.multiplayerData)">
-					<mat-icon>send</mat-icon> send beatmap result
-				</button>
-
-				<button *ngIf="matchDialogData.sendFinalResult" class="form-button primary" (click)="updateMatchResults()">
-					<mat-icon>send</mat-icon> update match results
-				</button>
-			</div>
-		</div>
-	</div>
-</ng-container>
+	}
+}

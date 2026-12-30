@@ -1,8 +1,12 @@
 <div class="lobby">
 	<div class="match-header">
 		<div class="header">
-			<h2 *ngIf="selectedLobby.isQualifierLobby == false || selectedLobby.isQualifierLobby == undefined">{{ selectedLobby.getLobbyName() }}</h2>
-			<h2 *ngIf="selectedLobby.isQualifierLobby == true">{{ selectedLobby.getQualifierName() }}</h2>
+			@if (selectedLobby.isQualifierLobby == false || selectedLobby.isQualifierLobby == undefined) {
+				<h2>{{ selectedLobby.getLobbyName() }}</h2>
+			}
+			@if (selectedLobby.isQualifierLobby == true) {
+				<h2>{{ selectedLobby.getQualifierName() }}</h2>
+			}
 
 			<div class="information">
 				<div class="column">
@@ -15,11 +19,13 @@
 			</div>
 		</div>
 
-		<div class="settings-warning" *ngIf="selectedLobby.bestOf == null || selectedLobby.firstPick == null">
-			<app-alert alertType="danger">
-				You haven't set the First pick of the match yet. Make sure to go to the settings and select them.
-			</app-alert>
-		</div>
+		@if (selectedLobby.bestOf == null || selectedLobby.firstPick == null) {
+			<div class="settings-warning">
+				<app-alert alertType="danger">
+					You haven't set the First pick of the match yet. Make sure to go to the settings and select them.
+				</app-alert>
+			</div>
+		}
 
 		<div class="buttons">
 			<div class="button-row">
@@ -35,234 +41,312 @@
 	</div>
 
 	<div class="all-maps">
-		<div class="map" *ngFor="let match of selectedLobby.multiplayerData | reverse">
-			<div class="img" [ngStyle]="{ 'background-image': 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(' + cacheService.getBeatmapCoverUrl(match.beatmap_id) + ')' }">
-				<div class="column">
-					<h2 class="hover" (click)="electronService.openLink(getBeatmapUrlFromId(match.beatmap_id))">{{ cacheService.getBeatmapname(match.beatmap_id) }}</h2>
+		@for (match of selectedLobby.multiplayerData | reverse; track match) {
+			<div class="map">
+				<div class="img" [ngStyle]="{ 'background-image': 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(' + cacheService.getBeatmapCoverUrl(match.beatmap_id) + ')' }">
+					<div class="column">
+						<h2 class="hover" (click)="electronService.openLink(getBeatmapUrlFromId(match.beatmap_id))">{{ cacheService.getBeatmapname(match.beatmap_id) }}</h2>
 
-					<div class="align-right">
-						<div *ngFor="let mod of getModsFromBit(match.mods)" class="mod" [ngClass]="mod"></div>
+						<div class="align-right">
+							@for (mod of getModsFromBit(match.mods); track mod) {
+								<div class="mod" [ngClass]="mod"></div>
+							}
+						</div>
+
+						@if (selectedLobby.gamesCountTowardsScore[match.game_id] == true && selectedLobby.tournament.scoreInterfaceIdentifier == 'AxS') {
+							<div class="modifier">
+								@if (getModifier(match.beatmap_id) == null) {
+									<app-alert alertType="danger">
+										There was no modifier set for this map. Have you selected a mappool yet?
+									</app-alert>
+								}
+								@if (getModifier(match.beatmap_id) != null) {
+									<h6>Beatmap modifier: {{ getModifier(match.beatmap_id) }}</h6>
+								}
+							</div>
+						}
+
+						@if (selectedLobby.gamesCountTowardsScore[match.game_id] == false) {
+							<div class="modifier">
+								<app-alert alertType="warn">
+									This map does not count towards the team score (could be a warmup map/invalid score)
+								</app-alert>
+							</div>
+						}
+
+						<div class="team-scores">
+							<h4>{{ selectedLobby.teamOneName }}</h4>
+
+							<!-- Doesnt use static slots, show users by what team they belong to -->
+							@if (!selectedLobby.tournament.scoreInterface.usesStaticSlots()) {
+								<div class="score-table">
+									@for (player of match.teamRedPlayers; track player) {
+										<div class="score">
+											<div class="column">
+												<div class="user">
+													{{ getUsernameFromUserId(player.user) }}
+												</div>
+
+												@if (player.passed == 0) {
+													<div class="extra-spacing">
+														<s>Score: {{ player.score }}</s>
+													</div>
+												}
+
+												@if (player.passed == 1) {
+													<div class="extra-spacing">
+														Score: {{ player.score }}
+													</div>
+												}
+											</div>
+
+											<div class="column">
+												<div class="extra-spacing mods">
+													@for (mod of getModsFromPlayer(player); track mod) {
+														<div class="mod" [ngClass]="mod"></div>
+													}
+												</div>
+
+												@if (player.passed == 0) {
+													<s class="extra-spacing align-right">
+														{{ player.accuracy }}%
+													</s>
+												}
+
+												@if (player.passed == 1) {
+													<div class="extra-spacing align-right">
+														{{ player.accuracy }}%
+													</div>
+												}
+											</div>
+										</div>
+									}
+
+									<div class="score">
+										<div class="column">
+											<b>Total score</b>
+										</div>
+
+										<div class="column">
+											{{ addDot(match.team_one_score, " ") }}
+										</div>
+									</div>
+								</div>
+							}
+
+							<!-- Uses static slots, show users by the given slots instead of actual teams -->
+							@if (selectedLobby.tournament.scoreInterface.usesStaticSlots()) {
+								<div class="score-table">
+									@for (slot of selectedLobby.teamOneSlotArray; track slot) {
+										<div class="score">
+											<div class="column">
+												<div class="user">
+													{{ getUsernameFromUserId(match.getPlayer(slot).user) }}
+												</div>
+
+												@if (match.getPlayer(slot).passed == 0) {
+													<div class="extra-spacing">
+														<s>Score: {{ getScore(match, slot) }}</s>
+													</div>
+												}
+
+												@if (match.getPlayer(slot).passed == 1) {
+													<div class="extra-spacing">
+														Score: {{ getScore(match, slot) }}
+													</div>
+												}
+											</div>
+
+											<div class="column">
+												<div class="extra-spacing mods">
+													@for (mod of getModsBySlotId(match, slot); track mod) {
+														<div class="mod" [ngClass]="mod"></div>
+													}
+												</div>
+
+												@if (match.getPlayer(slot).passed == 0) {
+													<s class="extra-spacing align-right">
+														{{ getAccuracy(match, slot) }}%
+													</s>
+												}
+
+												@if (match.getPlayer(slot).passed == 1) {
+													<div class="extra-spacing align-right">
+														{{ getAccuracy(match, slot) }}%
+													</div>
+												}
+											</div>
+										</div>
+									}
+
+									<div class="score">
+										<div class="column">
+											<b>Total score</b>
+										</div>
+
+										<div class="column">
+											{{ addDot(match.team_one_score, " ") }}
+										</div>
+									</div>
+								</div>
+							}
+
+							<hr />
+
+							<h4>{{ selectedLobby.teamTwoName }}</h4>
+
+							<!-- Doesnt use static slots, show users by what team they belong to -->
+							@if (!selectedLobby.tournament.scoreInterface.usesStaticSlots()) {
+								<div class="score-table">
+									@for (player of match.teamBluePlayers; track player) {
+										<div class="score">
+											<div class="column">
+												<div class="user">
+													{{ getUsernameFromUserId(player.user) }}
+												</div>
+
+												@if (player.passed == 0) {
+													<div class="extra-spacing">
+														<s>Score: {{ player.score }}</s>
+													</div>
+												}
+
+												@if (player.passed == 1) {
+													<div class="extra-spacing">
+														Score: {{ player.score }}
+													</div>
+												}
+											</div>
+
+											<div class="column">
+												<div class="extra-spacing mods">
+													@for (mod of getModsFromPlayer(player); track mod) {
+														<div class="mod" [ngClass]="mod"></div>
+													}
+												</div>
+
+												@if (player.passed == 0) {
+													<s class="extra-spacing align-right">
+														{{ player.accuracy }}%
+													</s>
+												}
+
+												@if (player.passed == 1) {
+													<div class="extra-spacing align-right">
+														{{ player.accuracy }}%
+													</div>
+												}
+											</div>
+										</div>
+									}
+
+									<div class="score">
+										<div class="column">
+											<b>Total score</b>
+										</div>
+
+										<div class="column">
+											{{ addDot(match.team_two_score, " ") }}
+										</div>
+									</div>
+								</div>
+							}
+
+							<!-- Uses static slots, show users by the given slots instead of actual teams -->
+							@if (selectedLobby.tournament.scoreInterface.usesStaticSlots()) {
+								<div class="score-table">
+									@for (slot of selectedLobby.teamTwoSlotArray; track slot) {
+										<div class="score">
+											<div class="column">
+												<div class="user">
+													{{ getUsernameFromUserId(match.getPlayer(slot).user) }}
+												</div>
+
+												@if (match.getPlayer(slot).passed == 0) {
+													<div class="extra-spacing">
+														<s>Score: {{ getScore(match, slot) }}</s>
+													</div>
+												}
+
+												@if (match.getPlayer(slot).passed == 1) {
+													<div class="extra-spacing">
+														Score: {{ getScore(match, slot) }}
+													</div>
+												}
+											</div>
+
+											<div class="column">
+												<div class="extra-spacing mods">
+													@for (mod of getModsBySlotId(match, slot); track mod) {
+														<div class="mod" [ngClass]="mod"></div>
+													}
+												</div>
+
+												@if (match.getPlayer(slot).passed == 0) {
+													<s class="extra-spacing align-right">
+														{{ getAccuracy(match, slot) }}%
+													</s>
+												}
+
+												@if (match.getPlayer(slot).passed == 1) {
+													<div class="extra-spacing align-right">
+														{{ getAccuracy(match, slot) }}%
+													</div>
+												}
+											</div>
+										</div>
+									}
+
+									<div class="score">
+										<div class="column">
+											<b>Total score</b>
+										</div>
+
+										<div class="column">
+											{{ addDot(match.team_two_score, " ") }}
+										</div>
+									</div>
+								</div>
+							}
+
+							<hr />
+
+							@if (getWinningTeam(match) === 'teamOne') {
+								<div>
+									<h3><span class="red-text">{{ selectedLobby.teamOneName }}</span> has won.</h3>
+									<span class="red-text">{{ selectedLobby.teamOneName }}</span> {{ getTeamOneResultText(match) }} | {{ getTeamTwoResultText(match) }} <span class="blue-text">{{ selectedLobby.teamTwoName }}</span> | {{ getDifferenceResultText(match) }}
+								</div>
+							}
+
+							@if (getWinningTeam(match) === 'teamTwo') {
+								<div>
+									<h3><span class="blue-text">{{ selectedLobby.teamTwoName }}</span> has won.</h3>
+									<span class="red-text">{{ selectedLobby.teamOneName }}</span> {{ getTeamOneResultText(match) }} | {{ getTeamTwoResultText(match) }} <span class="blue-text">{{ selectedLobby.teamTwoName }}</span> | {{ getDifferenceResultText(match) }}
+								</div>
+							}
+
+							@if (getWinningTeam(match) === 'tie') {
+								<div>
+									<h3>It is a tie!</h3>
+									<span class="red-text">{{ selectedLobby.teamOneName }}</span> {{ getTeamOneResultText(match) }} | {{ getTeamTwoResultText(match) }} <span class="blue-text">{{ selectedLobby.teamTwoName }}</span> | {{ getDifferenceResultText(match) }}
+								</div>
+							}
+						</div>
 					</div>
 
-					<div class="modifier" *ngIf="selectedLobby.gamesCountTowardsScore[match.game_id] == true && selectedLobby.tournament.scoreInterfaceIdentifier == 'AxS'">
-						<app-alert alertType="danger" *ngIf="getModifier(match.beatmap_id) == null">
-							There was no modifier set for this map. Have you selected a mappool yet?
-						</app-alert>
-						<h6 *ngIf="getModifier(match.beatmap_id) != null">Beatmap modifier: {{ getModifier(match.beatmap_id) }}</h6>
+					<div class="column buttons">
+						@if (selectedLobby.gamesCountTowardsScore[match.game_id] == true) {
+							<button mat-mini-fab color="accent" matTooltip="Mark as invalid" (click)="markAsInvalid(match)"><mat-icon>thumb_up</mat-icon></button>
+						}
+						@if (selectedLobby.gamesCountTowardsScore[match.game_id] == false) {
+							<button mat-mini-fab color="warn" matTooltip="Mark as valid" (click)="markAsInvalid(match)"><mat-icon>thumb_down</mat-icon></button>
+						}
+
+						<button mat-mini-fab color="primary" matTooltip="Send beatmap result to multiplayer lobby" (click)="sendBeatmapResult(match)" [disabled]="!ircService.isAuthenticated"><mat-icon>send</mat-icon></button>
+						<button mat-mini-fab color="primary" matTooltip="Copy beatmap result" (click)="copyBeatmapResult(match)"><mat-icon>content_copy</mat-icon></button>
 					</div>
-
-					<div class="modifier" *ngIf="selectedLobby.gamesCountTowardsScore[match.game_id] == false">
-						<app-alert alertType="warn">
-							This map does not count towards the team score (could be a warmup map/invalid score)
-						</app-alert>
-					</div>
-
-					<div class="team-scores">
-						<h4>{{ selectedLobby.teamOneName }}</h4>
-
-						<!-- Doesnt use static slots, show users by what team they belong to -->
-						<div class="score-table" *ngIf="!selectedLobby.tournament.scoreInterface.usesStaticSlots()">
-							<div class="score" *ngFor="let player of match.teamRedPlayers">
-								<div class="column">
-									<div class="user">
-										{{ getUsernameFromUserId(player.user) }}
-									</div>
-
-									<div class="extra-spacing" *ngIf="player.passed == 0">
-										<s>Score: {{ player.score }}</s>
-									</div>
-
-									<div class="extra-spacing" *ngIf="player.passed == 1">
-										Score: {{ player.score }}
-									</div>
-								</div>
-
-								<div class="column">
-									<div class="extra-spacing mods">
-										<div *ngFor="let mod of getModsFromPlayer(player)" class="mod" [ngClass]="mod"></div>
-									</div>
-
-									<s class="extra-spacing align-right" *ngIf="player.passed == 0">
-										{{ player.accuracy }}%
-									</s>
-
-									<div class="extra-spacing align-right" *ngIf="player.passed == 1">
-										{{ player.accuracy }}%
-									</div>
-								</div>
-							</div>
-
-							<div class="score">
-								<div class="column">
-									<b>Total score</b>
-								</div>
-
-								<div class="column">
-									{{ addDot(match.team_one_score, " ") }}
-								</div>
-							</div>
-						</div>
-
-						<!-- Uses static slots, show users by the given slots instead of actual teams -->
-						<div class="score-table" *ngIf="selectedLobby.tournament.scoreInterface.usesStaticSlots()">
-							<div class="score" *ngFor="let slot of selectedLobby.teamOneSlotArray">
-								<div class="column">
-									<div class="user">
-										{{ getUsernameFromUserId(match.getPlayer(slot).user) }}
-									</div>
-
-									<div class="extra-spacing" *ngIf="match.getPlayer(slot).passed == 0">
-										<s>Score: {{ getScore(match, slot) }}</s>
-									</div>
-
-									<div class="extra-spacing" *ngIf="match.getPlayer(slot).passed == 1">
-										Score: {{ getScore(match, slot) }}
-									</div>
-								</div>
-
-								<div class="column">
-									<div class="extra-spacing mods">
-										<div *ngFor="let mod of getModsBySlotId(match, slot)" class="mod" [ngClass]="mod"></div>
-									</div>
-
-									<s class="extra-spacing align-right" *ngIf="match.getPlayer(slot).passed == 0">
-										{{ getAccuracy(match, slot) }}%
-									</s>
-
-									<div class="extra-spacing align-right" *ngIf="match.getPlayer(slot).passed == 1">
-										{{ getAccuracy(match, slot) }}%
-									</div>
-								</div>
-							</div>
-
-							<div class="score">
-								<div class="column">
-									<b>Total score</b>
-								</div>
-
-								<div class="column">
-									{{ addDot(match.team_one_score, " ") }}
-								</div>
-							</div>
-						</div>
-
-						<hr />
-
-						<h4>{{ selectedLobby.teamTwoName }}</h4>
-
-						<!-- Doesnt use static slots, show users by what team they belong to -->
-						<div class="score-table" *ngIf="!selectedLobby.tournament.scoreInterface.usesStaticSlots()">
-							<div class="score" *ngFor="let player of match.teamBluePlayers">
-								<div class="column">
-									<div class="user">
-										{{ getUsernameFromUserId(player.user) }}
-									</div>
-
-									<div class="extra-spacing" *ngIf="player.passed == 0">
-										<s>Score: {{ player.score }}</s>
-									</div>
-
-									<div class="extra-spacing" *ngIf="player.passed == 1">
-										Score: {{ player.score }}
-									</div>
-								</div>
-
-								<div class="column">
-									<div class="extra-spacing mods">
-										<div *ngFor="let mod of getModsFromPlayer(player)" class="mod" [ngClass]="mod"></div>
-									</div>
-
-									<s class="extra-spacing align-right" *ngIf="player.passed == 0">
-										{{ player.accuracy }}%
-									</s>
-
-									<div class="extra-spacing align-right" *ngIf="player.passed == 1">
-										{{ player.accuracy }}%
-									</div>
-								</div>
-							</div>
-
-							<div class="score">
-								<div class="column">
-									<b>Total score</b>
-								</div>
-
-								<div class="column">
-									{{ addDot(match.team_two_score, " ") }}
-								</div>
-							</div>
-						</div>
-
-						<!-- Uses static slots, show users by the given slots instead of actual teams -->
-						<div class="score-table" *ngIf="selectedLobby.tournament.scoreInterface.usesStaticSlots()">
-							<div class="score" *ngFor="let slot of selectedLobby.teamTwoSlotArray">
-								<div class="column">
-									<div class="user">
-										{{ getUsernameFromUserId(match.getPlayer(slot).user) }}
-									</div>
-
-									<div class="extra-spacing" *ngIf="match.getPlayer(slot).passed == 0">
-										<s>Score: {{ getScore(match, slot) }}</s>
-									</div>
-
-									<div class="extra-spacing" *ngIf="match.getPlayer(slot).passed == 1">
-										Score: {{ getScore(match, slot) }}
-									</div>
-								</div>
-
-								<div class="column">
-									<div class="extra-spacing mods">
-										<div *ngFor="let mod of getModsBySlotId(match, slot)" class="mod" [ngClass]="mod"></div>
-									</div>
-
-									<s class="extra-spacing align-right" *ngIf="match.getPlayer(slot).passed == 0">
-										{{ getAccuracy(match, slot) }}%
-									</s>
-
-									<div class="extra-spacing align-right" *ngIf="match.getPlayer(slot).passed == 1">
-										{{ getAccuracy(match, slot) }}%
-									</div>
-								</div>
-							</div>
-
-							<div class="score">
-								<div class="column">
-									<b>Total score</b>
-								</div>
-
-								<div class="column">
-									{{ addDot(match.team_two_score, " ") }}
-								</div>
-							</div>
-						</div>
-
-						<hr />
-
-						<div *ngIf="getWinningTeam(match) === 'teamOne'">
-							<h3><span class="red-text">{{ selectedLobby.teamOneName }}</span> has won.</h3>
-							<span class="red-text">{{ selectedLobby.teamOneName }}</span> {{ getTeamOneResultText(match) }} | {{ getTeamTwoResultText(match) }} <span class="blue-text">{{ selectedLobby.teamTwoName }}</span> | {{ getDifferenceResultText(match) }}
-						</div>
-
-						<div *ngIf="getWinningTeam(match) === 'teamTwo'">
-							<h3><span class="blue-text">{{ selectedLobby.teamTwoName }}</span> has won.</h3>
-							<span class="red-text">{{ selectedLobby.teamOneName }}</span> {{ getTeamOneResultText(match) }} | {{ getTeamTwoResultText(match) }} <span class="blue-text">{{ selectedLobby.teamTwoName }}</span> | {{ getDifferenceResultText(match) }}
-						</div>
-
-						<div *ngIf="getWinningTeam(match) === 'tie'">
-							<h3>It is a tie!</h3>
-							<span class="red-text">{{ selectedLobby.teamOneName }}</span> {{ getTeamOneResultText(match) }} | {{ getTeamTwoResultText(match) }} <span class="blue-text">{{ selectedLobby.teamTwoName }}</span> | {{ getDifferenceResultText(match) }}
-						</div>
-					</div>
-				</div>
-
-				<div class="column buttons">
-					<button mat-mini-fab color="accent" matTooltip="Mark as invalid" (click)="markAsInvalid(match)" *ngIf="selectedLobby.gamesCountTowardsScore[match.game_id] == true"><mat-icon>thumb_up</mat-icon></button>
-					<button mat-mini-fab color="warn" matTooltip="Mark as valid" (click)="markAsInvalid(match)" *ngIf="selectedLobby.gamesCountTowardsScore[match.game_id] == false"><mat-icon>thumb_down</mat-icon></button>
-
-					<button mat-mini-fab color="primary" matTooltip="Send beatmap result to multiplayer lobby" (click)="sendBeatmapResult(match)" [disabled]="!ircService.isAuthenticated"><mat-icon>send</mat-icon></button>
-					<button mat-mini-fab color="primary" matTooltip="Copy beatmap result" (click)="copyBeatmapResult(match)"><mat-icon>content_copy</mat-icon></button>
 				</div>
 			</div>
-		</div>
+		}
 	</div>
 </div>

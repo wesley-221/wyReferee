@@ -77,10 +77,6 @@ export class TournamentAccessComponent implements OnInit, OnDestroy {
 		this.destroyed$.complete();
 	}
 
-	trackByUserId(_index: number, member: TournamentAccessMember): number {
-		return member.user.id;
-	}
-
 	/**
 	 * Import staff members from wyBin
 	 */

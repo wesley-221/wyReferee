@@ -16,56 +16,68 @@
 			</div>
 		</button>
 
-		<button class="form-button" (click)="navigateLobbyOverview()" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)">
-			<mat-icon class="icon">list</mat-icon>
-
-			<div class="text">
-				lobby overview
-			</div>
-		</button>
-
-		<button class="form-button" (click)="sendAddRefCommand()" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined) && selectedLobby.tournament.addrefUsernames?.length > 0">
-			<mat-icon class="icon">send</mat-icon>
-
-			<div class="text">
-				!mp addref
-			</div>
-		</button>
-
-		<ng-container *ngIf="selectedLobby && selectedLobby.isQualifierLobby == true">
-			<button class="form-button big-button" (click)="updateMatchResults()" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)">
-				<mat-icon class="icon">update</mat-icon>
+		@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)) {
+			<button class="form-button" (click)="navigateLobbyOverview()">
+				<mat-icon class="icon">list</mat-icon>
 
 				<div class="text">
-					update match results
+					lobby overview
 				</div>
 			</button>
-		</ng-container>
+		}
 
-		<ng-container *ngIf="selectedLobby && selectedLobby.isQualifierLobby != true">
-			<button class="form-button" (click)="sendMatchSummary()" [disabled]="selectedLobby.sendWebhooks != true" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)">
+		@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined) && selectedLobby.tournament.addrefUsernames?.length > 0) {
+			<button class="form-button" (click)="sendAddRefCommand()">
 				<mat-icon class="icon">send</mat-icon>
 
 				<div class="text">
-					match summary
+					!mp addref
 				</div>
 			</button>
+		}
 
-			<button class="form-button" (click)="sendMatchResult()" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)">
-				<mat-icon class="icon">send</mat-icon>
+		@if (selectedLobby && selectedLobby.isQualifierLobby == true) {
+			@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)) {
+				<button class="form-button big-button" (click)="updateMatchResults()">
+					<mat-icon class="icon">update</mat-icon>
 
-				<div class="text">
-					send result to irc
-				</div>
-			</button>
+					<div class="text">
+						update match results
+					</div>
+				</button>
+			}
+		}
 
-			<button class="form-button big-button primary" (click)="updateMatchResults()" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)">
-				<mat-icon class="icon">update</mat-icon>
+		@if (selectedLobby && selectedLobby.isQualifierLobby != true) {
+			@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)) {
+				<button class="form-button" (click)="sendMatchSummary()" [disabled]="selectedLobby.sendWebhooks != true">
+					<mat-icon class="icon">send</mat-icon>
 
-				<div class="text">
-					update match results
-				</div>
-			</button>
-		</ng-container>
+					<div class="text">
+						match summary
+					</div>
+				</button>
+			}
+
+			@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)) {
+				<button class="form-button" (click)="sendMatchResult()">
+					<mat-icon class="icon">send</mat-icon>
+
+					<div class="text">
+						send result to irc
+					</div>
+				</button>
+			}
+
+			@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)) {
+				<button class="form-button big-button primary" (click)="updateMatchResults()">
+					<mat-icon class="icon">update</mat-icon>
+
+					<div class="text">
+						update match results
+					</div>
+				</button>
+			}
+		}
 	</div>
 </div>

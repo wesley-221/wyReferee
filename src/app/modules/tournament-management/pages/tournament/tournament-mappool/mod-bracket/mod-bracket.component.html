@@ -21,9 +21,11 @@
 						<mat-label>Mod bracket name</mat-label>
 						<input matInput formControlName="name" />
 
-						<mat-error *ngIf="form.get('name').errors && (form.get('name').touched || form.get('name').dirty)">
-							This field is required
-						</mat-error>
+						@if (form.get('name').errors && (form.get('name').touched || form.get('name').dirty)) {
+							<mat-error>
+								This field is required
+							</mat-error>
+						}
 					</mat-form-field>
 
 					<p>Enter the name of the mod bracket.</p>
@@ -34,9 +36,11 @@
 						<mat-label>Mod bracket acronym</mat-label>
 						<input matInput formControlName="acronym" />
 
-						<mat-error *ngIf="form.get('acronym').errors && (form.get('acronym').touched || form.get('acronym').dirty)">
-							This field is required
-						</mat-error>
+						@if (form.get('acronym').errors && (form.get('acronym').touched || form.get('acronym').dirty)) {
+							<mat-error>
+								This field is required
+							</mat-error>
+						}
 					</mat-form-field>
 
 					<p>Enter the acronym of the mod bracket, used to identify chat commands such as "NM1", "HD3", "FM4", etc.</p>
@@ -51,24 +55,30 @@
 			</p>
 
 			<div class="all-mods" formArrayName="mods">
-				<div class="selected-mod" *ngFor="let mod of mods.controls; let i = index" [formGroupName]="i">
-					<span>{{ getModName(mod.get('value').value) }}</span>
+				@for (mod of mods.controls; track mod; let i = $index) {
+					<div class="selected-mod" [formGroupName]="i">
+						<span>{{ getModName(mod.get('value').value) }}</span>
 
-					<button type="button" class="remove-mod" (click)="deleteMod(i)">
-						<mat-icon>close</mat-icon>
-					</button>
-				</div>
+						<button type="button" class="remove-mod" (click)="deleteMod(i)">
+							<mat-icon>close</mat-icon>
+						</button>
+					</div>
+				}
 
 				<mat-form-field class="add-mod-select">
 					<mat-label>Add mod</mat-label>
 
 					<mat-select [formControl]="newModControl" (selectionChange)="addMod($event.value)">
-						<mat-option *ngFor="let mod of availableModsToAdd" [value]="mod.value">{{ mod.name }}</mat-option>
+						@for (mod of availableModsToAdd; track mod) {
+							<mat-option [value]="mod.value">{{ mod.name }}</mat-option>
+						}
 					</mat-select>
 				</mat-form-field>
 			</div>
 
-			<p class="mod-limit" *ngIf="mods.length >= MAX_BRACKETS">Maximum amount of mods reached.</p>
+			@if (mods.length >= MAX_BRACKETS) {
+				<p class="mod-limit">Maximum amount of mods reached.</p>
+			}
 
 			<hr />
 
@@ -90,170 +100,201 @@
 					</button>
 				</div>
 
-				<div class="bulk-beatmaps" *ngIf="showBulkBeatmaps">
-					<mat-form-field class="full-width">
-						<mat-label>List with beatmaps ids. 1 beatmap per line</mat-label>
+				@if (showBulkBeatmaps) {
+					<div class="bulk-beatmaps">
+						<mat-form-field class="full-width">
+							<mat-label>List with beatmaps ids. 1 beatmap per line</mat-label>
 
-						<textarea matInput rows="5" [(ngModel)]="bulkBeatmaps" [ngModelOptions]="{ standalone: true }"></textarea>
-					</mat-form-field>
+							<textarea matInput rows="5" [(ngModel)]="bulkBeatmaps" [ngModelOptions]="{ standalone: true }"></textarea>
+						</mat-form-field>
 
-					<div class="bulk-actions">
-						<button type="button" class="form-button" (click)="addBulkBeatmaps()" [disabled]="bulkBeatmapIds.length == 0">
-							<mat-icon>add</mat-icon> add {{ bulkBeatmapIds.length }} {{ bulkBeatmapIds.length == 1 ? 'beatmap' : 'beatmaps' }}
-						</button>
+						<div class="bulk-actions">
+							<button type="button" class="form-button" (click)="addBulkBeatmaps()" [disabled]="bulkBeatmapIds.length == 0">
+								<mat-icon>add</mat-icon> add {{ bulkBeatmapIds.length }} {{ bulkBeatmapIds.length == 1 ? 'beatmap' : 'beatmaps' }}
+							</button>
 
-						<button type="button" class="form-button" (click)="closeBulkBeatmaps()">cancel</button>
+							<button type="button" class="form-button" (click)="closeBulkBeatmaps()">cancel</button>
+						</div>
 					</div>
-				</div>
+				}
 
 				<div class="all-beatmaps" formArrayName="beatmaps">
-					<div class="beatmap" *ngFor="let beatmapGroup of beatmaps.controls; let i = index" [formGroupName]="i">
-						<div class="beatmap-row">
-							<div class="data">
-								<div class="column mod-acronym">
-									{{ form.get('acronym').value | uppercase }}{{ i + 1 }}
+					@for (beatmapGroup of beatmaps.controls; track beatmapGroup; let i = $index) {
+						<div class="beatmap" [formGroupName]="i">
+							<div class="beatmap-row">
+								<div class="data">
+									<div class="column mod-acronym">
+										{{ form.get('acronym').value | uppercase }}{{ i + 1 }}
+									</div>
+
+									<div class="column">
+										<mat-form-field class="full-width">
+											<mat-label>Beatmap id</mat-label>
+
+											<input matInput formControlName="beatmapId" />
+										</mat-form-field>
+									</div>
+
+									@if (mappoolType == 1) {
+										<div class="column">
+											<mat-form-field class="full-width">
+												<mat-label>Modifier</mat-label>
+												<input matInput formControlName="modifier" />
+
+												@if (beatmapGroup.get('modifier').errors && (beatmapGroup.get('modifier').touched || beatmapGroup.get('modifier').dirty)) {
+													<mat-error>
+														This field is required
+													</mat-error>
+												}
+											</mat-form-field>
+										</div>
+									}
+
+									@if (mappoolType == 4) {
+										<div class="column">
+											<mat-form-field class="full-width">
+												<mat-label>Damage amount</mat-label>
+												<input matInput formControlName="damageAmount" />
+
+												@if (beatmapGroup.get('damageAmount').errors && (beatmapGroup.get('damageAmount').touched || beatmapGroup.get('damageAmount').dirty)) {
+													<mat-error>
+														This field is required
+													</mat-error>
+												}
+											</mat-form-field>
+										</div>
+									}
+
+									@if (mappoolType == 2 && tournament.publishId != null) {
+										<div class="column category">
+											<mat-form-field>
+												<mat-label>Mod category</mat-label>
+												<mat-select formControlName="modCategory">
+													@for (modCategory of modCategories.controls; track modCategory) {
+														<mat-option [value]="modCategory.get('name').value">
+															{{ modCategory.get('name').value }}
+														</mat-option>
+													}
+												</mat-select>
+											</mat-form-field>
+
+											<mat-slide-toggle formControlName="picked">
+												@if (beatmapGroup.get('picked').value == true) {
+													<span>Picked</span>
+												}
+
+												@if (beatmapGroup.get('picked').value == false || beatmapGroup.get('picked').value == null) {
+													<span>Not picked</span>
+												}
+											</mat-slide-toggle>
+										</div>
+									}
+
+									@if (tournament.gamemodeId == 4) {
+										<div class="column">
+											<mat-form-field>
+												<mat-label>Gamemode</mat-label>
+												<mat-select formControlName="gamemodeId">
+													<mat-option [value]="0">osu!</mat-option>
+													<mat-option [value]="1">osu!taiko</mat-option>
+													<mat-option [value]="2">osu!catch</mat-option>
+													<mat-option [value]="3">osu!mania</mat-option>
+												</mat-select>
+											</mat-form-field>
+										</div>
+									}
 								</div>
 
-								<div class="column">
-									<mat-form-field class="full-width">
-										<mat-label>Beatmap id</mat-label>
+								<div class="information">
+									@if (beatmapGroup.get('beatmapName').value == null && beatmapGroup.get('invalid').value == false) {
+										<span class="has-error">
+											No beatmap found, have you tried synchronizing?
+										</span>
+									}
 
-										<input matInput formControlName="beatmapId" />
-									</mat-form-field>
+									@if (beatmapGroup.get('beatmapName').value && !beatmapGroup.get('invalid').value) {
+										<a [routerLink]="[]" (click)="electronService.openLink(beatmapGroup.get('beatmapUrl').value)">
+											{{ beatmapGroup.get('beatmapName').value }}
+										</a>
+									}
+
+									@if (beatmapGroup.get('invalid').value) {
+										<span class="has-error">
+											There was no beatmap found with the beatmap id "{{ beatmapGroup.get('beatmapId').value }}".
+										</span>
+									}
 								</div>
 
-								<div class="column" *ngIf="mappoolType == 1">
-									<mat-form-field class="full-width">
-										<mat-label>Modifier</mat-label>
-										<input matInput formControlName="modifier" />
+								<div class="buttons">
+									<button class="pill-button" [class.highlighted]="!isDefaultWinningCondition(beatmapGroup)" [class.active]="openWinningConditionIndex === i" (click)="toggleWinningCondition(i)">
+										<span>{{ getWinningConditionLabel(beatmapGroup) }}</span>
 
-										<mat-error *ngIf="beatmapGroup.get('modifier').errors && (beatmapGroup.get('modifier').touched || beatmapGroup.get('modifier').dirty)">
-											This field is required
-										</mat-error>
-									</mat-form-field>
-								</div>
+										<mat-icon class="caret">arrow_drop_down</mat-icon>
+									</button>
 
-								<div class="column" *ngIf="mappoolType == 4">
-									<mat-form-field class="full-width">
-										<mat-label>Damage amount</mat-label>
-										<input matInput formControlName="damageAmount" />
+									<button class="form-button small-button" matTooltip="Move up" [disabled]="i === 0" (click)="moveBeatmap(i, i - 1)">
+										<mat-icon class="icon">arrow_upward</mat-icon>
+									</button>
 
-										<mat-error *ngIf="beatmapGroup.get('damageAmount').errors && (beatmapGroup.get('damageAmount').touched || beatmapGroup.get('damageAmount').dirty)">
-											This field is required
-										</mat-error>
-									</mat-form-field>
-								</div>
+									<button class="form-button small-button" matTooltip="Move down" [disabled]="i === beatmaps.length - 1" (click)="moveBeatmap(i, i + 1)">
+										<mat-icon class="icon">arrow_downward</mat-icon>
+									</button>
 
-								<div class="column category" *ngIf="mappoolType == 2 && tournament.publishId != null">
-									<mat-form-field>
-										<mat-label>Mod category</mat-label>
-										<mat-select formControlName="modCategory">
-											<mat-option [value]="modCategory.get('name').value" *ngFor="let modCategory of modCategories.controls">
-												{{ modCategory.get('name').value }}
-											</mat-option>
-										</mat-select>
-									</mat-form-field>
+									<button class="form-button small-button" (click)="synchronizeBeatmap(beatmapGroup)">
+										<mat-icon class="icon" [ngClass]="{ 'rotate': beatmapGroup.get('isSynchronizing').value }">sync</mat-icon>
+									</button>
 
-									<mat-slide-toggle formControlName="picked">
-										<span *ngIf="beatmapGroup.get('picked').value == true">Picked</span>
-										<span *ngIf="beatmapGroup.get('picked').value == false || beatmapGroup.get('picked').value == null">Not picked</span>
-									</mat-slide-toggle>
-								</div>
-
-								<div class="column" *ngIf="tournament.gamemodeId == 4">
-									<mat-form-field>
-										<mat-label>Gamemode</mat-label>
-										<mat-select formControlName="gamemodeId">
-											<mat-option [value]="0">osu!</mat-option>
-											<mat-option [value]="1">osu!taiko</mat-option>
-											<mat-option [value]="2">osu!catch</mat-option>
-											<mat-option [value]="3">osu!mania</mat-option>
-										</mat-select>
-									</mat-form-field>
+									<button class="form-button small-button danger" (click)="removeBeatmap(i)">
+										<mat-icon class="icon">delete</mat-icon>
+									</button>
 								</div>
 							</div>
 
-							<div class="information">
-								<span *ngIf="beatmapGroup.get('beatmapName').value == null && beatmapGroup.get('invalid').value == false" class="has-error">
-									No beatmap found, have you tried synchronizing?
-								</span>
+							@if (openWinningConditionIndex === i) {
+								<div class="winning-condition-panel">
+									<div class="panel-section">
+										<div class="panel-title">Compare by</div>
 
-								<a [routerLink]="[]" *ngIf="beatmapGroup.get('beatmapName').value && !beatmapGroup.get('invalid').value" (click)="electronService.openLink(beatmapGroup.get('beatmapUrl').value)">
-									{{ beatmapGroup.get('beatmapName').value }}
-								</a>
+										<div class="pill-group">
+											<button class="pill-button" [class.active]="getWinningConditionCompare(beatmapGroup) === 'score'" (click)="setWinningConditionCompare(beatmapGroup, 'score')">
+												Score
+											</button>
 
-								<span *ngIf="beatmapGroup.get('invalid').value" class="has-error">
-									There was no beatmap found with the beatmap id "{{ beatmapGroup.get('beatmapId').value }}".
-								</span>
-							</div>
+											<button class="pill-button" [class.active]="getWinningConditionCompare(beatmapGroup) === 'accuracy'" (click)="setWinningConditionCompare(beatmapGroup, 'accuracy')">
+												Accuracy
+											</button>
 
-							<div class="buttons">
-								<button class="pill-button" [class.highlighted]="!isDefaultWinningCondition(beatmapGroup)" [class.active]="openWinningConditionIndex === i" (click)="toggleWinningCondition(i)">
-									<span>{{ getWinningConditionLabel(beatmapGroup) }}</span>
+											<button class="pill-button" [class.active]="getWinningConditionCompare(beatmapGroup) === 'misses'" (click)="setWinningConditionCompare(beatmapGroup, 'misses')">
+												Misses
+											</button>
+										</div>
+									</div>
 
-									<mat-icon class="caret">arrow_drop_down</mat-icon>
-								</button>
+									<div class="panel-section">
+										<div class="panel-title">Winner is the</div>
 
-								<button class="form-button small-button" matTooltip="Move up" [disabled]="i === 0" (click)="moveBeatmap(i, i - 1)">
-									<mat-icon class="icon">arrow_upward</mat-icon>
-								</button>
+										<div class="pill-group">
+											<button class="pill-button" [class.active]="getWinningConditionWinner(beatmapGroup) === 'highest'" (click)="setWinningConditionWinner(beatmapGroup, 'highest')">
+												Highest
+											</button>
 
-								<button class="form-button small-button" matTooltip="Move down" [disabled]="i === beatmaps.length - 1" (click)="moveBeatmap(i, i + 1)">
-									<mat-icon class="icon">arrow_downward</mat-icon>
-								</button>
+											<button class="pill-button" [class.active]="getWinningConditionWinner(beatmapGroup) === 'lowest'" (click)="setWinningConditionWinner(beatmapGroup, 'lowest')">
+												Lowest
+											</button>
+										</div>
+									</div>
 
-								<button class="form-button small-button" (click)="synchronizeBeatmap(beatmapGroup)">
-									<mat-icon class="icon" [ngClass]="{ 'rotate': beatmapGroup.get('isSynchronizing').value }">sync</mat-icon>
-								</button>
+									<div class="panel-footer">
+										<span class="summary-text">{{ getWinningConditionSummary(beatmapGroup) }}</span>
 
-								<button class="form-button small-button danger" (click)="removeBeatmap(i)">
-									<mat-icon class="icon">delete</mat-icon>
-								</button>
-							</div>
+										<button class="form-button danger" (click)="resetWinningCondition(beatmapGroup)">
+											Reset to highest score
+										</button>
+									</div>
+								</div>
+							}
 						</div>
-
-						<div class="winning-condition-panel" *ngIf="openWinningConditionIndex === i">
-							<div class="panel-section">
-								<div class="panel-title">Compare by</div>
-
-								<div class="pill-group">
-									<button class="pill-button" [class.active]="getWinningConditionCompare(beatmapGroup) === 'score'" (click)="setWinningConditionCompare(beatmapGroup, 'score')">
-										Score
-									</button>
-
-									<button class="pill-button" [class.active]="getWinningConditionCompare(beatmapGroup) === 'accuracy'" (click)="setWinningConditionCompare(beatmapGroup, 'accuracy')">
-										Accuracy
-									</button>
-
-									<button class="pill-button" [class.active]="getWinningConditionCompare(beatmapGroup) === 'misses'" (click)="setWinningConditionCompare(beatmapGroup, 'misses')">
-										Misses
-									</button>
-								</div>
-							</div>
-
-							<div class="panel-section">
-								<div class="panel-title">Winner is the</div>
-
-								<div class="pill-group">
-									<button class="pill-button" [class.active]="getWinningConditionWinner(beatmapGroup) === 'highest'" (click)="setWinningConditionWinner(beatmapGroup, 'highest')">
-										Highest
-									</button>
-
-									<button class="pill-button" [class.active]="getWinningConditionWinner(beatmapGroup) === 'lowest'" (click)="setWinningConditionWinner(beatmapGroup, 'lowest')">
-										Lowest
-									</button>
-								</div>
-							</div>
-
-							<div class="panel-footer">
-								<span class="summary-text">{{ getWinningConditionSummary(beatmapGroup) }}</span>
-
-								<button class="form-button danger" (click)="resetWinningCondition(beatmapGroup)">
-									Reset to highest score
-								</button>
-							</div>
-						</div>
-					</div>
+					}
 				</div>
 			</div>
 		</div>

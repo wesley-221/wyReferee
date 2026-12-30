@@ -19,9 +19,11 @@
 			<mat-label>Channel name</mat-label>
 			<input matInput (keyup.enter)="onEnter()" formControlName="channel-name" />
 
-			<mat-error *ngIf="validationForm.get('channel-name').errors && (validationForm.get('channel-name').dirty || validationForm.get('channel-name').touched)">
-				This field is required.
-			</mat-error>
+			@if (validationForm.get('channel-name').errors && (validationForm.get('channel-name').dirty || validationForm.get('channel-name').touched)) {
+				<mat-error>
+					This field is required.
+				</mat-error>
+			}
 		</mat-form-field>
 	</form>
 </mat-dialog-content>

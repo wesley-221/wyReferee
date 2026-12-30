@@ -1,12 +1,19 @@
 <div class="webhook-message">
 	<div class="avatar">
-		<img [src]="webhookAuthorImage" *ngIf="webhookAuthorImage" />
+		@if (webhookAuthorImage) {
+			<img [src]="webhookAuthorImage" />
+		}
 	</div>
 
 	<div class="webhook-content">
 		<div class="author">
-			<span *ngIf="webhookAuthorName">{{ webhookAuthorName }}&nbsp;</span>
-			<span *ngIf="!webhookAuthorName">(will use default username)&nbsp;</span>
+			@if (webhookAuthorName) {
+				<span>{{ webhookAuthorName }}&nbsp;</span>
+			}
+
+			@if (!webhookAuthorName) {
+				<span>(will use default username)&nbsp;</span>
+			}
 
 			<span class="icon">Bot</span> <span class="timestamp">Today at 01:53 AM</span>
 		</div>
@@ -45,9 +52,17 @@
 			<img class="image" [src]="webhookBottomImage" />
 
 			<div class="footer">
-				<img class="footer-image" [src]="webhookFooterIconUrl" *ngIf="webhookFooterIconUrl" />
-				<span class="footer-content" *ngIf="webhookFooterText">{{ webhookFooterText }}</span>
-				<div class="footer-content" *ngIf="!webhookFooterText">Match referee was {{ ircService.authenticatedUser }}</div>
+				@if (webhookFooterIconUrl) {
+					<img class="footer-image" [src]="webhookFooterIconUrl" />
+				}
+
+				@if (webhookFooterText) {
+					<span class="footer-content">{{ webhookFooterText }}</span>
+				}
+
+				@if (!webhookFooterText) {
+					<div class="footer-content">Match referee was {{ ircService.authenticatedUser }}</div>
+				}
 			</div>
 		</div>
 	</div>

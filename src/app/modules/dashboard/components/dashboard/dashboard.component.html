@@ -7,23 +7,25 @@
 	<hr />
 
 	<div class="notifications">
-		<app-alert [alertType]="notification.type" *ngFor="let notification of notifications">
-			<div class="notification">
-				<div class="header">
-					{{ notification.title }}
+		@for (notification of notifications; track notification) {
+			<app-alert [alertType]="notification.type">
+				<div class="notification">
+					<div class="header">
+						{{ notification.title }}
 
-					<button class="form-button danger" (click)="dismissNotification(notification)">
-						<mat-icon class="icon">close</mat-icon>
+						<button class="form-button danger" (click)="dismissNotification(notification)">
+							<mat-icon class="icon">close</mat-icon>
 
-						dismiss
-					</button>
+							dismiss
+						</button>
+					</div>
+
+					<div class="body">
+						{{ notification.message }}
+					</div>
 				</div>
-
-				<div class="body">
-					{{ notification.message }}
-				</div>
-			</div>
-		</app-alert>
+			</app-alert>
+		}
 	</div>
 
 	<div class="information-columns">
@@ -38,21 +40,27 @@
 				</div>
 
 				<div class="tournaments">
-					<div class="tournament" *ngIf="loading == true">
-						<div class="header">
-							<div class="loading">
-								<mat-spinner class="spinner" [diameter]="32"></mat-spinner>&nbsp;Loading wyBin schedule...
+					@if (loading == true) {
+						<div class="tournament">
+							<div class="header">
+								<div class="loading">
+									<mat-spinner class="spinner" [diameter]="32"></mat-spinner>&nbsp;Loading wyBin schedule...
+								</div>
 							</div>
 						</div>
-					</div>
+					}
 
-					<div class="tournament" *ngIf="loading == false && (!personalScheduleData || personalScheduleData.length == 0)">
-						<div class="header">
-							No matches found
+					@if (loading == false && (!personalScheduleData || personalScheduleData.length == 0)) {
+						<div class="tournament">
+							<div class="header">
+								No matches found
+							</div>
 						</div>
-					</div>
+					}
 
-					<app-wybin-schedule-tournament [personalSchedule]="personalSchedule" *ngFor="let personalSchedule of personalScheduleData"></app-wybin-schedule-tournament>
+					@for (personalSchedule of personalScheduleData; track personalSchedule) {
+						<app-wybin-schedule-tournament [personalSchedule]="personalSchedule"></app-wybin-schedule-tournament>
+					}
 				</div>
 			</div>
 
@@ -62,19 +70,21 @@
 				</div>
 
 				<div class="getting-started-items">
-					<div *ngFor="let item of gettingStartedItems" class="getting-started-item">
-						<div class="header">
-							{{ item.title }}
-						</div>
+					@for (item of gettingStartedItems; track item) {
+						<div class="getting-started-item">
+							<div class="header">
+								{{ item.title }}
+							</div>
 
-						<div class="body">
-							{{ item.description }}
-						</div>
+							<div class="body">
+								{{ item.description }}
+							</div>
 
-						<a [routerLink]="item.link" class="link">
-							{{ item['link-label'] }} <mat-icon>arrow_right</mat-icon>
-						</a>
-					</div>
+							<a [routerLink]="item.link" class="link">
+								{{ item['link-label'] }} <mat-icon>arrow_right</mat-icon>
+							</a>
+						</div>
+					}
 				</div>
 			</div>
 		</div>
@@ -90,20 +100,22 @@
 				</div>
 
 				<div class="resources">
-					<div class="resource" *ngFor="let resource of resources"
-						(click)="electronService.openLink(resource.link)">
-						<div class="resource-dot"></div>
+					@for (resource of resources; track resource) {
+						<div class="resource"
+							(click)="electronService.openLink(resource.link)">
+							<div class="resource-dot"></div>
 
-						<div>
-							<div class="header">
-								{{ resource.title }}
-							</div>
+							<div>
+								<div class="header">
+									{{ resource.title }}
+								</div>
 
-							<div class="body">
-								{{ resource.description }}
+								<div class="body">
+									{{ resource.description }}
+								</div>
 							</div>
 						</div>
-					</div>
+					}
 				</div>
 			</div>
 		</div>

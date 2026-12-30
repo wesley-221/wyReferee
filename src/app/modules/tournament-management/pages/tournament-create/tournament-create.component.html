@@ -3,9 +3,11 @@
 		<div class="dot published"></div> Create a tournament
 	</div>
 
-	<div class="tournament-body" *ngIf="tournament">
-		<router-outlet></router-outlet>
-	</div>
+	@if (tournament) {
+		<div class="tournament-body">
+			<router-outlet></router-outlet>
+		</div>
+	}
 
 	<app-tournament-error-footer></app-tournament-error-footer>
 

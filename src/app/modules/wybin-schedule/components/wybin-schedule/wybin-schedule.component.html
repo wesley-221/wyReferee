@@ -3,20 +3,26 @@
 	<p>Your matches as a referee - next 7 days</p>
 
 	<div class="tournaments">
-		<div class="tournament" *ngIf="loading == true">
-			<div class="header">
-				<div class="loading">
-					<mat-spinner class="spinner" [diameter]="32"></mat-spinner>&nbsp;Loading wyBin schedule...
+		@if (loading == true) {
+			<div class="tournament">
+				<div class="header">
+					<div class="loading">
+						<mat-spinner class="spinner" [diameter]="32"></mat-spinner>&nbsp;Loading wyBin schedule...
+					</div>
 				</div>
 			</div>
-		</div>
+		}
 
-		<div class="tournament" *ngIf="loading == false && (!personalScheduleData || personalScheduleData.length == 0)">
-			<div class="header">
-				No matches found
+		@if (loading == false && (!personalScheduleData || personalScheduleData.length == 0)) {
+			<div class="tournament">
+				<div class="header">
+					No matches found
+				</div>
 			</div>
-		</div>
+		}
 
-		<app-wybin-schedule-tournament [personalSchedule]="personalSchedule" *ngFor="let personalSchedule of personalScheduleData"></app-wybin-schedule-tournament>
+		@for (personalSchedule of personalScheduleData; track personalSchedule) {
+			<app-wybin-schedule-tournament [personalSchedule]="personalSchedule"></app-wybin-schedule-tournament>
+		}
 	</div>
 </div>

@@ -8,9 +8,11 @@
 			<mat-icon>settings</mat-icon> settings
 		</div>
 
-		<div title="Invite participants" class="header-button" *ngIf="selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)" [ngClass]="{'active': sidebarHeaderButtonActive == 3}" (click)="selectSidebarHeaderButton(3)">
-			<mat-icon>person_add</mat-icon> players
-		</div>
+		@if (selectedLobby && (selectedLobby.tournament != null || selectedLobby.tournament != undefined)) {
+			<div title="Invite participants" class="header-button" [ngClass]="{'active': sidebarHeaderButtonActive == 3}" (click)="selectSidebarHeaderButton(3)">
+				<mat-icon>person_add</mat-icon> players
+			</div>
+		}
 	</div>
 
 	<div class="content-container">

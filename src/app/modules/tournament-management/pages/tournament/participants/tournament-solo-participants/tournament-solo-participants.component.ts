@@ -50,10 +50,6 @@ export class TournamentSoloParticipantsComponent {
 		return this.teamsToAdd?.trim().split('\n').length || 0;
 	}
 
-	trackByControl(_index: number, player: AbstractControl): AbstractControl {
-		return player;
-	}
-
 	onPlayerFilterInput(event: Event): void {
 		this.playerFilter = (event.target as HTMLInputElement).value;
 	}

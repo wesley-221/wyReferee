@@ -34,30 +34,32 @@
 	</div>
 
 	<div class="shortcut-commands" cdkDropList (cdkDropListDropped)="dropChannel($event)">
-		<div class="command" *ngFor="let ircShortcutCommand of ircShortCutCommandsService.ircShortcutCommands" cdkDrag cdkDragLockAxis="y" cdkDragBoundary="shortcut-commands">
-			<div class="actions">
-				<button mat-mini-fab color="warn" (click)="deleteIrcShortcutCommand(ircShortcutCommand)"><mat-icon>delete</mat-icon></button>
-				<button mat-mini-fab color="primary" cdkDragHandle><mat-icon>open_with</mat-icon></button>
-			</div>
+		@for (ircShortcutCommand of ircShortCutCommandsService.ircShortcutCommands; track ircShortcutCommand) {
+			<div class="command" cdkDrag cdkDragLockAxis="y" cdkDragBoundary="shortcut-commands">
+				<div class="actions">
+					<button mat-mini-fab color="warn" (click)="deleteIrcShortcutCommand(ircShortcutCommand)"><mat-icon>delete</mat-icon></button>
+					<button mat-mini-fab color="primary" cdkDragHandle><mat-icon>open_with</mat-icon></button>
+				</div>
 
-			<div class="label">
-				<mat-form-field class="full-width">
-					<mat-label>Label</mat-label>
-					<input matInput [(ngModel)]="ircShortcutCommand.label" />
-				</mat-form-field>
-			</div>
+				<div class="label">
+					<mat-form-field class="full-width">
+						<mat-label>Label</mat-label>
+						<input matInput [(ngModel)]="ircShortcutCommand.label" />
+					</mat-form-field>
+				</div>
 
-			<div class="irc-command">
-				<mat-form-field class="full-width">
-					<mat-label>Command</mat-label>
-					<input matInput [(ngModel)]="ircShortcutCommand.command" />
-				</mat-form-field>
-			</div>
+				<div class="irc-command">
+					<mat-form-field class="full-width">
+						<mat-label>Command</mat-label>
+						<input matInput [(ngModel)]="ircShortcutCommand.command" />
+					</mat-form-field>
+				</div>
 
-			<div class="warning" matTooltip="A pop-up will show up before activating">
-				<mat-slide-toggle [(ngModel)]="ircShortcutCommand.warning">Warning</mat-slide-toggle>
+				<div class="warning" matTooltip="A pop-up will show up before activating">
+					<mat-slide-toggle [(ngModel)]="ircShortcutCommand.warning">Warning</mat-slide-toggle>
+				</div>
 			</div>
-		</div>
+		}
 	</div>
 </mat-dialog-content>
 
@@ -65,4 +67,3 @@
 	<button mat-button [mat-dialog-close]="false" color="warn">Cancel</button>
 	<button mat-button [mat-dialog-close]="true" color="primary">Save</button>
 </mat-dialog-actions>
-
