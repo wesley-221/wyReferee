@@ -64,6 +64,7 @@
 		"@angular/router": "22.3.4",
 		"@playwright/test": "^1.20.2",
 		"@types/archiver": "^7.0.0",
+		"@types/express": "^4.17.25",
 		"@types/howler": "^2.1.2",
 		"@types/jasmine": "^6.0.0",
 		"@types/jasminewd2": "^2.0.10",
