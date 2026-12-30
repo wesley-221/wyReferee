@@ -1,3 +1,5 @@
+@use "sass:color";
+
 .red-text {
 	color: #e94f64;
 }
@@ -42,7 +44,7 @@
 .loading {
 	display: flex;
 
-	border: 1px solid darken(#3c4452, 15%);
+	border: 1px solid color.adjust(#3c4452, $lightness: -15%, $space: hsl);
 	color: white;
 
 	margin-top: 8px;

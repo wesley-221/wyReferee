@@ -1,4 +1,5 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 
 :host {
 	display: flex;
@@ -82,7 +83,7 @@
 
 			border: solid 1px $card-border-color;
 
-			background: lighten($card-background-color, 8%);
+			background: color.adjust($card-background-color, $lightness: 8%, $space: hsl);
 			color: inherit;
 
 			font: inherit;

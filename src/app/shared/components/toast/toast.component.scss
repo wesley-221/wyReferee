@@ -1,4 +1,5 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 
 $toast-background-color: #000000da;
 $toast-border-height: 4px;
@@ -33,7 +34,7 @@ $toast-border-height: 4px;
 
 	.toast {
 		.border {
-			background-color: lighten($toast-background-color, 30%);
+			background-color: color.adjust($toast-background-color, $lightness: 30%, $space: hsl);
 			height: $toast-border-height;
 
 			.inner-border {

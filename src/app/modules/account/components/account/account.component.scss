@@ -1,5 +1,6 @@
+@use "sass:color";
 @use "sass:math";
-@import "variables";
+@use "variables" as *;
 
 $container-height: 400px;
 
@@ -59,7 +60,7 @@ $container-height: 400px;
 			margin: 38px;
 
 			.login-form {
-				background-color: darken($tile-background-color, 5%);
+				background-color: color.adjust($tile-background-color, $lightness: -5%, $space: hsl);
 
 				padding: 8px;
 
