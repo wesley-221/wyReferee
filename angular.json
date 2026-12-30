@@ -15,13 +15,18 @@
 			"projectType": "application",
 			"architect": {
 				"build": {
-					"builder": "@angular-builders/custom-webpack:browser",
+					"builder": "@angular/build:application",
 					"options": {
-						"outputPath": "dist/angular",
+						"outputPath": {
+							"base": "dist/angular",
+							"browser": ""
+						},
 						"index": "src/index.html",
-						"main": "src/main.ts",
+						"browser": "src/main.ts",
 						"tsConfig": "src/tsconfig.app.json",
-						"polyfills": "src/polyfills.ts",
+						"polyfills": [
+							"zone.js"
+						],
 						"assets": [
 							"src/assets"
 						],
@@ -29,20 +34,29 @@
 							"src/styles.scss",
 							"src/bootstrap.scss"
 						],
-						"scripts": [
-							"node_modules/marked/marked.min.js"
-						],
+						"scripts": [],
 						"stylePreprocessorOptions": {
 							"includePaths": [
 								"src/styles"
 							]
 						},
-						"customWebpackConfig": {
-							"path": "./angular.webpack.js"
-						},
-						"vendorChunk": true,
+						"externalDependencies": [
+							"cluster",
+							"crypto",
+							"events",
+							"http",
+							"https",
+							"net",
+							"querystring",
+							"marked-katex-extension",
+							"weak-value-map"
+						],
+						"allowedCommonJsDependencies": [
+							"bancho.js",
+							"howler",
+							"semver"
+						],
 						"extractLicenses": false,
-						"buildOptimizer": false,
 						"sourceMap": true,
 						"optimization": false,
 						"namedChunks": true
@@ -54,8 +68,6 @@
 							"sourceMap": true,
 							"namedChunks": true,
 							"extractLicenses": true,
-							"vendorChunk": false,
-							"buildOptimizer": false,
 							"fileReplacements": [
 								{
 									"replace": "src/environments/environment.ts",
@@ -69,8 +81,6 @@
 							"sourceMap": false,
 							"namedChunks": false,
 							"extractLicenses": true,
-							"vendorChunk": false,
-							"buildOptimizer": true,
 							"fileReplacements": [
 								{
 									"replace": "src/environments/environment.ts",
@@ -81,9 +91,14 @@
 					}
 				},
 				"serve": {
-					"builder": "@angular-builders/custom-webpack:dev-server",
+					"builder": "@angular/build:dev-server",
 					"options": {
-						"buildTarget": "wy-referee:build"
+						"buildTarget": "wy-referee:build",
+						"prebundle": {
+							"exclude": [
+								"bancho.js"
+							]
+						}
 					},
 					"configurations": {
 						"dev": {
@@ -95,30 +110,37 @@
 					}
 				},
 				"test": {
-					"builder": "@angular-builders/custom-webpack:karma",
+					"builder": "@angular/build:karma",
 					"options": {
-						"main": "src/test.ts",
-						"polyfills": "src/polyfills-test.ts",
 						"tsConfig": "src/tsconfig.spec.json",
 						"karmaConfig": "src/karma.conf.js",
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
 						"assets": [
 							"src/assets"
 						],
 						"styles": [
 							"src/styles.scss"
 						],
-						"scripts": [
-							"node_modules/marked/marked.min.js"
-						],
+						"scripts": [],
 						"stylePreprocessorOptions": {
 							"includePaths": [
-								"src/styles",
-								"src/bootstrap.scss"
+								"src/styles"
 							]
 						},
-						"customWebpackConfig": {
-							"path": "./angular.webpack.js"
-						}
+						"externalDependencies": [
+							"cluster",
+							"crypto",
+							"events",
+							"http",
+							"https",
+							"net",
+							"querystring",
+							"marked-katex-extension",
+							"weak-value-map"
+						]
 					}
 				},
 				"lint": {
@@ -135,10 +157,30 @@
 	"schematics": {
 		"@schematics/angular:component": {
 			"prefix": "app",
-			"style": "scss"
+			"style": "scss",
+			"type": "component"
 		},
 		"@schematics/angular:directive": {
-			"prefix": "app"
+			"prefix": "app",
+			"type": "directive"
+		},
+		"@schematics/angular:service": {
+			"type": "service"
+		},
+		"@schematics/angular:guard": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:interceptor": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:module": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:pipe": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:resolver": {
+			"typeSeparator": "."
 		}
 	}
 }

@@ -3,7 +3,8 @@ import { Component, OnInit } from '@angular/core';
 @Component({
 	selector: 'app-add-bulk-teams-dialog',
 	templateUrl: './add-bulk-teams-dialog.component.html',
-	styleUrls: ['./add-bulk-teams-dialog.component.scss']
+	styleUrls: ['./add-bulk-teams-dialog.component.scss'],
+	standalone: false
 })
 export class AddBulkTeamsDialogComponent implements OnInit {
 	bulkTeams: string;

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { INavigationItem } from '../../../interfaces/i-navigation-item';
 import { AuthenticateService } from '../../../services/authenticate.service';
-import { BehaviorSubject, Observable, map, shareReplay } from 'rxjs';
+import { BehaviorSubject, Observable, Subscription, map, shareReplay } from 'rxjs';
 import { WyTournament } from '../../../models/wytournament/wy-tournament';
 import { PageState, TournamentEditStateService } from './tournament-edit-state.service';
 
@@ -40,6 +40,7 @@ export class ManagementSidebarService {
 
 	private sidebarMenu$: BehaviorSubject<INavigationItem[]>;
 	private tournament$: BehaviorSubject<WyTournament>;
+	private pageStateSubscription: Subscription;
 
 	constructor(
 		private authenticateService: AuthenticateService,
@@ -60,12 +61,16 @@ export class ManagementSidebarService {
 			return;
 		}
 
-		this.tournamentEditStateService.pageState$.subscribe(pageState => {
+		this.pageStateSubscription?.unsubscribe();
+		this.pageStateSubscription = this.tournamentEditStateService.pageState$.subscribe(pageState => {
 			this.sidebarMenu$.next(this.buildTournamentManagementItems(tournament.id, type, pageState));
 		});
 	}
 
 	setDefaultItems() {
+		this.pageStateSubscription?.unsubscribe();
+		this.pageStateSubscription = null;
+
 		this.sidebarMenu$.next(this.defaultRoutesItems);
 		this.baseLink = null;
 	}

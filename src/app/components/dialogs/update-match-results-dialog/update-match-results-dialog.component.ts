@@ -11,7 +11,8 @@ import { WybinService } from 'app/services/wybin.service';
 @Component({
 	selector: 'app-update-match-results-dialog',
 	templateUrl: './update-match-results-dialog.component.html',
-	styleUrl: './update-match-results-dialog.component.scss'
+	styleUrl: './update-match-results-dialog.component.scss',
+	standalone: false
 })
 export class UpdateMatchResultsDialogComponent {
 	validationForm: FormGroup;

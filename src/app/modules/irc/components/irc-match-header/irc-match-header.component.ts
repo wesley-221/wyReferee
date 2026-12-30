@@ -8,7 +8,8 @@ import { IMatchActionData } from '../../../../interfaces/i-match-action-data';
 @Component({
 	selector: 'app-irc-match-header',
 	templateUrl: './irc-match-header.component.html',
-	styleUrl: './irc-match-header.component.scss'
+	styleUrl: './irc-match-header.component.scss',
+	standalone: false
 })
 export class IrcMatchHeaderComponent {
 	@Input()

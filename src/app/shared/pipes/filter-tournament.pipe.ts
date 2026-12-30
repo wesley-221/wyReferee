@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
 
 @Pipe({
-	name: 'filterTournament'
+	name: 'filterTournament',
+	standalone: false
 })
 export class FilterTournamentPipe implements PipeTransform {
 	transform(tournaments: WyTournament[], searchValue: string, filterByUser: string) {

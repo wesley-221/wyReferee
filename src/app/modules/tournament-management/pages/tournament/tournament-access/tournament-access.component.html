@@ -1,78 +1,89 @@
-<div class="tournament-access" *ngIf="tournament">
-	<div class="access-header">
-		<div class="heading">
-			<h2>Access</h2>
-			<p>Choose who can use this tournament and who can change it.</p>
+@if (tournament) {
+	<div class="tournament-access">
+		<div class="access-header">
+			<div class="heading">
+				<h2>Access</h2>
+				<p>Choose who can use this tournament and who can change it.</p>
+			</div>
+
+			@if (tournament.hasWyBinConnected()) {
+				<button mat-raised-button color="primary" [disabled]="importingFromWyBin" (click)="importWyBinStaff()">
+					<mat-icon [class.rotate]="importingFromWyBin">sync</mat-icon> import staff from wyBin
+				</button>
+			}
 		</div>
 
-		<button mat-raised-button color="primary" *ngIf="tournament.hasWyBinConnected()" [disabled]="importingFromWyBin" (click)="importWyBinStaff()">
-			<mat-icon [class.rotate]="importingFromWyBin">sync</mat-icon> import staff from wyBin
-		</button>
-	</div>
+		<app-alert alertType="info">
+			Importing makes wyBin hosts <b>Admins</b> and gives referees <b>Access</b>. For final results to update wyBin, each referee needs access here and the Referee role on wyBin.
+		</app-alert>
 
-	<app-alert alertType="info">
-		Importing makes wyBin hosts <b>Admins</b> and gives referees <b>Access</b>. For final results to update wyBin, each referee needs access here and the Referee role on wyBin.
-	</app-alert>
+		<div class="roles">
+			<div class="role">
+				<b>Admin</b>
+				<p>Full permission. Changes update everyone who imported the tournament.</p>
+			</div>
 
-	<div class="roles">
-		<div class="role">
-			<b>Admin</b>
-			<p>Full permission. Changes update everyone who imported the tournament.</p>
+			<div class="role">
+				<b>Access</b>
+				<p>Has access to the tournament, allowing them to import the tournament.</p>
+			</div>
 		</div>
 
-		<div class="role">
-			<b>Access</b>
-			<p>Has access to the tournament, allowing them to import the tournament.</p>
-		</div>
-	</div>
-
-	<form class="add-person" (ngSubmit)="addPerson()">
-		<mat-form-field>
-			<input matInput name="osuUsername" placeholder="Add by osu! username" [(ngModel)]="osuUsername" />
-		</mat-form-field>
-
-		<button mat-flat-button color="primary" type="submit" [disabled]="addingPerson || !osuUsername.trim()">
-			<mat-icon>add</mat-icon> add
-		</button>
-	</form>
-
-	<div class="people">
-		<div class="people-toolbar">
-			<mat-form-field class="search-field">
-				<input matInput placeholder="Search by username" [(ngModel)]="searchFilter" />
+		<form class="add-person" (ngSubmit)="addPerson()">
+			<mat-form-field>
+				<input matInput name="osuUsername" placeholder="Add by osu! username" [(ngModel)]="osuUsername" />
 			</mat-form-field>
 
-			<mat-button-toggle-group class="role-filter" hideSingleSelectionIndicator [(value)]="roleFilter">
-				<mat-button-toggle value="all">
-					All &bull; {{ members.length }}
-				</mat-button-toggle>
-
-				<mat-button-toggle value="admin">
-					Admins &bull; {{ adminCount }}
-				</mat-button-toggle>
-
-				<mat-button-toggle value="access">
-					Access only &bull; {{ members.length - adminCount }}
-				</mat-button-toggle>
-			</mat-button-toggle-group>
-		</div>
-
-		<div class="person" *ngFor="let member of filteredMembers; trackBy: trackByUserId">
-			<a class="username" (click)="electronService.openLink(member.user.getOsuProfileUrl())">
-				{{ member.user.username }}
-			</a>
-
-			<mat-button-toggle-group class="role-toggle" [class.admin]="member.role === 'admin'" hideSingleSelectionIndicator [value]="member.role" (change)="changeRole(member.user, $event.value)">
-				<mat-button-toggle value="admin">Admin</mat-button-toggle>
-				<mat-button-toggle value="access">Access</mat-button-toggle>
-			</mat-button-toggle-group>
-
-			<button mat-button color="warn" (click)="removePerson(member.user)">
-				<mat-icon>delete</mat-icon>
+			<button mat-flat-button color="primary" type="submit" [disabled]="addingPerson || !osuUsername.trim()">
+				<mat-icon>add</mat-icon> add
 			</button>
-		</div>
+		</form>
 
-		<p class="empty-list" *ngIf="!members.length">Nobody has access yet. Add a person to get started.</p>
-		<p class="empty-list" *ngIf="members.length && !filteredMembers.length">No people match this filter.</p>
+		<div class="people">
+			<div class="people-toolbar">
+				<mat-form-field class="search-field">
+					<input matInput placeholder="Search by username" [(ngModel)]="searchFilter" />
+				</mat-form-field>
+
+				<mat-button-toggle-group class="role-filter" hideSingleSelectionIndicator [(value)]="roleFilter">
+					<mat-button-toggle value="all">
+						All &bull; {{ members.length }}
+					</mat-button-toggle>
+
+					<mat-button-toggle value="admin">
+						Admins &bull; {{ adminCount }}
+					</mat-button-toggle>
+
+					<mat-button-toggle value="access">
+						Access only &bull; {{ members.length - adminCount }}
+					</mat-button-toggle>
+				</mat-button-toggle-group>
+			</div>
+
+			@for (member of filteredMembers; track member.user.id) {
+				<div class="person">
+					<a class="username" (click)="electronService.openLink(member.user.getOsuProfileUrl())">
+						{{ member.user.username }}
+					</a>
+
+					<mat-button-toggle-group class="role-toggle" [class.admin]="member.role === 'admin'" hideSingleSelectionIndicator [value]="member.role" (change)="changeRole(member.user, $event.value)">
+						<mat-button-toggle value="admin">Admin</mat-button-toggle>
+						<mat-button-toggle value="access">Access</mat-button-toggle>
+					</mat-button-toggle-group>
+
+					<button mat-button color="warn" (click)="removePerson(member.user)">
+						<mat-icon>delete</mat-icon>
+					</button>
+				</div>
+			}
+
+			@if (!members.length) {
+				<p class="empty-list">Nobody has access yet. Add a person to get started.</p>
+			}
+
+			@if (members.length && !filteredMembers.length) {
+				<p class="empty-list">No people match this filter.</p>
+			}
+		</div>
 	</div>
-</div>
+}

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PersonalSchedule } from 'app/models/wybintournament/personal-schedule';
 import { AuthenticateService } from 'app/services/authenticate.service';
 import { WybinService } from 'app/services/wybin.service';
@@ -7,7 +7,9 @@ import { take } from 'rxjs';
 @Component({
 	selector: 'app-wybin-schedule',
 	templateUrl: './wybin-schedule.component.html',
-	styleUrl: './wybin-schedule.component.scss'
+	styleUrl: './wybin-schedule.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class WybinScheduleComponent implements OnInit {
 	loading: boolean;

@@ -5,7 +5,8 @@ import { ManagementSidebarService } from '../../services/management-sidebar.serv
 @Component({
 	selector: 'app-tournament-error-footer',
 	templateUrl: './tournament-error-footer.component.html',
-	styleUrl: './tournament-error-footer.component.scss'
+	styleUrl: './tournament-error-footer.component.scss',
+	standalone: false
 })
 export class TournamentErrorFooterComponent {
 	pageState$ = this.tournamentEditStateService.pageState$;

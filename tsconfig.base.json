@@ -1,15 +1,15 @@
 {
 	"compileOnSave": false,
 	"compilerOptions": {
+		"strict": false,
 		"module": "es2022",
 		"outDir": "./dist/out-tsc",
 		"sourceMap": true,
 		"declaration": false,
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"emitDecoratorMetadata": true,
 		"experimentalDecorators": true,
 		"resolveJsonModule": true,
-		"allowSyntheticDefaultImports": true,
 		"target": "es2022",
 		"useDefineForClassFields": false,
 		"typeRoots": [
@@ -24,8 +24,7 @@
 		"skipLibCheck": true
 	},
 	"files": [
-		"src/main.ts",
-		"src/polyfills.ts"
+		"src/main.ts"
 	],
 	"include": [
 		"src/**/*.d.ts",
@@ -36,7 +35,6 @@
 		"node_modules"
 	],
 	"angularCompilerOptions": {
-		"fullTemplateTypeCheck": true,
 		"strictInjectionParameters": true,
 		"strictTemplates": true
 	}

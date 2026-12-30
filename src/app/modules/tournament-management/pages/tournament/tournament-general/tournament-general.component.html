@@ -7,9 +7,11 @@
 				<mat-label>Tournament name</mat-label>
 				<input matInput formControlName="name" />
 
-				<mat-error *ngIf="form.get('name').errors && (form.get('name').touched || form.get('name').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('name').errors && (form.get('name').touched || form.get('name').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>The name of the tournament</p>
@@ -22,9 +24,11 @@
 				<mat-label>Tournament acronym</mat-label>
 				<input matInput formControlName="acronym" />
 
-				<mat-error *ngIf="form.get('acronym').errors && (form.get('acronym').touched || form.get('acronym').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('acronym').errors && (form.get('acronym').touched || form.get('acronym').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>The acronym of the tournament</p>
@@ -43,9 +47,11 @@
 					<mat-option [value]="4">All modes</mat-option>
 				</mat-select>
 
-				<mat-error *ngIf="form.get('gamemode').errors && (form.get('gamemode').touched || form.get('gamemode').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('gamemode').errors && (form.get('gamemode').touched || form.get('gamemode').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>The gamemode that will be used for all the beatmaps when picking</p>
@@ -63,9 +69,11 @@
 					<mat-option [value]="false">False</mat-option>
 				</mat-select>
 
-				<mat-error *ngIf="form.get('protects').errors && (form.get('protects').touched || form.get('protects').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('protects').errors && (form.get('protects').touched || form.get('protects').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>Whether the tournament uses protects. Protecting a beatmap will prevent a team from banning the given beatmap.</p>
@@ -81,61 +89,79 @@
 			<mat-form-field class="full-width">
 				<mat-label>Score system</mat-label>
 				<mat-select formControlName="scoreSystem" (selectionChange)="changeScoreInterface($event)">
-					<mat-option *ngFor="let scoreInterface of this.calculateScoreInterfaces.getAllScoreInterfaces()" [value]="scoreInterface.getIdentifier()">{{ scoreInterface.getIdentifier() }}</mat-option>
+					@for (scoreInterface of this.calculateScoreInterfaces.getAllScoreInterfaces(); track scoreInterface) {
+						<mat-option [value]="scoreInterface.getIdentifier()">{{ scoreInterface.getIdentifier() }}</mat-option>
+					}
 				</mat-select>
 
-				<mat-error *ngIf="form.get('scoreSystem').errors && (form.get('scoreSystem').touched || form.get('scoreSystem').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('scoreSystem').errors && (form.get('scoreSystem').touched || form.get('scoreSystem').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>Select the score system that is being used for the multiplayer game.</p>
 
-			<app-alert alertType="info" *ngIf="this.tournament.scoreInterface">
-				{{ this.tournament.scoreInterface.getDescription() }}
-			</app-alert>
+			@if (this.tournament.scoreInterface) {
+				<app-alert alertType="info">
+					{{ this.tournament.scoreInterface.getDescription() }}
+				</app-alert>
+			}
 		</div>
 
-		<div class="col" *ngIf="this.tournament.scoreInterface && this.tournament.scoreInterface.isSoloTournament() == null">
-			<h3>Tournament format</h3>
+		@if (this.tournament.scoreInterface && this.tournament.scoreInterface.isSoloTournament() == null) {
+			<div class="col">
+				<h3>Tournament format</h3>
 
-			<mat-form-field class="full-width">
-				<mat-label>Tournament format</mat-label>
-				<mat-select formControlName="format" (selectionChange)="changeTeamFormat($event)">
-					<mat-option value="solo">Solo</mat-option>
-					<mat-option value="teams">Teams</mat-option>
-				</mat-select>
+				<mat-form-field class="full-width">
+					<mat-label>Tournament format</mat-label>
+					<mat-select formControlName="format" (selectionChange)="changeTeamFormat($event)">
+						<mat-option value="solo">Solo</mat-option>
+						<mat-option value="teams">Teams</mat-option>
+					</mat-select>
 
-				<mat-error *ngIf="form.get('format').errors && (form.get('format').touched || form.get('format').dirty)">
-					This field is required
-				</mat-error>
-			</mat-form-field>
+					@if (form.get('format').errors && (form.get('format').touched || form.get('format').dirty)) {
+						<mat-error>
+							This field is required
+						</mat-error>
+					}
+				</mat-form-field>
 
-			<p>The tournament format, teams or solo</p>
-		</div>
+				<p>The tournament format, teams or solo</p>
+			</div>
+		}
 
-		<div class="col" *ngIf="this.tournament.scoreInterface && this.tournament.scoreInterface.getTeamSize() == null && !tournament.isSoloTournament()">
-			<h3>Team size</h3>
+		@if (this.tournament.scoreInterface && this.tournament.scoreInterface.getTeamSize() == null && !tournament.isSoloTournament()) {
+			<div class="col">
+				<h3>Team size</h3>
 
-			<mat-form-field class="full-width">
-				<mat-label>Team size</mat-label>
-				<input matInput formControlName="teamSize" />
+				<mat-form-field class="full-width">
+					<mat-label>Team size</mat-label>
+					<input matInput formControlName="teamSize" />
 
-				<mat-error *ngIf="form.get('teamSize').errors && form.get('teamSize').errors.required && (form.get('teamSize').touched || form.get('teamSize').dirty)">
-					This field is required
-				</mat-error>
+					@if (form.get('teamSize').errors && form.get('teamSize').errors.required && (form.get('teamSize').touched || form.get('teamSize').dirty)) {
+						<mat-error>
+							This field is required
+						</mat-error>
+					}
 
-				<mat-error *ngIf="form.get('teamSize').errors && form.get('teamSize').errors.min && (form.get('teamSize').touched || form.get('teamSize').dirty)">
-					The minimum team size is 1
-				</mat-error>
+					@if (form.get('teamSize').errors && form.get('teamSize').errors.min && (form.get('teamSize').touched || form.get('teamSize').dirty)) {
+						<mat-error>
+							The minimum team size is 1
+						</mat-error>
+					}
 
-				<mat-error *ngIf="form.get('teamSize').errors && form.get('teamSize').errors.max && (form.get('teamSize').touched || form.get('teamSize').dirty)">
-					The maximum team size is 8
-				</mat-error>
-			</mat-form-field>
+					@if (form.get('teamSize').errors && form.get('teamSize').errors.max && (form.get('teamSize').touched || form.get('teamSize').dirty)) {
+						<mat-error>
+							The maximum team size is 8
+						</mat-error>
+					}
+				</mat-form-field>
 
-			<p>Enter the number of players per team in a match (example: 3 = 3v3, 2 = 2v2, etc.).</p>
-		</div>
+				<p>Enter the number of players per team in a match (example: 3 = 3v3, 2 = 2v2, etc.).</p>
+			</div>
+		}
 	</div>
 
 	<hr />
@@ -156,9 +182,11 @@
 					<mat-option [value]="3">Tag Team Vs</mat-option>
 				</mat-select>
 
-				<mat-error *ngIf="form.get('defaultTeamMode').errors && (form.get('defaultTeamMode').touched || form.get('defaultTeamMode').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('defaultTeamMode').errors && (form.get('defaultTeamMode').touched || form.get('defaultTeamMode').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>The team mode for the multiplayer lobby</p>
@@ -176,9 +204,11 @@
 					<mat-option [value]="3">Score V2</mat-option>
 				</mat-select>
 
-				<mat-error *ngIf="form.get('defaultWinCondition').errors && (form.get('defaultWinCondition').touched || form.get('defaultWinCondition').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('defaultWinCondition').errors && (form.get('defaultWinCondition').touched || form.get('defaultWinCondition').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>The win condition for the multiplayer lobby</p>
@@ -190,12 +220,16 @@
 			<mat-form-field class="full-width no-max-width">
 				<mat-label>Players</mat-label>
 				<mat-select formControlName="defaultPlayers">
-					<mat-option *ngFor="let number of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]" [value]="number">{{ number }}</mat-option>
+					@for (number of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; track number) {
+						<mat-option [value]="number">{{ number }}</mat-option>
+					}
 				</mat-select>
 
-				<mat-error *ngIf="form.get('defaultPlayers').errors && (form.get('defaultPlayers').touched || form.get('defaultPlayers').dirty)">
-					This field is required
-				</mat-error>
+				@if (form.get('defaultPlayers').errors && (form.get('defaultPlayers').touched || form.get('defaultPlayers').dirty)) {
+					<mat-error>
+						This field is required
+					</mat-error>
+				}
 			</mat-form-field>
 
 			<p>The amount of open slots in the multiplayer lobby</p>
@@ -210,9 +244,11 @@
 			<p>Enter one or more usernames to include in the <code>!mp addref</code> command. Each username will be added as a referee to the created lobby. When at least one username is provided, referees will have a button available to them that sends the command automatically.</p>
 			<p>Usernames should be separated by a comma, example: Wesley, - N a g i -, Sartan</p>
 
-			<button mat-raised-button color="primary" class="import-streamers" (click)="importStreamers()" *ngIf="tournament.hasWyBinConnected()">
-				<mat-icon class="sync" [ngClass]="{'rotate': importingFromWyBin == true}">sync</mat-icon> import streamers from wyBin
-			</button>
+			@if (tournament.hasWyBinConnected()) {
+				<button mat-raised-button color="primary" class="import-streamers" (click)="importStreamers()">
+					<mat-icon class="sync" [ngClass]="{'rotate': importingFromWyBin == true}">sync</mat-icon> import streamers from wyBin
+				</button>
+			}
 
 			<mat-form-field class="full-width">
 				<mat-label>Usernames</mat-label>

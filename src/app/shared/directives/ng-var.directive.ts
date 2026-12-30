@@ -1,7 +1,8 @@
 import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-	selector: '[ngVar]'
+	selector: '[ngVar]',
+	standalone: false
 })
 export class NgVarDirective {
 	private context: { $implicit: unknown; ngVar: unknown } = {

@@ -4,9 +4,11 @@
 	Are you sure you want to delete the following lobbies:
 
 	<ul>
-		<li *ngFor="let lobby of data.multiplayerLobbies">
-			{{ lobby.getLobbyName() }}
-		</li>
+		@for (lobby of data.multiplayerLobbies; track lobby) {
+			<li>
+				{{ lobby.getLobbyName() }}
+			</li>
+		}
 	</ul>
 
 	<app-alert alertType="danger">

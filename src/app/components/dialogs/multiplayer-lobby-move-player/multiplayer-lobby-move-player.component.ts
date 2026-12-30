@@ -6,7 +6,8 @@ import { MultiplayerLobbyPlayersPlayer } from 'app/models/multiplayer-lobby-play
 @Component({
 	selector: 'app-multiplayer-lobby-move-player',
 	templateUrl: './multiplayer-lobby-move-player.component.html',
-	styleUrls: ['./multiplayer-lobby-move-player.component.scss']
+	styleUrls: ['./multiplayer-lobby-move-player.component.scss'],
+	standalone: false
 })
 export class MultiplayerLobbyMovePlayerComponent implements OnInit {
 	selectedSlot: number;

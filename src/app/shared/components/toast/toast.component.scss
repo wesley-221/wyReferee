@@ -1,7 +1,17 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 
 $toast-background-color: #000000da;
 $toast-border-height: 4px;
+
+@keyframes toast-countdown {
+	from {
+		width: 100%;
+	}
+	to {
+		width: 0%;
+	}
+}
 
 .toast-area {
 	position: absolute;
@@ -24,7 +34,7 @@ $toast-border-height: 4px;
 
 	.toast {
 		.border {
-			background-color: lighten($toast-background-color, 30%);
+			background-color: color.adjust($toast-background-color, $lightness: 30%, $space: hsl);
 			height: $toast-border-height;
 
 			.inner-border {
@@ -32,14 +42,8 @@ $toast-border-height: 4px;
 				height: $toast-border-height;
 
 				width: 100%;
-			}
-		}
 
-		&.in {
-			.border {
-				.inner-border {
-					width: 0%;
-				}
+				animation: toast-countdown linear forwards;
 			}
 		}
 

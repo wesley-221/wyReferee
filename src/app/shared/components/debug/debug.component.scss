@@ -1,4 +1,5 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 
 :host {
 	position: fixed;
@@ -59,11 +60,11 @@
 		}
 
 		&.active {
-			background-color: darken($primary, 15%);
+			background-color: color.adjust($primary, $lightness: -15%, $space: hsl);
 		}
 
 		.value {
-			background-color: lighten($primary, 15%);
+			background-color: color.adjust($primary, $lightness: 15%, $space: hsl);
 			color: black;
 
 			padding: 4px;
@@ -78,7 +79,7 @@
 
 		&:hover {
 			cursor: pointer;
-			background-color: darken($primary, 15%);
+			background-color: color.adjust($primary, $lightness: -15%, $space: hsl);
 		}
 	}
 }

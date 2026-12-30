@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { WyModBracket } from 'app/models/wytournament/mappool/wy-mod-bracket';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
@@ -15,7 +15,9 @@ interface DefaultBracketDefinition {
 @Component({
 	selector: 'app-mappool',
 	templateUrl: './mappool.component.html',
-	styleUrls: ['./mappool.component.scss']
+	styleUrls: ['./mappool.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class MappoolComponent implements OnChanges, OnInit {
 	@Input() tournament: WyTournament;

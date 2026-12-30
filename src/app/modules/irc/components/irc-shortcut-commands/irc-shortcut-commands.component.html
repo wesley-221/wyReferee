@@ -1,8 +1,10 @@
 <div class="action-bar">
 	<div class="actions" [class.no-scrollbar]="showWithoutScrollbar$ | async">
-		<button class="form-button no-wrap" [disabled]="!ircService.isAuthenticated" [class.danger]="ircShortcutCommand.warning == true" *ngFor="let ircShortcutCommand of ircShortcutCommandsService.ircShortcutCommands" (click)="executeIrcShortcutCommand(ircShortcutCommand)">
-			{{ ircShortcutCommand.label }}
-		</button>
+		@for (ircShortcutCommand of ircShortcutCommandsService.ircShortcutCommands; track ircShortcutCommand) {
+			<button class="form-button no-wrap" [disabled]="!ircService.isAuthenticated" [class.danger]="ircShortcutCommand.warning == true" (click)="executeIrcShortcutCommand(ircShortcutCommand)">
+				{{ ircShortcutCommand.label }}
+			</button>
+		}
 	</div>
 
 	<div class="settings">

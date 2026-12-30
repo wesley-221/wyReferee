@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatSelectChange } from '@angular/material/select';
@@ -19,7 +19,9 @@ import { map, Observable, startWith, Subscription } from 'rxjs';
 @Component({
 	selector: 'app-lobby-form',
 	templateUrl: './lobby-form.component.html',
-	styleUrls: ['./lobby-form.component.scss']
+	styleUrls: ['./lobby-form.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class LobbyFormComponent implements OnInit {
 	@Input() isJoinLobbyForm: boolean;
@@ -127,63 +129,66 @@ export class LobbyFormComponent implements OnInit {
 			this.wyBinStages = [];
 			this.loadingWyBinStages = true;
 
-			this.tournamentService.getWyBinStages(this.selectedTournament.wyBinTournamentId).subscribe(stages => {
-				for (const stage of stages) {
-					this.wyBinStages.push(WyBinStage.makeTrueCopy(stage));
-				}
+			this.tournamentService.getWyBinStages(this.selectedTournament.wyBinTournamentId).subscribe({
+				next: stages => {
+					for (const stage of stages) {
+						this.wyBinStages.push(WyBinStage.makeTrueCopy(stage));
+					}
 
-				for (const wyRefereeStage of this.selectedTournament.stages) {
-					let stageFound = false;
+					for (const wyRefereeStage of this.selectedTournament.stages) {
+						let stageFound = false;
 
-					for (const wyBinStage of this.wyBinStages) {
-						if (wyRefereeStage.name.toLowerCase() == wyBinStage.name.toLowerCase()) {
-							stageFound = true;
-							break;
+						for (const wyBinStage of this.wyBinStages) {
+							if (wyRefereeStage.name.toLowerCase() == wyBinStage.name.toLowerCase()) {
+								stageFound = true;
+								break;
+							}
+						}
+
+						// A wyReferee was not found in the wyBin stages, add it to the list
+						if (stageFound == false) {
+							this.wyBinStages.push(new WyBinStage({
+								wyRefereeId: wyRefereeStage.id,
+								name: wyRefereeStage.name
+							}));
 						}
 					}
 
-					// A wyReferee was not found in the wyBin stages, add it to the list
-					if (stageFound == false) {
-						this.wyBinStages.push(new WyBinStage({
-							wyRefereeId: wyRefereeStage.id,
-							name: wyRefereeStage.name
-						}));
+					this.loadingWyBinStages = false;
+					this.lobbyCreationContextService.setStagesLoadedObservable(true);
+
+					// Unsubscribe from previous subscription if it exists to avoid multiple subscriptions
+					if (this.stageIdSubscription) {
+						this.stageIdSubscription.unsubscribe();
 					}
-				}
 
-				this.loadingWyBinStages = false;
-				this.lobbyCreationContextService.setStagesLoadedObservable(true);
-
-				// Unsubscribe from previous subscription if it exists to avoid multiple subscriptions
-				if (this.stageIdSubscription) {
-					this.stageIdSubscription.unsubscribe();
-				}
-
-				if (this.wyBinStages.length > 0) {
-					this.validationForm.get('stage-id').enable();
-				}
-
-				// Subscribe to stage changes to update matches when a stage is selected
-				this.stageIdSubscription = this.validationForm.get('stage-id').valueChanges.subscribe(() => {
-					this.changeStage();
-				});
-
-				this.isQualifierLobby.valueChanges.subscribe((value: boolean) => {
-					if (value == true) {
-						this.validationForm.get('team-one-name').setValidators(null);
-						this.validationForm.get('team-two-name').setValidators(null);
-						this.validationForm.get('qualifier-lobby-identifier').setValidators(Validators.required);
+					if (this.wyBinStages.length > 0) {
+						this.validationForm.get('stage-id').enable();
 					}
-					else {
-						this.validationForm.get('team-one-name').setValidators(Validators.required);
-						this.validationForm.get('team-two-name').setValidators(Validators.required);
-						this.validationForm.get('qualifier-lobby-identifier').setValidators(null);
-					}
-				});
-			}, (error: HttpErrorResponse) => {
-				this.loadingWyBinStages = false;
 
-				this.toastService.addToast(error.error.message, ToastType.Error);
+					// Subscribe to stage changes to update matches when a stage is selected
+					this.stageIdSubscription = this.validationForm.get('stage-id').valueChanges.subscribe(() => {
+						this.changeStage();
+					});
+
+					this.isQualifierLobby.valueChanges.subscribe((value: boolean) => {
+						if (value == true) {
+							this.validationForm.get('team-one-name').setValidators(null);
+							this.validationForm.get('team-two-name').setValidators(null);
+							this.validationForm.get('qualifier-lobby-identifier').setValidators(Validators.required);
+						}
+						else {
+							this.validationForm.get('team-one-name').setValidators(Validators.required);
+							this.validationForm.get('team-two-name').setValidators(Validators.required);
+							this.validationForm.get('qualifier-lobby-identifier').setValidators(null);
+						}
+					});
+				},
+				error: (error: HttpErrorResponse) => {
+					this.loadingWyBinStages = false;
+
+					this.toastService.addToast(error.error.message, ToastType.Error);
+				}
 			});
 
 			this.validationForm.setControl('stage', new FormControl(''));

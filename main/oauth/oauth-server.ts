@@ -1,5 +1,5 @@
 import { BrowserWindow, shell } from 'electron';
-import * as express from 'express';
+import express from 'express';
 import * as http from 'http';
 import { IPC_CHANNELS } from '../ipc-channels';
 

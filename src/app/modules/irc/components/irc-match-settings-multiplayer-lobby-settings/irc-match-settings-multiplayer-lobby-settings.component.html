@@ -38,14 +38,18 @@
 			<select class="sidebar-select" #players (change)="onRoomSettingChange()" [value]="selectedChannel.players">
 				<option></option>
 
-				<option *ngFor="let number of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]" [value]="number">
-					{{ number }}
-				</option>
+				@for (number of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; track number) {
+					<option [value]="number">
+						{{ number }}
+					</option>
+				}
 			</select>
 		</div>
 	</div>
 
-	<div class="updating-text" *ngIf="roomSettingDelay > 0">
-		Updating multiplayer settings in {{ roomSettingDelay }}...
-	</div>
+	@if (roomSettingDelay > 0) {
+		<div class="updating-text">
+			Updating multiplayer settings in {{ roomSettingDelay }}...
+		</div>
+	}
 </div>

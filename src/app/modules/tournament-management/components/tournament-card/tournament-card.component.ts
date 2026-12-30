@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeleteTournamentDialogComponent } from 'app/components/dialogs/delete-tournament-dialog/delete-tournament-dialog.component';
@@ -14,7 +14,9 @@ import { TournamentService } from 'app/services/tournament.service';
 @Component({
 	selector: 'app-tournament-card',
 	templateUrl: './tournament-card.component.html',
-	styleUrls: ['./tournament-card.component.scss']
+	styleUrls: ['./tournament-card.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class TournamentCardComponent implements OnInit {
 	@Input() tournament: WyTournament;
@@ -112,15 +114,18 @@ export class TournamentCardComponent implements OnInit {
 	 * Import a tournament from the entered tournament id
 	 */
 	importTournament(tournament: WyTournament) {
-		this.tournamentService.getPublishedTournament(tournament.id).subscribe((data) => {
-			const newTournament: WyTournament = WyTournament.makeTrueCopy(data);
-			newTournament.publishId = newTournament.id;
-			newTournament.id = this.tournamentService.availableTournamentId++;
+		this.tournamentService.getPublishedTournament(tournament.id).subscribe({
+			next: (data) => {
+				const newTournament: WyTournament = WyTournament.makeTrueCopy(data);
+				newTournament.publishId = newTournament.id;
+				newTournament.id = this.tournamentService.availableTournamentId++;
 
-			this.tournamentService.saveTournament(newTournament);
-			this.toastService.addToast(`Imported the tournament "${newTournament.name}".`);
-		}, () => {
-			this.toastService.addToast(`Unable to import the tournament with the id "${tournament.id}".`, ToastType.Error);
+				this.tournamentService.saveTournament(newTournament);
+				this.toastService.addToast(`Imported the tournament "${newTournament.name}".`);
+			},
+			error: () => {
+				this.toastService.addToast(`Unable to import the tournament with the id "${tournament.id}".`, ToastType.Error);
+			}
 		});
 	}
 

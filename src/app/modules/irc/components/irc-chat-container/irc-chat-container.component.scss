@@ -1,9 +1,8 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 
 $background-color-irc: #282828;
 
-$red-team-chat-colour: #e94f64;
-$blue-team-chat-colour: #29b;
 $bancho-chat-colour: #df96c0;
 $me-chat-colour: #ffffff;
 
@@ -150,7 +149,7 @@ $url-hover-background-color: rgba(61, 184, 240, 0.2);
 							color: $red-team-chat-colour;
 
 							&:hover {
-								color: darken($red-team-chat-colour, 15%);
+								color: color.adjust($red-team-chat-colour, $lightness: -15%, $space: hsl);
 							}
 						}
 
@@ -158,7 +157,7 @@ $url-hover-background-color: rgba(61, 184, 240, 0.2);
 							color: $blue-team-chat-colour;
 
 							&:hover {
-								color: darken($blue-team-chat-colour, 15%);
+								color: color.adjust($blue-team-chat-colour, $lightness: -15%, $space: hsl);
 							}
 						}
 
@@ -166,7 +165,7 @@ $url-hover-background-color: rgba(61, 184, 240, 0.2);
 							color: $bancho-chat-colour;
 
 							&:hover {
-								color: darken($bancho-chat-colour, 15%);
+								color: color.adjust($bancho-chat-colour, $lightness: -15%, $space: hsl);
 							}
 						}
 
@@ -174,7 +173,7 @@ $url-hover-background-color: rgba(61, 184, 240, 0.2);
 							color: $me-chat-colour;
 
 							&:hover {
-								color: darken($me-chat-colour, 15%);
+								color: color.adjust($me-chat-colour, $lightness: -15%, $space: hsl);
 							}
 						}
 					}
@@ -310,7 +309,7 @@ $url-hover-background-color: rgba(61, 184, 240, 0.2);
 				color: black;
 
 				&:hover {
-					background-color: darken($primary, 15%);
+					background-color: color.adjust($primary, $lightness: -15%, $space: hsl);
 					cursor: pointer;
 				}
 			}

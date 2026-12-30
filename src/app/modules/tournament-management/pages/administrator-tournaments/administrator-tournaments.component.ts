@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { User } from 'app/models/authentication/user';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
 import { TournamentService } from 'app/services/tournament.service';
@@ -8,7 +8,9 @@ import { TournamentFilter } from '../../interfaces/tournament-filter';
 @Component({
 	selector: 'app-administrator-tournaments',
 	templateUrl: './administrator-tournaments.component.html',
-	styleUrls: ['./administrator-tournaments.component.scss']
+	styleUrls: ['./administrator-tournaments.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class AdministratorTournamentsComponent implements OnInit {
 	allTournaments: WyTournament[];

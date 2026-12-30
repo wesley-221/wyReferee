@@ -34,60 +34,68 @@
 	</div>
 
 	<div class="all-lobbies">
-		<app-alert alertType="info" *ngIf="allLobbies.length == 0">
-			There are currently no lobbies available.
-		</app-alert>
+		@if (allLobbies.length == 0) {
+			<app-alert alertType="info">
+				There are currently no lobbies available.
+			</app-alert>
+		}
 
-		<div *ngFor="let lobby of allLobbies.slice().reverse()" class="lobby" (click)="navigateLobby(lobby)">
-			<div class="delete-select">
-				<mat-checkbox [(ngModel)]="lobby.checkboxDelete" (change)="toggleIndividualLobby()" (click)="$event.stopPropagation()"></mat-checkbox>
-			</div>
-
-			<div class="body">
-				<div class="information">
-					<ng-container *ngIf="lobby.isQualifierLobby === false">
-						<div class="lobby-name">
-							{{ lobby.getLobbyName() }}
-						</div>
-
-						<div class="lobby-versus">
-							{{ lobby.teamOneName }} vs. {{ lobby.teamTwoName }}
-						</div>
-					</ng-container>
-
-					<ng-container *ngIf="lobby.isQualifierLobby === true">
-						<div class="lobby-name">
-							{{ lobby.getQualifierName() }}
-						</div>
-
-						<div class="lobby-versus">
-							Qualifier lobby
-						</div>
-					</ng-container>
+		@for (lobby of allLobbies.slice().reverse(); track lobby) {
+			<div class="lobby" (click)="navigateLobby(lobby)">
+				<div class="delete-select">
+					<mat-checkbox [(ngModel)]="lobby.checkboxDelete" (change)="toggleIndividualLobby()" (click)="$event.stopPropagation()"></mat-checkbox>
 				</div>
 
-				<div class="metadata">
-					<div class="metadata-pill score" *ngIf="lobby.isQualifierLobby === false">
-						score {{ lobby.teamOneScore }} - {{ lobby.teamTwoScore }}
+				<div class="body">
+					<div class="information">
+						@if (lobby.isQualifierLobby === false) {
+							<div class="lobby-name">
+								{{ lobby.getLobbyName() }}
+							</div>
+
+							<div class="lobby-versus">
+								{{ lobby.teamOneName }} vs. {{ lobby.teamTwoName }}
+							</div>
+						}
+
+						@if (lobby.isQualifierLobby === true) {
+							<div class="lobby-name">
+								{{ lobby.getQualifierName() }}
+							</div>
+
+							<div class="lobby-versus">
+								Qualifier lobby
+							</div>
+						}
 					</div>
 
-					<div class="metadata-pill mp-link">
-						<a [href]="lobby.multiplayerLink" clickableLinks (click)="$event.stopPropagation()">
-							<mat-icon>link</mat-icon> {{ stripUrlPrefix(lobby.multiplayerLink) }}
-						</a>
-					</div>
+					<div class="metadata">
+						@if (lobby.isQualifierLobby === false) {
+							<div class="metadata-pill score">
+								score {{ lobby.teamOneScore }} - {{ lobby.teamTwoScore }}
+							</div>
+						}
 
-					<div class="metadata-pill tournament" *ngIf="lobby.tournament != null">
-						{{ lobby.tournament.name }}
+						<div class="metadata-pill mp-link">
+							<a [href]="lobby.multiplayerLink" clickableLinks (click)="$event.stopPropagation()">
+								<mat-icon>link</mat-icon> {{ stripUrlPrefix(lobby.multiplayerLink) }}
+							</a>
+						</div>
+
+						@if (lobby.tournament != null) {
+							<div class="metadata-pill tournament">
+								{{ lobby.tournament.name }}
+							</div>
+						}
 					</div>
 				</div>
-			</div>
 
-			<div class="delete-lobby">
-				<button mat-stroked-button color="warn" (click)="deleteLobby(lobby); $event.stopPropagation()">
-					<mat-icon>delete</mat-icon>
-				</button>
+				<div class="delete-lobby">
+					<button mat-stroked-button color="warn" (click)="deleteLobby(lobby); $event.stopPropagation()">
+						<mat-icon>delete</mat-icon>
+					</button>
+				</div>
 			</div>
-		</div>
+		}
 	</div>
 </div>

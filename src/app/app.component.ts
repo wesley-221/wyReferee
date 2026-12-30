@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IrcService } from './services/irc.service';
 import { AuthenticateService } from './services/authenticate.service';
 import { CacheService } from './services/cache.service';
@@ -17,7 +17,9 @@ import { TournamentService } from './services/tournament.service';
 @Component({
 	selector: 'app-root',
 	templateUrl: './app.component.html',
-	styleUrls: ['./app.component.scss']
+	styleUrls: ['./app.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class AppComponent implements OnInit {
 	private versionCheckComplete = false;

@@ -1,11 +1,13 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { IrcService } from '../../../../services/irc.service';
 
 @Component({
 	selector: 'app-irc-match-settings-multiplayer-lobby-settings',
 	templateUrl: './irc-match-settings-multiplayer-lobby-settings.component.html',
-	styleUrl: './irc-match-settings-multiplayer-lobby-settings.component.scss'
+	styleUrl: './irc-match-settings-multiplayer-lobby-settings.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class IrcMatchSettingsMultiplayerLobbySettingsComponent {
 	@ViewChild('teamMode') teamMode: ElementRef;

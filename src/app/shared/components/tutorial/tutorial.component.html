@@ -1,4 +1,4 @@
-<ng-container *ngIf="tutorialService.currentTutorial">
+@if (tutorialService.currentTutorial) {
 	<div class="active-tutorial" [ngClass]="tutorialService.currentStep.windowLocation">
 		<div class="tutorial-title-bar">
 			<div class="tutorial-title">
@@ -26,4 +26,4 @@
 			</div>
 		</div>
 	</div>
-</ng-container>
+}

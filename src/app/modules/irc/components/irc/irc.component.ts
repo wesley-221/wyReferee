@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ChangeDetectorRef, OnDestroy, TemplateRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectorRef, OnDestroy, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { IrcService } from '../../../../services/irc.service';
 import { ElectronService } from '../../../../services/electron.service';
 import { Router } from '@angular/router';
@@ -48,7 +48,9 @@ import { IMatchActionData } from '../../../../interfaces/i-match-action-data';
 @Component({
 	selector: 'app-irc',
 	templateUrl: './irc.component.html',
-	styleUrls: ['./irc.component.scss']
+	styleUrls: ['./irc.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class IrcComponent implements OnInit, OnDestroy {
 	@ViewChild('ircChannelsTemplate', { static: true }) private ircChannelsTemplate!: TemplateRef<unknown>;

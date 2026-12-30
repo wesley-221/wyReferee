@@ -35,39 +35,43 @@
 		</div>
 
 		<div class="categories">
-			<div class="category" *ngFor="let category of layoutCategories">
-				<div class="category-header">
-					{{ category.name | titlecase }}
-				</div>
+			@for (category of layoutCategories; track category) {
+				<div class="category">
+					<div class="category-header">
+						{{ category.name | titlecase }}
+					</div>
 
-				<div
-					class="sections"
-					cdkDropList
-					[cdkDropListSortingDisabled]="true"
-					[cdkDropListConnectedTo]="['sidebar-dropzone-left', 'sidebar-dropzone-right']"
-				>
 					<div
-						class="section"
-						*ngFor="let layout of category.layouts"
-						cdkDrag
-						[cdkDragData]="layout"
-						(cdkDragStarted)="onDragStarted()"
-						(cdkDragEnded)="onDragEnded()"
+						class="sections"
+						cdkDropList
+						[cdkDropListSortingDisabled]="true"
+						[cdkDropListConnectedTo]="['sidebar-dropzone-left', 'sidebar-dropzone-right']"
 					>
-						<div class="section-header">
-							<mat-icon>{{ layout.icon }}</mat-icon> {{ layout.header }}
-						</div>
+						@for (layout of category.layouts; track layout) {
+							<div
+								class="section"
 
-						<div class="section-body" [innerHTML]="layout.body"></div>
+								cdkDrag
+								[cdkDragData]="layout"
+								(cdkDragStarted)="onDragStarted()"
+								(cdkDragEnded)="onDragEnded()"
+							>
+								<div class="section-header">
+									<mat-icon>{{ layout.icon }}</mat-icon> {{ layout.header }}
+								</div>
 
-						<div *cdkDragPreview class="drag-preview">
-							<mat-icon>{{ layout.icon }}</mat-icon> {{ layout.header }}
-						</div>
+								<div class="section-body" [innerHTML]="layout.body"></div>
 
-						<div *cdkDragPlaceholder class="placeholder"></div>
+								<div *cdkDragPreview class="drag-preview">
+									<mat-icon>{{ layout.icon }}</mat-icon> {{ layout.header }}
+								</div>
+
+								<div *cdkDragPlaceholder class="placeholder"></div>
+							</div>
+						}
 					</div>
 				</div>
-			</div>
+			}
 		</div>
 	</div>
 </div>

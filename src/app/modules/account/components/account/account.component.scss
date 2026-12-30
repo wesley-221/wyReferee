@@ -1,5 +1,6 @@
+@use "sass:color";
 @use "sass:math";
-@import "variables";
+@use "variables" as *;
 
 $container-height: 400px;
 
@@ -42,13 +43,13 @@ $container-height: 400px;
 				border-radius: 50%;
 
 				&.osu {
-					background-image: url("~assets/images/osulogo.png");
+					background-image: url("../../../../../assets/images/osulogo.png");
 					background-size: cover;
 					background-repeat: no-repeat;
 				}
 
 				&.web {
-					background-image: url("~assets/images/icon.png");
+					background-image: url("../../../../../assets/images/icon.png");
 					background-size: cover;
 					background-repeat: no-repeat;
 				}
@@ -59,7 +60,7 @@ $container-height: 400px;
 			margin: 38px;
 
 			.login-form {
-				background-color: darken($tile-background-color, 5%);
+				background-color: color.adjust($tile-background-color, $lightness: -5%, $space: hsl);
 
 				padding: 8px;
 

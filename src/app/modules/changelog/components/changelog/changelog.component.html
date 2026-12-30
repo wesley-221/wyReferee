@@ -8,12 +8,14 @@
 	</div>
 
 	<div class="changelog-releases">
-		<div class="release" *ngFor="let release of changelogReleases">
-			<h2><span>{{ release.version }}</span></h2>
+		@for (release of changelogReleases; track release) {
+			<div class="release">
+				<h2><span>{{ release.version }}</span></h2>
 
-			<div class="body">
-				<markdown [data]="release.body" clickableLinks></markdown>
+				<div class="body">
+					<markdown [data]="release.body" clickableLinks></markdown>
+				</div>
 			</div>
-		</div>
+		}
 	</div>
 </div>

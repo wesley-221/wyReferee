@@ -7,7 +7,8 @@ import { ManagementSidebarService } from '../../services/management-sidebar.serv
 @Component({
 	selector: 'app-management-sidebar',
 	templateUrl: './management-sidebar.component.html',
-	styleUrl: './management-sidebar.component.scss'
+	styleUrl: './management-sidebar.component.scss',
+	standalone: false
 })
 export class ManagementSidebarComponent {
 	isLoggedIn$ = this.authenticateService.userLoggedIn()

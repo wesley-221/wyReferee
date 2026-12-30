@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { WyTriggerMessage } from 'app/models/wytournament/trigger-message';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
 import { ToastService } from 'app/services/toast.service';
@@ -11,7 +11,9 @@ import { ToastType } from '../../../../models/toast';
 @Component({
 	selector: 'app-tournament-create',
 	templateUrl: './tournament-create.component.html',
-	styleUrls: ['./tournament-create.component.scss']
+	styleUrls: ['./tournament-create.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class TournamentCreateComponent implements OnInit, OnDestroy {
 	tournament: WyTournament;

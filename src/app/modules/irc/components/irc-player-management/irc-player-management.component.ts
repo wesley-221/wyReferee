@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MultiplayerLobbyMovePlayerComponent } from 'app/components/dialogs/multiplayer-lobby-move-player/multiplayer-lobby-move-player.component';
 import { IMultiplayerLobbyMovePlayerDialogData } from 'app/interfaces/i-multiplayer-lobby-move-player-dialog-data';
@@ -14,7 +14,9 @@ import { GenericService } from '../../../../services/generic.service';
 @Component({
 	selector: 'app-irc-player-management',
 	templateUrl: './irc-player-management.component.html',
-	styleUrls: ['./irc-player-management.component.scss']
+	styleUrls: ['./irc-player-management.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class IrcPlayerManagementComponent implements OnInit, OnChanges {
 	@Input() lobby: Lobby;

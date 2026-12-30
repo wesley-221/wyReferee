@@ -1,27 +1,31 @@
 <h2 mat-dialog-title>Send beatmap result</h2>
 
 <mat-dialog-content class="mat-typography">
-	<app-alert alertType="info" *ngIf="data.multiplayerLobby.multiplayerData.length <= 0">
-		No beatmaps have been played yet.
-	</app-alert>
+	@if (data.multiplayerLobby.multiplayerData.length <= 0) {
+		<app-alert alertType="info">
+			No beatmaps have been played yet.
+		</app-alert>
+	}
 
-	<div *ngFor="let match of data.multiplayerLobby.multiplayerData | reverse">
-		<div class="img" [ngStyle]="{ 'background-image': 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(' + cacheService.getBeatmapCoverUrl(match.beatmap_id) + ')' }">
-			<h2>{{ cacheService.getBeatmapname(match.beatmap_id) }}</h2>
+	@for (match of data.multiplayerLobby.multiplayerData | reverse; track match) {
+		<div>
+			<div class="img" [ngStyle]="{ 'background-image': 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(' + cacheService.getBeatmapCoverUrl(match.beatmap_id) + ')' }">
+				<h2>{{ cacheService.getBeatmapname(match.beatmap_id) }}</h2>
 
-			<div class="teams">
-				<div class="red-team">
-					<span class="team-name">{{ data.multiplayerLobby.teamOneName }}</span>: {{ getTeamOneScoreDisplay(match) }}
+				<div class="teams">
+					<div class="red-team">
+						<span class="team-name">{{ data.multiplayerLobby.teamOneName }}</span>: {{ getTeamOneScoreDisplay(match) }}
+					</div>
+
+					<div class="blue-team">
+						<span class="team-name">{{ data.multiplayerLobby.teamTwoName }}</span>: {{ getTeamTwoScoreDisplay(match) }}
+					</div>
 				</div>
 
-				<div class="blue-team">
-					<span class="team-name">{{ data.multiplayerLobby.teamTwoName }}</span>: {{ getTeamTwoScoreDisplay(match) }}
+				<div class="send-button">
+					<button mat-mini-fab color="accent" (click)="sendBeatmapResult(match)"><mat-icon>send</mat-icon></button>
 				</div>
-			</div>
-
-			<div class="send-button">
-				<button mat-mini-fab color="accent" (click)="sendBeatmapResult(match)"><mat-icon>send</mat-icon></button>
 			</div>
 		</div>
-	</div>
+	}
 </mat-dialog-content>

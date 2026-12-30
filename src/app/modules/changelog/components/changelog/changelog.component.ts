@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AppConfig } from '../../../../../environments/environment';
 
 @Component({
 	selector: 'app-changelog',
 	templateUrl: './changelog.component.html',
-	styleUrls: ['./changelog.component.scss']
+	styleUrls: ['./changelog.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class ChangelogComponent implements OnInit {
 	changelogReleases: { version: string; body: string }[];

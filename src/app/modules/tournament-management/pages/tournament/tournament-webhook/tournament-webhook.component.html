@@ -13,15 +13,17 @@
 	<div class="columns">
 		<div class="webhook-list">
 			<mat-nav-list>
-				<button mat-list-item type="button" class="webhook-item" *ngFor="let webhookGroup of webhooks.controls; let i = index" [activated]="i === selectedIndex" [class.active]="i === selectedIndex" (click)="selectWebhook(i)">
-					<span matListItemTitle>
-						{{ webhookGroup.get('name').value || 'Unnamed webhook' }}
-					</span>
+				@for (webhookGroup of webhooks.controls; track webhookGroup; let i = $index) {
+					<button mat-list-item type="button" class="webhook-item" [activated]="i === selectedIndex" [class.active]="i === selectedIndex" (click)="selectWebhook(i)">
+						<span matListItemTitle>
+							{{ webhookGroup.get('name').value || 'Unnamed webhook' }}
+						</span>
 
-					<span matListItemLine [title]="getEnabledMessages(webhookGroup)">
-						{{ getEnabledMessages(webhookGroup) }}
-					</span>
-				</button>
+						<span matListItemLine [title]="getEnabledMessages(webhookGroup)">
+							{{ getEnabledMessages(webhookGroup) }}
+						</span>
+					</button>
+				}
 			</mat-nav-list>
 
 			<button mat-raised-button type="button" color="primary" (click)="createWebhook()">
@@ -29,74 +31,88 @@
 			</button>
 		</div>
 
-		<form class="editor" *ngIf="selectedWebhook as webhook; else noWebhooks" [formGroup]="webhook">
-			<mat-form-field class="full-width">
-				<mat-label>Name</mat-label>
-				<input matInput formControlName="name" placeholder="Used to identify the webhook" />
+		@if (selectedWebhook; as webhook) {
+			<form class="editor" [formGroup]="webhook">
+				<mat-form-field class="full-width">
+					<mat-label>Name</mat-label>
+					<input matInput formControlName="name" placeholder="Used to identify the webhook" />
 
-				<mat-error *ngIf="webhook.get('name').invalid">This field is required</mat-error>
-			</mat-form-field>
-
-			<div class="url">
-				<mat-form-field>
-					<mat-label>Webhook URL</mat-label>
-					<input matInput formControlName="url" placeholder="Paste the URL from Discord" />
-
-					<mat-error *ngIf="webhook.get('url').invalid">This field is required</mat-error>
+					@if (webhook.get('name').invalid) {
+						<mat-error>This field is required</mat-error>
+					}
 				</mat-form-field>
 
-				<button mat-raised-button type="button" color="primary" [disabled]="!webhook.get('url').value || isSendingTest" (click)="sendTest()">
-					Send test
-				</button>
-			</div>
+				<div class="url">
+					<mat-form-field>
+						<mat-label>Webhook URL</mat-label>
+						<input matInput formControlName="url" placeholder="Paste the URL from Discord" />
 
-			<app-alert alertType="info">
-				For qualifier lobbies only Match creation gets sent (if toggled on). All other webhooks are <b>skipped</b>, even if they are toggled on.
-			</app-alert>
+						@if (webhook.get('url').invalid) {
+							<mat-error>This field is required</mat-error>
+						}
+					</mat-form-field>
 
-			<div class="message-group" *ngFor="let group of messageGroups">
-				<div class="group-title">{{ group.title }}</div>
-
-				<div class="message-option" *ngFor="let option of group.options">
-					<label class="text" [attr.for]="toggle.buttonId">
-						<span class="name" [id]="'webhook-' + option.type">{{ option.name }}</span>
-						<span class="description">{{ option.description }}</span>
-					</label>
-
-					<mat-slide-toggle #toggle color="primary" [formControlName]="option.type"></mat-slide-toggle>
+					<button mat-raised-button type="button" color="primary" [disabled]="!webhook.get('url').value || isSendingTest" (click)="sendTest()">
+						Send test
+					</button>
 				</div>
-			</div>
 
-			<button mat-raised-button type="button" color="warn" (click)="removeWebhook(selectedIndex)">
-				Delete webhook
-			</button>
-		</form>
+				<app-alert alertType="info">
+					For qualifier lobbies only Match creation gets sent (if toggled on). All other webhooks are <b>skipped</b>, even if they are toggled on.
+				</app-alert>
 
-		<ng-template #noWebhooks>
+				@for (group of messageGroups; track group) {
+					<div class="message-group">
+						<div class="group-title">{{ group.title }}</div>
+
+						@for (option of group.options; track option) {
+							<div class="message-option">
+								<label class="text" [attr.for]="toggle.buttonId">
+									<span class="name" [id]="'webhook-' + option.type">{{ option.name }}</span>
+									<span class="description">{{ option.description }}</span>
+								</label>
+
+								<mat-slide-toggle #toggle color="primary" [formControlName]="option.type"></mat-slide-toggle>
+							</div>
+						}
+					</div>
+				}
+
+				<button mat-raised-button type="button" color="warn" (click)="removeWebhook(selectedIndex)">
+					Delete webhook
+				</button>
+			</form>
+		} @else {
 			<app-alert alertType="info">
 				There are no webhooks yet. Add one to get started.
 			</app-alert>
-		</ng-template>
+		}
 
-		<div class="preview" *ngIf="selectedWebhook as webhook">
-			<h3>Preview in Discord</h3>
+		@if (selectedWebhook; as webhook) {
+			<div class="preview">
+				<h3>Preview in Discord</h3>
 
-			<ng-container *ngFor="let group of messageGroups">
-				<ng-container *ngFor="let option of group.options">
-					<div class="preview-message" *ngIf="sampleMessages && webhook.get(option.type).value">
-						<div class="label">
-							<span class="name">{{ option.name }}</span>
-						</div>
+				@for (group of messageGroups; track group) {
+					@for (option of group.options; track option) {
+						@if (sampleMessages && webhook.get(option.type).value) {
+							<div class="preview-message">
+								<div class="label">
+									<span class="name">{{ option.name }}</span>
+								</div>
 
-						<app-discord-message [message]="sampleMessages[option.type]"></app-discord-message>
-					</div>
-				</ng-container>
-			</ng-container>
+								<app-discord-message [message]="sampleMessages[option.type]"></app-discord-message>
+							</div>
+						}
+					}
+				}
 
-			<p *ngIf="!hasEnabledMessages(webhook)">
-				This webhook does not send any messages. Turn one on to see a preview.
-			</p>
-		</div>
+				@if (!hasEnabledMessages(webhook)) {
+					<p>
+						This webhook does not send any messages. Turn one on to see a preview.
+					</p>
+				}
+			</div>
+		}
 	</div>
 </div>
 

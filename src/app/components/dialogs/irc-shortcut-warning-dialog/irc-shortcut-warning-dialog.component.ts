@@ -5,7 +5,8 @@ import { IIrcShortcutCommandDialogData } from 'app/interfaces/i-irc-shortcut-com
 @Component({
 	selector: 'app-irc-shortcut-warning-dialog',
 	templateUrl: './irc-shortcut-warning-dialog.component.html',
-	styleUrls: ['./irc-shortcut-warning-dialog.component.scss']
+	styleUrls: ['./irc-shortcut-warning-dialog.component.scss'],
+	standalone: false
 })
 export class IrcShortcutWarningDialogComponent implements OnInit {
 	constructor(@Inject(MAT_DIALOG_DATA) public data: IIrcShortcutCommandDialogData) { }

@@ -1,11 +1,10 @@
-import { Directive, ElementRef, EventEmitter, HostListener, Inject, Input, NgZone, OnDestroy, Output, Renderer2 } from '@angular/core';
-
-import { DOCUMENT } from '@angular/common';
+import { Directive, DOCUMENT, ElementRef, EventEmitter, HostListener, Inject, Input, NgZone, OnDestroy, Output, Renderer2 } from '@angular/core';
 
 type ResizeAxis = 'x' | 'y';
 
 @Directive({
-	selector: '[appResize]'
+	selector: '[appResize]',
+	standalone: false
 })
 export class ResizeDirective implements OnDestroy {
 	@Input() resizeAxis: ResizeAxis = 'x';

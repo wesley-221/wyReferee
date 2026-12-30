@@ -1,76 +1,86 @@
-<h2 mat-dialog-title *ngIf="data.multiplayerLobby != undefined">Settings {{ data.multiplayerLobby.getLobbyName() }}</h2>
-<h2 mat-dialog-title *ngIf="data.multiplayerLobby == undefined">Settings</h2>
+@if (data.multiplayerLobby != undefined) {
+	<h2 mat-dialog-title>Settings {{ data.multiplayerLobby.getLobbyName() }}</h2>
+}
+@if (data.multiplayerLobby == undefined) {
+	<h2 mat-dialog-title>Settings</h2>
+}
 
 <mat-dialog-content class="mat-typography">
-	<div *ngIf="data.multiplayerLobby == undefined">
-		<app-alert alertType="info">
-			No tournament has been selected, no settings available.
-		</app-alert>
-	</div>
+	@if (data.multiplayerLobby == undefined) {
+		<div>
+			<app-alert alertType="info">
+				No tournament has been selected, no settings available.
+			</app-alert>
+		</div>
+	}
 
-	<div *ngIf="data.multiplayerLobby != undefined">
-		<h3>Webhooks</h3>
+	@if (data.multiplayerLobby != undefined) {
+		<div>
+			<h3>Webhooks</h3>
 
-		<mat-slide-toggle [(ngModel)]="data.multiplayerLobby.sendWebhooks" [ngModelOptions]="{ standalone: true }">Webhooks <span [ngClass]="{ 'green': data.multiplayerLobby.sendWebhooks == true, 'red': data.multiplayerLobby.sendWebhooks == false }">{{ data.multiplayerLobby.sendWebhooks == true ? 'will' : 'wont' }}</span> be sent</mat-slide-toggle>
-		<p>Use this option to disable webhooks from being sent. Could be used for practice lobby, testing, etc.</p>
+			<mat-slide-toggle [(ngModel)]="data.multiplayerLobby.sendWebhooks" [ngModelOptions]="{ standalone: true }">Webhooks <span [ngClass]="{ 'green': data.multiplayerLobby.sendWebhooks == true, 'red': data.multiplayerLobby.sendWebhooks == false }">{{ data.multiplayerLobby.sendWebhooks == true ? 'will' : 'wont' }}</span> be sent</mat-slide-toggle>
+			<p>Use this option to disable webhooks from being sent. Could be used for practice lobby, testing, etc.</p>
 
-		<hr />
+			<hr />
 
-		<ng-container *ngIf="data.multiplayerLobby.tournament?.protects == true">
-			<h3>First protect</h3>
+			@if (data.multiplayerLobby.tournament?.protects == true) {
+				<h3>First protect</h3>
+
+				<mat-form-field class="full-width">
+					<mat-label>First protect</mat-label>
+					<mat-select (selectionChange)="change('firstProtect', $event)" [value]="firstProtect">
+						<mat-option [value]="data.multiplayerLobby.teamOneName">{{ data.multiplayerLobby.teamOneName }}</mat-option>
+						<mat-option [value]="data.multiplayerLobby.teamTwoName">{{ data.multiplayerLobby.teamTwoName }}</mat-option>
+					</mat-select>
+				</mat-form-field>
+
+				<p>The team or player that protects first</p>
+
+				<hr />
+			}
+
+			<h3>First ban</h3>
 
 			<mat-form-field class="full-width">
-				<mat-label>First protect</mat-label>
-				<mat-select (selectionChange)="change('firstProtect', $event)" [value]="firstProtect">
+				<mat-label>First ban</mat-label>
+				<mat-select (selectionChange)="change('firstBan', $event)" [value]="firstBan">
 					<mat-option [value]="data.multiplayerLobby.teamOneName">{{ data.multiplayerLobby.teamOneName }}</mat-option>
 					<mat-option [value]="data.multiplayerLobby.teamTwoName">{{ data.multiplayerLobby.teamTwoName }}</mat-option>
 				</mat-select>
 			</mat-form-field>
 
-			<p>The team or player that protects first</p>
+			<p>The team or player that bans first</p>
 
 			<hr />
-		</ng-container>
 
-		<h3>First ban</h3>
+			<h3>First pick</h3>
 
-		<mat-form-field class="full-width">
-			<mat-label>First ban</mat-label>
-			<mat-select (selectionChange)="change('firstBan', $event)" [value]="firstBan">
-				<mat-option [value]="data.multiplayerLobby.teamOneName">{{ data.multiplayerLobby.teamOneName }}</mat-option>
-				<mat-option [value]="data.multiplayerLobby.teamTwoName">{{ data.multiplayerLobby.teamTwoName }}</mat-option>
-			</mat-select>
-		</mat-form-field>
+			<mat-form-field class="full-width">
+				<mat-label>First pick</mat-label>
+				<mat-select (selectionChange)="change('firstPick', $event)" [value]="firstPick">
+					<mat-option [value]="data.multiplayerLobby.teamOneName">{{ data.multiplayerLobby.teamOneName }}</mat-option>
+					<mat-option [value]="data.multiplayerLobby.teamTwoName">{{ data.multiplayerLobby.teamTwoName }}</mat-option>
+				</mat-select>
+			</mat-form-field>
 
-		<p>The team or player that bans first</p>
+			<p>The team or player that picks first</p>
 
-		<hr />
+			<hr />
 
-		<h3>First pick</h3>
+			<h3>Best of</h3>
 
-		<mat-form-field class="full-width">
-			<mat-label>First pick</mat-label>
-			<mat-select (selectionChange)="change('firstPick', $event)" [value]="firstPick">
-				<mat-option [value]="data.multiplayerLobby.teamOneName">{{ data.multiplayerLobby.teamOneName }}</mat-option>
-				<mat-option [value]="data.multiplayerLobby.teamTwoName">{{ data.multiplayerLobby.teamTwoName }}</mat-option>
-			</mat-select>
-		</mat-form-field>
+			<mat-form-field class="full-width">
+				<mat-label>Best of</mat-label>
+				<mat-select (selectionChange)="change('bestOf', $event)" [value]="bestOf">
+					@for (item of [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]; track item) {
+						<mat-option [value]="item">{{ item }}</mat-option>
+					}
+				</mat-select>
+			</mat-form-field>
 
-		<p>The team or player that picks first</p>
-
-		<hr />
-
-		<h3>Best of</h3>
-
-		<mat-form-field class="full-width">
-			<mat-label>Best of</mat-label>
-			<mat-select (selectionChange)="change('bestOf', $event)" [value]="bestOf">
-				<mat-option [value]="item" *ngFor="let item of [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]">{{ item }}</mat-option>
-			</mat-select>
-		</mat-form-field>
-
-		<p>The "Best of" of the match</p>
-	</div>
+			<p>The "Best of" of the match</p>
+		</div>
+	}
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">

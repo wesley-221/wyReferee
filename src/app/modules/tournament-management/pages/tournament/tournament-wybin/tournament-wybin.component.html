@@ -6,23 +6,31 @@
 <h3>wyBin Tournament</h3>
 
 <form [formGroup]="form">
-	<mat-form-field class="full-width" *ngIf="tournaments.length > 0">
-		<mat-label>wyBin tournaments</mat-label>
+	@if (tournaments.length > 0) {
+		<mat-form-field class="full-width">
+			<mat-label>wyBin tournaments</mat-label>
 
-		<input type="text" matInput formControlName="wyBinTournamentId" [matAutocomplete]="auto" />
+			<input type="text" matInput formControlName="wyBinTournamentId" [matAutocomplete]="auto" />
 
-		<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayTournamentName">
-			<mat-option [value]="tournament.id" *ngFor="let tournament of filteredOptions | async">
-				{{ tournament.name }}
-			</mat-option>
-		</mat-autocomplete>
+			<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayTournamentName">
+				@for (tournament of filteredOptions | async; track tournament) {
+					<mat-option [value]="tournament.id">
+						{{ tournament.name }}
+					</mat-option>
+				}
+			</mat-autocomplete>
 
-		<mat-error *ngIf="form.get('wyBinTournamentId').invalid">
-			The selected wyBin tournament is not valid.
-		</mat-error>
-	</mat-form-field>
+			@if (form.get('wyBinTournamentId').invalid) {
+				<mat-error>
+					The selected wyBin tournament is not valid.
+				</mat-error>
+			}
+		</mat-form-field>
+	}
 </form>
 
-<app-alert alertType="info" *ngIf="tournaments.length <= 0">No tournaments have been found. </app-alert>
+@if (tournaments.length <= 0) {
+	<app-alert alertType="info">No tournaments have been found. </app-alert>
+}
 
 <p>Select the tournament from the dropdown list to which this tournament belongs to.</p>

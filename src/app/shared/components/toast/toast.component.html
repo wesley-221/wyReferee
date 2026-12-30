@@ -1,24 +1,32 @@
 <div class="toast-area">
-	<div *ngFor="let toast of allToasts" (click)="removeToast(toast)" class="toast"
-	[@simpleFadeAnimation]="'in'"
-	(@simpleFadeAnimation.start)="onAnimationEvent($event)"
-		[ngClass]="{'toast-information': toast.toastType == toastType.Information,
-						'toast-warning': toast.toastType == toastType.Warning,
-						'toast-error': toast.toastType == toastType.Error }">
-		<div class="border">
-			<div class="inner-border" [ngStyle]="{ 'transition': 'width ' + (toast.duration * 1000) + 'ms linear'}"></div>
-		</div>
-
-		<div class="toast-container">
-			<div class="message">
-				{{ toast.message }}
+	@for (toast of allToasts; track toast) {
+		<div (click)="removeToast(toast)" class="toast"
+			[ngClass]="{'toast-information': toast.toastType == toastType.Information,
+							'toast-warning': toast.toastType == toastType.Warning,
+							'toast-error': toast.toastType == toastType.Error }">
+			<div class="border">
+				<div class="inner-border" [style.animation-duration.s]="toast.duration"></div>
 			</div>
 
-			<div class="icon">
-				<mat-icon *ngIf="toast.toastType == toastType.Information" [svgIcon]="'info-circle'"></mat-icon>
-				<mat-icon *ngIf="toast.toastType == toastType.Warning" [svgIcon]="'exclamation-circle'"></mat-icon>
-				<mat-icon *ngIf="toast.toastType == toastType.Error" [svgIcon]="'exclamation-triangle'"></mat-icon>
+			<div class="toast-container">
+				<div class="message">
+					{{ toast.message }}
+				</div>
+
+				<div class="icon">
+					@if (toast.toastType == toastType.Information) {
+						<mat-icon [svgIcon]="'info-circle'"></mat-icon>
+					}
+
+					@if (toast.toastType == toastType.Warning) {
+						<mat-icon [svgIcon]="'exclamation-circle'"></mat-icon>
+					}
+
+					@if (toast.toastType == toastType.Error) {
+						<mat-icon [svgIcon]="'exclamation-triangle'"></mat-icon>
+					}
+				</div>
 			</div>
 		</div>
-	</div>
+	}
 </div>

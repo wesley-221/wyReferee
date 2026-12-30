@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastType } from 'app/models/toast';
 import { WyTournament } from 'app/models/wytournament/wy-tournament';
@@ -12,7 +12,9 @@ import { take } from 'rxjs';
 @Component({
 	selector: 'app-tournament-edit',
 	templateUrl: './tournament-edit.component.html',
-	styleUrls: ['./tournament-edit.component.scss']
+	styleUrls: ['./tournament-edit.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class TournamentEditComponent implements OnInit, OnDestroy {
 	tournament: WyTournament;
@@ -94,10 +96,13 @@ export class TournamentEditComponent implements OnInit, OnDestroy {
 					this.toastService.addToast(`Successfully updated ${this.tournament.name}.`);
 				}
 				else if (this.isPublishedTournament == true) {
-					this.tournamentService.updatePublishedTournament(this.tournament).subscribe(tournament => {
-						this.toastService.addToast(`Successfully updated ${tournament.name}.`);
-					}, error => {
-						this.toastService.addToast(`Unable to update the tournament: ${error.error.message as string}`, ToastType.Error);
+					this.tournamentService.updatePublishedTournament(this.tournament).subscribe({
+						next: tournament => {
+							this.toastService.addToast(`Successfully updated ${tournament.name}.`);
+						},
+						error: error => {
+							this.toastService.addToast(`Unable to update the tournament: ${error.error.message as string}`, ToastType.Error);
+						}
 					});
 				}
 			});

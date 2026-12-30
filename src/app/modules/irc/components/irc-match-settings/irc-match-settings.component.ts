@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Lobby } from '../../../../models/lobby';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { WyTeam } from '../../../../models/wytournament/wy-team';
@@ -6,7 +6,9 @@ import { WyTeam } from '../../../../models/wytournament/wy-team';
 @Component({
 	selector: 'app-irc-match-settings',
 	templateUrl: './irc-match-settings.component.html',
-	styleUrl: './irc-match-settings.component.scss'
+	styleUrl: './irc-match-settings.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class IrcMatchSettingsComponent {
 	@Output() openLobbyDialogEmitter = new EventEmitter<void>();

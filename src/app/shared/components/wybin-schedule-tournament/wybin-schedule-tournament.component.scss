@@ -1,4 +1,4 @@
-@import "variables";
+@use "variables" as *;
 
 .tournament {
 	background-color: $wybin-schedule-background-color;

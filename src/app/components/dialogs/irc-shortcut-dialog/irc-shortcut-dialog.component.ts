@@ -7,7 +7,8 @@ import { IrcShortcutCommandsService } from 'app/services/irc-shortcut-commands.s
 @Component({
 	selector: 'app-irc-shortcut-dialog',
 	templateUrl: './irc-shortcut-dialog.component.html',
-	styleUrls: ['./irc-shortcut-dialog.component.scss']
+	styleUrls: ['./irc-shortcut-dialog.component.scss'],
+	standalone: false
 })
 export class IrcShortcutDialogComponent implements OnInit {
 	constructor(

@@ -1,76 +1,91 @@
-<div class="match-information" *ngIf="selectedLobby$ | async as selectedLobby">
-	<ng-container *ngIf="matchStatus$ | async as matchStatus">
-		<div class="team-one">
-			<div class="circles" matTooltip="Left click to increase the score, Right click to decrease the score, Middle mouse to reset to original" (mouseup)="adjustScore(1, $event)">
-				<div class="circle red" [ngClass]="{ 'active': score <= matchStatus.teamOneScore }" *ngFor="let score of selectedLobby.getMaxMatchPointsForIrcHeader()"></div>
+@if (selectedLobby$ | async; as selectedLobby) {
+	<div class="match-information">
+		@if (matchStatus$ | async; as matchStatus) {
+			<div class="team-one">
+				<div class="circles" matTooltip="Left click to increase the score, Right click to decrease the score, Middle mouse to reset to original" (mouseup)="adjustScore(1, $event)">
+					@for (score of selectedLobby.getMaxMatchPointsForIrcHeader(); track score) {
+						<div class="circle red" [ngClass]="{ 'active': score <= matchStatus.teamOneScore }"></div>
+					}
+				</div>
+
+				<div class="team-name red">
+					{{ selectedLobby.teamOneName }}
+				</div>
 			</div>
 
-			<div class="team-name red">
-				{{ selectedLobby.teamOneName }}
-			</div>
-		</div>
+			<div class="middle">
+				@if (selectedChannel != null && matchStatus.hasWon == null && matchStatus.tiebreaker == false) {
+					<div class="badge next-pick" [ngClass]="matchStatus.currentAction.color">
+						@if (matchStatus.currentAction.icon) {
+							<mat-icon class="icon">{{ matchStatus.currentAction.icon }}</mat-icon>
+						}
 
-		<div class="middle">
-			<ng-container *ngIf="selectedChannel != null && matchStatus.hasWon == null && matchStatus.tiebreaker == false">
-				<div class="badge next-pick" [ngClass]="matchStatus.currentAction.color">
-					<mat-icon class="icon" *ngIf="matchStatus.currentAction.icon">{{ matchStatus.currentAction.icon }}</mat-icon>
-					<mat-icon class="icon" *ngIf="matchStatus.currentAction.svgIcon" [svgIcon]="matchStatus.currentAction.svgIcon"></mat-icon>
+						@if (matchStatus.currentAction.svgIcon) {
+							<mat-icon class="icon" [svgIcon]="matchStatus.currentAction.svgIcon"></mat-icon>
+						}
 
-					<div class="team-name">
-						<ng-container *ngIf="matchStatus.currentAction.team; else noAction">
-							{{ matchStatus.currentAction.team }} {{ matchStatus.currentAction.description }} next
-						</ng-container>
+						<div class="team-name">
+							@if (matchStatus.currentAction.team) {
+								{{ matchStatus.currentAction.team }} {{ matchStatus.currentAction.description }} next
+							} @else {
+								<div class="team-name">
+									Select a first pick
+								</div>
+							}
+						</div>
+					</div>
+				}
 
-						<ng-template #noAction>
-							<div class="team-name">
-								Select a first pick
+				@if (selectedChannel != null && matchStatus.matchPoint != null && matchStatus.hasWon == null && matchStatus.tiebreaker == false) {
+					<div class="badge match-point">
+						<mat-icon class="icon">star</mat-icon>
+
+						<div class="content">
+							<span>matchpoint</span>
+
+							<span class="team-name" [ngClass]="{'red': matchStatus.matchPoint == selectedLobby.teamOneName, 'blue': matchStatus.matchPoint == selectedLobby.teamTwoName }">
+								{{ matchStatus.matchPoint }}
+							</span>
+						</div>
+					</div>
+				}
+
+				@if (selectedChannel != null && matchStatus.tiebreaker == true) {
+					<div class="badge tiebreaker">
+						<mat-icon class="icon">local_fire_department</mat-icon>
+
+						<div class="content">
+							Tiebreaker hype!
+						</div>
+					</div>
+				}
+
+				@if (selectedChannel != null && matchStatus.hasWon != null) {
+					<div class="badge has-won">
+						<mat-icon class="icon">emoji_events</mat-icon>
+
+						<div class="content">
+							<div class="team-name" [ngClass]="{'red': matchStatus.hasWon == selectedLobby.teamOneName, 'blue': matchStatus.hasWon == selectedLobby.teamTwoName }">
+								{{ matchStatus.hasWon }}
 							</div>
-						</ng-template>
+
+							won, GG and wp!
+						</div>
 					</div>
-				</div>
-			</ng-container>
-
-			<div class="badge match-point" *ngIf="selectedChannel != null && matchStatus.matchPoint != null && matchStatus.hasWon == null && matchStatus.tiebreaker == false">
-				<mat-icon class="icon">star</mat-icon>
-
-				<div class="content">
-					<span>matchpoint</span>
-
-					<span class="team-name" [ngClass]="{'red': matchStatus.matchPoint == selectedLobby.teamOneName, 'blue': matchStatus.matchPoint == selectedLobby.teamTwoName }">
-						{{ matchStatus.matchPoint }}
-					</span>
-				</div>
+				}
 			</div>
 
-			<div class="badge tiebreaker" *ngIf="selectedChannel != null && matchStatus.tiebreaker == true">
-				<mat-icon class="icon">local_fire_department</mat-icon>
+			<div class="team-two">
+				<div class="team-name blue">
+					{{ selectedLobby.teamTwoName }}
+				</div>
 
-				<div class="content">
-					Tiebreaker hype!
+				<div class="circles" matTooltip="Left click to increase the score, Right click to decrease the score, Middle mouse to reset to original" (mouseup)="adjustScore(2, $event)">
+					@for (score of selectedLobby.getMaxMatchPointsForIrcHeader(); track score) {
+						<div class="circle blue" [ngClass]="{ 'active': score <= matchStatus.teamTwoScore }"></div>
+					}
 				</div>
 			</div>
-
-			<div class="badge has-won" *ngIf="selectedChannel != null && matchStatus.hasWon != null">
-				<mat-icon class="icon">emoji_events</mat-icon>
-
-				<div class="content">
-					<div class="team-name" [ngClass]="{'red': matchStatus.hasWon == selectedLobby.teamOneName, 'blue': matchStatus.hasWon == selectedLobby.teamTwoName }">
-						{{ matchStatus.hasWon }}
-					</div>
-
-					won, GG and wp!
-				</div>
-			</div>
-		</div>
-
-		<div class="team-two">
-			<div class="team-name blue">
-				{{ selectedLobby.teamTwoName }}
-			</div>
-
-			<div class="circles" matTooltip="Left click to increase the score, Right click to decrease the score, Middle mouse to reset to original" (mouseup)="adjustScore(2, $event)">
-				<div class="circle blue" [ngClass]="{ 'active': score <= matchStatus.teamTwoScore }" *ngFor="let score of selectedLobby.getMaxMatchPointsForIrcHeader()"></div>
-			</div>
-		</div>
-	</ng-container>
-</div>
+		}
+	</div>
+}

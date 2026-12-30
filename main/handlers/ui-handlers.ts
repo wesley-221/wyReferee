@@ -3,7 +3,7 @@ import { IPC_CHANNELS } from "../ipc-channels";
 
 import * as fs from "fs";
 import * as path from "path";
-import * as archiver from "archiver";
+import archiver from "archiver";
 
 export function registerUiHandlers(win: BrowserWindow) {
 	ipcMain.handle(IPC_CHANNELS.SHOW_SAVE_DIALOG, async (event, options) => dialog.showSaveDialog(win, options));

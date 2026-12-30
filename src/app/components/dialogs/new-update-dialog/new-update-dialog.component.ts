@@ -10,7 +10,8 @@ import { AppComponent } from '../../../app.component';
 @Component({
 	selector: 'app-new-update-dialog',
 	templateUrl: './new-update-dialog.component.html',
-	styleUrl: './new-update-dialog.component.scss'
+	styleUrl: './new-update-dialog.component.scss',
+	standalone: false
 })
 export class NewUpdateDialogComponent {
 	private readonly GIT_RELEASE_URL = AppConfig.links.githubApiReleases;

@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ISendBeatmapResultDialogData } from 'app/interfaces/i-send-beatmap-result-dialog-data';
 import { MultiplayerData } from 'app/models/store-multiplayer/multiplayer-data';
@@ -9,7 +9,9 @@ import { IrcService } from 'app/services/irc.service';
 @Component({
 	selector: 'app-send-beatmap-result',
 	templateUrl: './send-beatmap-result.component.html',
-	styleUrls: ['./send-beatmap-result.component.scss']
+	styleUrls: ['./send-beatmap-result.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class SendBeatmapResultComponent implements OnInit {
 	constructor(@Inject(MAT_DIALOG_DATA) public data: ISendBeatmapResultDialogData, public cacheService: CacheService, private ircService: IrcService, private dialogRef: MatDialogRef<SendBeatmapResultComponent>) { }

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PersonalSchedule } from '../../../models/wybintournament/personal-schedule';
 import { WyBinTournament } from '../../../models/wybintournament/wybin-tournament';
 import { WyBinMatch } from '../../../models/wybintournament/wybin-match';
@@ -8,7 +8,9 @@ import { LobbyCreationContextService } from '../../../services/lobby-creation-co
 @Component({
 	selector: 'app-wybin-schedule-tournament',
 	templateUrl: './wybin-schedule-tournament.component.html',
-	styleUrl: './wybin-schedule-tournament.component.scss'
+	styleUrl: './wybin-schedule-tournament.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class WybinScheduleTournamentComponent {
 	@Input() personalSchedule: PersonalSchedule;

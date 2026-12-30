@@ -1,10 +1,12 @@
-import { Component, HostListener, Input, OnInit } from '@angular/core';
+import { Component, HostListener, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DebugService } from 'app/services/debug.service';
 
 @Component({
 	selector: 'app-debug',
 	templateUrl: './debug.component.html',
-	styleUrls: ['./debug.component.scss']
+	styleUrls: ['./debug.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class DebugComponent implements OnInit {
 	@Input() data: any;

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Lobby } from '../../../../models/lobby';
 import { IrcChannel } from '../../../../models/irc/irc-channel';
 import { WyTeamPlayer } from '../../../../models/wytournament/wy-team-player';
@@ -9,7 +9,9 @@ import { WyTeam } from '../../../../models/wytournament/wy-team';
 @Component({
 	selector: 'app-irc-match-settings-players-invite',
 	templateUrl: './irc-match-settings-players-invite.component.html',
-	styleUrl: './irc-match-settings-players-invite.component.scss'
+	styleUrl: './irc-match-settings-players-invite.component.scss',
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class IrcMatchSettingsPlayersInviteComponent {
 	@Input() selectedLobby: Lobby;

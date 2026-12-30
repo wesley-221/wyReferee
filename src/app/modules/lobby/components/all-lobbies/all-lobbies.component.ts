@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ToastService } from '../../../../services/toast.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -11,7 +11,9 @@ import { DeleteLobbiesDialogComponent } from 'app/components/dialogs/delete-lobb
 @Component({
 	selector: 'app-all-lobbies',
 	templateUrl: './all-lobbies.component.html',
-	styleUrls: ['./all-lobbies.component.scss']
+	styleUrls: ['./all-lobbies.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 
 export class AllLobbiesComponent implements OnInit {

@@ -6,7 +6,9 @@
 
 	<button id="tutorial-create-lobby" mat-raised-button color="accent" class="margin-button" (click)="createLobby()" [disabled]="!ircAuthenticated">
 		<div class="loading">
-			<mat-spinner class="spinner" [diameter]="32" *ngIf="creatingMultiplayerLobby"></mat-spinner>&nbsp;Create multiplayer lobby
+			@if (creatingMultiplayerLobby) {
+				<mat-spinner class="spinner" [diameter]="32"></mat-spinner>
+			}&nbsp;Create multiplayer lobby
 		</div>
 	</button>
 </div>

@@ -16,7 +16,8 @@ interface PreviewStep {
 @Component({
 	selector: 'app-tournament-match-flow',
 	templateUrl: './tournament-match-flow.component.html',
-	styleUrl: './tournament-match-flow.component.scss'
+	styleUrl: './tournament-match-flow.component.scss',
+	standalone: false
 })
 export class TournamentMatchFlowComponent implements OnInit, OnDestroy {
 	form: FormGroup;

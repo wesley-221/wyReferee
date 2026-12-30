@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ElectronService } from 'app/services/electron.service';
 import { AppConfig } from 'environments/environment';
 import { PersonalSchedule } from '../../../../models/wybintournament/personal-schedule';
@@ -13,7 +13,9 @@ import PackageJson from '../../../../../../package.json';
 @Component({
 	selector: 'app-dashboard',
 	templateUrl: './dashboard.component.html',
-	styleUrls: ['./dashboard.component.scss']
+	styleUrls: ['./dashboard.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class DashboardComponent implements OnInit {
 	discordServerLink = AppConfig.links.discordServer;

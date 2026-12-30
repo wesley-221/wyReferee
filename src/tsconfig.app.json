@@ -3,7 +3,11 @@
 	"compilerOptions": {
 		"outDir": "../out-tsc/app",
 		"module": "esnext",
-		"baseUrl": "",
+		"paths": {
+			"app/*": ["./app/*"],
+			"assets/*": ["./assets/*"],
+			"environments/*": ["./environments/*"]
+		},
 		"types": [],
 		"typeRoots": [
 			"./typings.d.ts"
@@ -11,5 +15,13 @@
 	},
 	"exclude": [
 		"**/*.spec.ts"
-	]
+	],
+	"angularCompilerOptions": {
+		"extendedDiagnostics": {
+			"checks": {
+				"nullishCoalescingNotNullable": "suppress",
+				"optionalChainNotNullable": "suppress"
+			}
+		}
+	}
 }

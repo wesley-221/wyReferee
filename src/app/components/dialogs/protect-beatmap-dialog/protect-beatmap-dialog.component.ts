@@ -7,7 +7,8 @@ import { ElectronService } from 'app/services/electron.service';
 @Component({
 	selector: 'app-protect-beatmap-dialog',
 	templateUrl: './protect-beatmap-dialog.component.html',
-	styleUrls: ['./protect-beatmap-dialog.component.scss']
+	styleUrls: ['./protect-beatmap-dialog.component.scss'],
+	standalone: false
 })
 export class ProtectBeatmapDialogComponent implements OnInit {
 	constructor(@Inject(MAT_DIALOG_DATA) public data: IProtectBeatmapDialogData, public electronService: ElectronService) { }

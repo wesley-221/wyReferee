@@ -1,15 +1,19 @@
 <div class="irc-chat-controls">
-	<div class="slash-commands" *ngIf="chatMessage.value.startsWith('/')">
-		<div class="slash-command" [ngClass]="{'active': activeSlashCommand && activeSlashCommand.name == slashCommand.name}" *ngFor="let slashCommand of allSlashCommandsFiltered | reverse" (click)="selectSlashCommand(slashCommand)">
-			<div class="slash-command-name">
-				/{{ slashCommand.name }}
-			</div>
+	@if (chatMessage.value.startsWith('/')) {
+		<div class="slash-commands">
+			@for (slashCommand of allSlashCommandsFiltered | reverse; track slashCommand) {
+				<div class="slash-command" [ngClass]="{'active': activeSlashCommand && activeSlashCommand.name == slashCommand.name}" (click)="selectSlashCommand(slashCommand)">
+					<div class="slash-command-name">
+						/{{ slashCommand.name }}
+					</div>
 
-			<div class="slash-command-description">
-				{{ slashCommand.description }}
-			</div>
+					<div class="slash-command-description">
+						{{ slashCommand.description }}
+					</div>
+				</div>
+			}
 		</div>
-	</div>
+	}
 
 	<div class="send-message">
 		<input type="text" class="form-input" placeholder="Message..." #chatMessage (keypress)="sendMessage($event)" (keydown)="preventDefault($event)" />

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
@@ -18,7 +18,9 @@ import { FormGroupHelper } from '../../../../models/form-group-helper';
 @Component({
 	selector: 'app-mod-bracket',
 	templateUrl: './mod-bracket.component.html',
-	styleUrls: ['./mod-bracket.component.scss']
+	styleUrls: ['./mod-bracket.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class ModBracketComponent implements OnInit, OnChanges {
 	@Input() tournament: WyTournament;

@@ -1,4 +1,5 @@
-@import "variables";
+@use "sass:color";
+@use "variables" as *;
 
 :host {
 	display: flex;
@@ -94,7 +95,7 @@
 				cursor: pointer;
 
 				&:hover {
-					background: lighten($background-color, 7%);
+					background: color.adjust($background-color, $lightness: 7%, $space: hsl);
 				}
 
 				&.selected {
@@ -212,7 +213,7 @@
 			margin-top: 12px;
 			padding: 12px;
 
-			background: lighten($card-background-color, 8%);
+			background: color.adjust($card-background-color, $lightness: 8%, $space: hsl);
 			color: inherit;
 
 			font: inherit;
@@ -262,7 +263,7 @@
 
 				border: solid 1px $card-border-color;
 
-				background: lighten($card-background-color, 8%);
+				background: color.adjust($card-background-color, $lightness: 8%, $space: hsl);
 				color: inherit;
 
 				font: inherit;

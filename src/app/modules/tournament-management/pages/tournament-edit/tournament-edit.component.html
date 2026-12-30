@@ -2,29 +2,31 @@
 	<app-debug [data]="{ tournament }"></app-debug>
 
 	<div class="tournament-edit-header" [ngClass]="{ 'local': !isPublishedTournament, 'published': isPublishedTournament }">
-		<ng-container *ngIf="isPublishedTournament == false">
+		@if (isPublishedTournament == false) {
 			<div class="dot local"></div> Local tournament - changes only affect you
-		</ng-container>
+		}
 
-		<ng-container *ngIf="isPublishedTournament == true">
+		@if (isPublishedTournament == true) {
 			<div class="dot published"></div> Published tournament - saving pushes the update to all {{ tournament?.availableTo.length || 0 }} referees
-		</ng-container>
+		}
 	</div>
 
-	<div class="tournament-body" *ngIf="tournament">
-		 <router-outlet></router-outlet>
-	</div>
+	@if (tournament) {
+		<div class="tournament-body">
+		 	<router-outlet></router-outlet>
+		</div>
+	}
 
 	<app-tournament-error-footer></app-tournament-error-footer>
 
 	<div class="tournament-save-footer">
-		<ng-container *ngIf="isPublishedTournament == false">
+		@if (isPublishedTournament == false) {
 			<mat-icon>computer</mat-icon> Saves locally only
-		</ng-container>
+		}
 
-		<ng-container *ngIf="isPublishedTournament == true">
+		@if (isPublishedTournament == true) {
 			<mat-icon>language</mat-icon> Saves and pushes the update to all {{ tournament?.availableTo.length || 0 }} referees
-		</ng-container>
+		}
 
 		<button mat-stroked-button color="primary" (click)="updateTournament()">
 			{{ isPublishedTournament ? 'Save & push update' : 'Save locally' }}

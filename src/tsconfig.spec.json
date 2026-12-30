@@ -2,19 +2,18 @@
 	"extends": "../tsconfig.base.json",
 	"compilerOptions": {
 		"outDir": "../out-tsc/spec",
-		"module": "commonjs",
+		"module": "esnext",
+		"paths": {
+			"app/*": ["./app/*"],
+			"assets/*": ["./assets/*"],
+			"environments/*": ["./environments/*"]
+		},
 		"types": [
 			"jasmine",
 			"node"
-		],
-		"typeRoots": [
-			"typings.d.ts"
 		]
 	},
-	"files": [
-		"test.ts",
-		"polyfills-test.ts"
-	],
+	"files": [],
 	"include": [
 		"**/*.spec.ts",
 		"**/*.d.ts"
@@ -25,6 +24,12 @@
 		"node_modules"
 	],
 	"angularCompilerOptions": {
+		"extendedDiagnostics": {
+			"checks": {
+				"nullishCoalescingNotNullable": "suppress",
+				"optionalChainNotNullable": "suppress"
+			}
+		},
 		"strictInjectionParameters": true,
 		"strictTemplates": true
 	}

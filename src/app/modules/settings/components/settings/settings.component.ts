@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ElectronService } from '../../../../services/electron.service';
 import { ToastService } from '../../../../services/toast.service';
 import { ToastType } from '../../../../models/toast';
@@ -15,7 +15,9 @@ import { SettingsStoreService } from '../../../../services/storage/settings-stor
 @Component({
 	selector: 'app-settings',
 	templateUrl: './settings.component.html',
-	styleUrls: ['./settings.component.scss']
+	styleUrls: ['./settings.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 
 export class SettingsComponent implements OnInit {

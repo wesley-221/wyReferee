@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Lobby } from 'app/models/lobby';
@@ -18,7 +18,9 @@ import { LobbyCreationContextService } from 'app/services/lobby-creation-context
 @Component({
 	selector: 'app-create-lobby',
 	templateUrl: './create-lobby.component.html',
-	styleUrls: ['./create-lobby.component.scss']
+	styleUrls: ['./create-lobby.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 
 export class CreateLobbyComponent implements OnInit {
@@ -271,31 +273,34 @@ export class CreateLobbyComponent implements OnInit {
 					}
 
 					if (lobbyForm.selectedTournament && lobbyForm.selectedTournament.hasWyBinConnected()) {
-						this.wybinService.getMatch(lobbyForm.selectedTournament.wyBinTournamentId, lobby.wybinStageId, lobby.wybinMatchId, lobby.selectedStage.name, lobby.teamOneName, lobby.teamTwoName).subscribe((match: any) => {
-							if (match == null) {
+						this.wybinService.getMatch(lobbyForm.selectedTournament.wyBinTournamentId, lobby.wybinStageId, lobby.wybinMatchId, lobby.selectedStage.name, lobby.teamOneName, lobby.teamTwoName).subscribe({
+							next: (match: any) => {
+								if (match == null) {
+									this.webhookService.sendMatchCreation(lobby, this.ircService.authenticatedUser);
+									return;
+								}
+
+								const commentatorNames: string[] = [];
+								const streamerNames: string[] = [];
+								const refereeNames: string[] = [];
+
+								for (const commentator of match.assignedCommentators) {
+									commentatorNames.push(commentator.user.username);
+								}
+
+								for (const streamer of match.assignedStreamers) {
+									streamerNames.push(streamer.user.username);
+								}
+
+								for (const referee of match.assignedReferees) {
+									refereeNames.push(referee.user.username);
+								}
+
+								this.webhookService.sendMatchCreation(lobby, this.ircService.authenticatedUser, streamerNames, commentatorNames);
+							},
+							error: () => {
 								this.webhookService.sendMatchCreation(lobby, this.ircService.authenticatedUser);
-								return;
 							}
-
-							const commentatorNames: string[] = [];
-							const streamerNames: string[] = [];
-							const refereeNames: string[] = [];
-
-							for (const commentator of match.assignedCommentators) {
-								commentatorNames.push(commentator.user.username);
-							}
-
-							for (const streamer of match.assignedStreamers) {
-								streamerNames.push(streamer.user.username);
-							}
-
-							for (const referee of match.assignedReferees) {
-								refereeNames.push(referee.user.username);
-							}
-
-							this.webhookService.sendMatchCreation(lobby, this.ircService.authenticatedUser, streamerNames, commentatorNames);
-						}, () => {
-							this.webhookService.sendMatchCreation(lobby, this.ircService.authenticatedUser);
 						});
 					}
 
@@ -313,28 +318,31 @@ export class CreateLobbyComponent implements OnInit {
 
 				multiplayerChannel.leave()
 					.finally(() => {
-						from(multiplayerChannel.join()).subscribe(() => {
-							this.ircService.joinChannel(multiplayerChannel.name);
-							this.ircService.initializeChannelListeners(multiplayerChannel, lobby);
+						from(multiplayerChannel.join()).subscribe({
+							next: () => {
+								this.ircService.joinChannel(multiplayerChannel.name);
+								this.ircService.initializeChannelListeners(multiplayerChannel, lobby);
 
-							this.lobbyHasBeenCreatedTrigger();
+								this.lobbyHasBeenCreatedTrigger();
 
-							this.multiplayerLobbies.addMultiplayerLobby(lobby);
+								this.multiplayerLobbies.addMultiplayerLobby(lobby);
 
-							this.toastService.addToast(`Successfully joined the multiplayer lobby ${multiplayerChannel.name}!`);
+								this.toastService.addToast(`Successfully joined the multiplayer lobby ${multiplayerChannel.name}!`);
 
-							this.creatingMultiplayerLobby = false;
+								this.creatingMultiplayerLobby = false;
 
-							this.router.navigate(['lobby-overview/lobby-view', lobby.lobbyId]);
-						}, () => {
-							this.lobbyHasBeenCreatedTrigger();
-							this.multiplayerLobbies.addMultiplayerLobby(lobby);
+								this.router.navigate(['lobby-overview/lobby-view', lobby.lobbyId]);
+							},
+							error: () => {
+								this.lobbyHasBeenCreatedTrigger();
+								this.multiplayerLobbies.addMultiplayerLobby(lobby);
 
-							this.toastService.addToast(`Successfully joined the multiplayer lobby ${multiplayerChannel.name}! Unable to connect to the irc channel, lobby is most likely closed already.`);
+								this.toastService.addToast(`Successfully joined the multiplayer lobby ${multiplayerChannel.name}! Unable to connect to the irc channel, lobby is most likely closed already.`);
 
-							this.creatingMultiplayerLobby = false;
+								this.creatingMultiplayerLobby = false;
 
-							this.router.navigate(['lobby-overview/lobby-view', lobby.lobbyId]);
+								this.router.navigate(['lobby-overview/lobby-view', lobby.lobbyId]);
+							}
 						});
 					});
 			}
